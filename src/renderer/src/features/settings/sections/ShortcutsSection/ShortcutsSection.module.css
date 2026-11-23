@@ -1,0 +1,257 @@
+/*
+ * Copyright 2026 Scrakk Studio — fork Leand Shell, modificado por Leand
+ * SPDX-License-Identifier: Apache-2.0
+ * Licencia completa en LICENSE (Apache License 2.0).
+ */
+
+/*
+ * Atajos — mismo lenguaje que Servidores LSP / Apariencia / Skills:
+ * filas planas sobre la superficie (sin cards ni cápsulas), buscador sticky,
+ * `SegmentedTabs` para el esquema y `LoadingButton` para las acciones.
+ */
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  /* Ocupa el alto del panel de Ajustes: la superficie scrollea por dentro. */
+  height: 100%;
+  min-height: 0;
+}
+
+.headerText h3 {
+  margin: 0;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.headerText p {
+  margin: 2px 0 0;
+  font-size: var(--text-xs);
+  color: var(--color-text-secondary);
+  line-height: var(--leading-normal);
+}
+
+.summary {
+  margin: 0;
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+  line-height: var(--leading-normal);
+}
+
+.empty {
+  margin: 0;
+  padding: var(--space-3) 0;
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
+/* ── Esquema (preset) ───────────────────────────────────────────────────── */
+
+.presetRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.presetLabel {
+  flex-shrink: 0;
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
+/* El control de tabs toma el ancho que queda: con "Leand / VS Code / JetBrains"
+   no tiene que truncar los nombres. */
+.presetRow [role='tablist'] {
+  flex: 1;
+  min-width: 0;
+}
+
+.importButton {
+  flex-shrink: 0;
+}
+
+/* ── Buscador ───────────────────────────────────────────────────────────── */
+
+/* Sin franja ni sangrado (el sticky con márgenes negativos se veía cortado).
+   El campo es igual al buscador de Temas: SIN borde, relleno sobre el fondo. */
+.searchInput {
+  flex: 1;
+  min-width: 0;
+  height: 40px;
+  padding: 0 var(--space-3);
+  border: none;
+  border-radius: var(--radius-md);
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: inherit;
+  font-size: var(--text-sm);
+  outline: none;
+}
+
+.searchInput::placeholder {
+  color: var(--color-text-muted);
+}
+
+/* ── Lista ──────────────────────────────────────────────────────────────── */
+
+.listWrap {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  position: relative;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: var(--color-surface-raised);
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: var(--space-1);
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-gutter: stable;
+}
+
+.searchWrap {
+  position: sticky;
+  top: calc(-1 * var(--space-1));
+  z-index: 1;
+  display: flex;
+  margin: calc(-1 * var(--space-1)) calc(-1 * var(--space-1)) 0;
+  padding: var(--space-1) var(--space-1) var(--space-2);
+  background: var(--color-surface-raised);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-sm);
+  transition: background-color var(--duration-fast) var(--ease-out);
+}
+
+.row:hover {
+  background: var(--color-hover);
+}
+
+.rowMain {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.rowTop {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.serverName {
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.rowMeta {
+  font-family: ui-monospace, 'SF Mono', Consolas, monospace;
+  font-size: 10px;
+  color: var(--color-text-muted);
+}
+
+.rowActions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-shrink: 0;
+}
+
+/* Combo: MISMA apariencia que el chip de los 3 botones del WelcomePage
+   (`.action-badge`): 9px, muted, fondo del botón, borde sólo abajo. */
+.combo {
+  padding: 1px 5px;
+  border: none;
+  border-bottom: 1px solid color-mix(in srgb, var(--color-border) 40%, transparent);
+  border-radius: var(--radius-xs);
+  background: var(--color-bg);
+  color: var(--color-text-muted);
+  font-family: inherit;
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 0.3px;
+  white-space: nowrap;
+}
+
+.comboCapturing {
+  color: var(--color-accent);
+  border-bottom-color: var(--color-accent);
+}
+
+/* ── Aviso de importación (mismo aire que el bloque de fuente de Apariencia) ─ */
+
+.notice {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  font-size: var(--text-xs);
+  color: var(--color-text-secondary);
+}
+
+.statOk {
+  color: #3fb950;
+}
+
+.error {
+  margin: 0;
+  font-size: var(--text-xs);
+  color: #f85149;
+}
+
+.preview {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  max-height: 200px;
+  overflow: auto;
+}
+
+.previewRow,
+.previewRowSkip {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 2px 0;
+  font-size: 11px;
+}
+
+.previewRowSkip {
+  opacity: 0.7;
+}
+
+.previewMeta {
+  color: var(--color-text-muted);
+  font-family: ui-monospace, 'SF Mono', Consolas, monospace;
+  font-size: 10px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

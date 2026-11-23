@@ -1,0 +1,40 @@
+/*
+ * Copyright 2026 Scrakk Studio — fork Leand Shell, modificado por Leand
+ * SPDX-License-Identifier: Apache-2.0
+ * Licencia completa en LICENSE (Apache License 2.0).
+ */
+
+/* Chips de extensiones: mismo hover que el resto de la statusbar (cuadrado
+   con esquinas redondeadas, radio chico, `--color-hover`). */
+
+.item {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0 var(--space-2);
+  height: 22px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-text-muted, #9aa0a6);
+  font: inherit;
+  font-size: 12px;
+  line-height: 1;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.item:hover:not(:disabled) {
+  color: var(--color-text, #e6e6e6);
+  background: var(--color-hover, rgb(255 255 255 / 7%));
+}
+
+.item:disabled {
+  cursor: default;
+}
+
+.text {
+  max-width: 22ch;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

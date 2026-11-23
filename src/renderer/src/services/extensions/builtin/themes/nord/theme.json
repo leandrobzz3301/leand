@@ -1,0 +1,121 @@
+{
+  "name": "Nord",
+  "type": "dark",
+  "colors": {
+    "bg": "#2e3440",
+    "surface": "#3b4252",
+    "border": "#434c5e",
+    "accent": "#88c0d0",
+    "text": "#eceff4",
+    "textSecondary": "#d8dee9",
+    "textMuted": "#616e88",
+    "error": "#bf616a",
+    "warning": "#ebcb8b",
+    "success": "#a3be8c",
+    "info": "#81a1c1",
+    "scrollbarThumb": "#4c566a",
+    "scrollbarThumbHover": "#5c667a",
+    "indentGuide": "#434c5e",
+    "surfaceRaised": "#474d5c",
+    "hover": "#535967",
+    "active": "#5e6471",
+    "accentHover": "#94c6d5",
+    "accentActive": "#9dcbd8",
+    "errorHover": "#c7747c",
+    "onAccent": "#000000",
+    "onError": "#ffffff",
+    "borderStrong": "#5a6171",
+    "editorBg": "#3b4252",
+    "panelBorder": "#434c5e"
+  },
+  "tokenColors": [
+    {
+      "scope": "comment",
+      "foreground": "#616e88",
+      "fontStyle": "italic"
+    },
+    {
+      "scope": "string",
+      "foreground": "#a3be8c"
+    },
+    {
+      "scope": "constant.numeric",
+      "foreground": "#b48ead"
+    },
+    {
+      "scope": "constant.language",
+      "foreground": "#81a1c1"
+    },
+    {
+      "scope": "keyword",
+      "foreground": "#81a1c1"
+    },
+    {
+      "scope": "keyword.control",
+      "foreground": "#b48ead"
+    },
+    {
+      "scope": "keyword.operator",
+      "foreground": "#81a1c1"
+    },
+    {
+      "scope": "storage.type",
+      "foreground": "#81a1c1"
+    },
+    {
+      "scope": "storage.modifier",
+      "foreground": "#d08770"
+    },
+    {
+      "scope": "entity.name.function",
+      "foreground": "#88c0d0"
+    },
+    {
+      "scope": "support.function",
+      "foreground": "#88c0d0"
+    },
+    {
+      "scope": "entity.name.class, entity.name.type, support.class, support.type",
+      "foreground": "#8fbcbb"
+    },
+    {
+      "scope": "entity.name.tag",
+      "foreground": "#bf616a"
+    },
+    {
+      "scope": "entity.other.attribute-name",
+      "foreground": "#8fbcbb"
+    },
+    {
+      "scope": "variable, variable.other",
+      "foreground": "#eceff4"
+    },
+    {
+      "scope": "variable.parameter",
+      "foreground": "#d8dee9"
+    },
+    {
+      "scope": "variable.object.property, meta.object-literal.key, support.type.property-name",
+      "foreground": "#d08770"
+    },
+    {
+      "scope": "punctuation",
+      "foreground": "#d8dee9"
+    },
+    {
+      "scope": "markup.heading",
+      "foreground": "#88c0d0",
+      "fontStyle": "bold"
+    },
+    {
+      "scope": "markup.bold",
+      "foreground": "#8fbcbb",
+      "fontStyle": "bold"
+    },
+    {
+      "scope": "markup.italic",
+      "foreground": "#a3be8c",
+      "fontStyle": "italic"
+    }
+  ]
+}

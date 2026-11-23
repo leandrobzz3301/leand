@@ -1,0 +1,58 @@
+/*
+ * Copyright 2026 Scrakk Studio — fork Leand Shell, modificado por Leand
+ * SPDX-License-Identifier: Apache-2.0
+ * Licencia completa en LICENSE (Apache License 2.0).
+ */
+
+/* Árbol de splits (estilo VS Code): los lados se reparten el espacio con el
+   mismo ResizeHandle que separa los slots. Cada hoja es una tarjeta con su
+   borde (igual que los slots exteriores) pero SIN redondeo: entre dos grupos
+   se ven DOS bordes con el ResizeHandle en el medio. */
+
+.split {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+}
+
+.split[data-dir='column'] {
+  flex-direction: column;
+}
+
+.side {
+  display: flex;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* Hoja DENTRO de un split: tarjeta con borde propio (igual que los slots
+   exteriores) y esquinas CUADRADAS — el redondeo queda solo en la tarjeta
+   que contiene el split. Los bordes de ambos lados quedan visibles juntos,
+   flanqueando el ResizeHandle. */
+.leaf {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  background: var(--color-bg);
+  border: 1px solid color-mix(in srgb, var(--color-border) 35%, transparent);
+  border-radius: 0;
+}
+
+/* Raíz leaf (slot SIN partir): lisa, sin tarjeta propia — la tarjeta
+   exterior (.slot / .center / .slotBottom) ya aporta borde y fondo. */
+.leafRoot {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* Cada hoja conserva su borde en los CUATRO lados (mismo color que el resto
+   de paneles): entre dos grupos quedan DOS bordes con el ResizeHandle en el
+   medio, igual que la separación entre slots. El handle solo cierra el
+   perímetro en sus lados (ver ResizeHandle.module.css). */

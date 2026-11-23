@@ -1,0 +1,16 @@
+/*
+ * Copyright 2026 Scrakk Studio — fork Leand Shell, modificado por Leand
+ * SPDX-License-Identifier: Apache-2.0
+ * Licencia completa en LICENSE (Apache License 2.0).
+ */
+
+.shell {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow: hidden;
+  /* Sin `background` acá: esta capa se pinta DESPUÉS de los hijos con
+     z-index negativo y tapaba el fondo del evento (y la imagen del theme).
+     El color base ya lo pone `body { background: var(--color-bg) }`. */
+  color: var(--color-text);
+}

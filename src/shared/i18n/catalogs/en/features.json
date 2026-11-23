@@ -1,0 +1,17 @@
+{
+  "features.acciones.del.strip": "Strip actions",
+  "features.activas": "Active",
+  "features.cerrar.notificacion": "Close notification",
+  "features.historial": "History",
+  "features.la.tab.activa": "Active tab",
+  "features.limpiar": "Clear",
+  "features.nueva.tab": "New tab",
+  "features.opciones.de.la.tab.activa": "Options on the active tab",
+  "features.pagina.anterior": "Previous page",
+  "features.pagina.siguiente": "Next page",
+  "features.panel": "Panel",
+  "features.sin.notificaciones.todavia": "No notifications yet",
+  "features.sin.opciones": "No options",
+  "features.tabs.abiertas": "Open tabs",
+  "features.usetooldockhost.fuera.de.tooldockhostprovider": "useToolDockHost outside of <tooldockhostprovider></tooldockhostprovider>"
+}

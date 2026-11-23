@@ -1,0 +1,145 @@
+{
+  "name": "Ros├® Pine Dawn",
+  "type": "light",
+  "colors": {
+    "bg": "#faf4ed",
+    "surface": "#fffaf3",
+    "border": "#dfdad9",
+    "accent": "#d7827e",
+    "text": "#575279",
+    "textSecondary": "#797593",
+    "textMuted": "#9893a5",
+    "error": "#b4637a",
+    "warning": "#ea9d34",
+    "success": "#56949f",
+    "info": "#286983",
+    "scrollbarThumb": "#cecacd",
+    "scrollbarThumbHover": "#b4b0b3",
+    "indentGuide": "#e4dfde",
+    "surfaceRaised": "#fffaf4",
+    "hover": "#fffbf4",
+    "active": "#fffbf5",
+    "accentHover": "#db8e8b",
+    "accentActive": "#de9895",
+    "errorHover": "#bd768a",
+    "onAccent": "#ffffff",
+    "onError": "#ffffff",
+    "borderStrong": "#e3dede",
+    "editorBg": "#fffaf3",
+    "panelBorder": "#dfdad9"
+  },
+  "tokenColors": [
+    {
+      "scope": "comment",
+      "foreground": "#9893a5",
+      "fontStyle": "italic"
+    },
+    {
+      "scope": "string",
+      "foreground": "#ea9d34"
+    },
+    {
+      "scope": "constant.numeric",
+      "foreground": "#d7827e"
+    },
+    {
+      "scope": "constant.language",
+      "foreground": "#d7827e"
+    },
+    {
+      "scope": "keyword",
+      "foreground": "#286983"
+    },
+    {
+      "scope": "storage.type",
+      "foreground": "#56949f"
+    },
+    {
+      "scope": "entity.name.function",
+      "foreground": "#d7827e"
+    },
+    {
+      "scope": "entity.name.class",
+      "foreground": "#907aa9"
+    },
+    {
+      "scope": "variable",
+      "foreground": "#575279"
+    },
+    {
+      "scope": "entity.name.tag",
+      "foreground": "#b4637a"
+    },
+    {
+      "scope": "punctuation",
+      "foreground": "#9893a5"
+    },
+    {
+      "scope": "keyword.control",
+      "foreground": "#286983"
+    },
+    {
+      "scope": "keyword.operator",
+      "foreground": "#797593"
+    },
+    {
+      "scope": "storage.modifier",
+      "foreground": "#56949f"
+    },
+    {
+      "scope": "support.function",
+      "foreground": "#d7827e"
+    },
+    {
+      "scope": "entity.name.type",
+      "foreground": "#907aa9"
+    },
+    {
+      "scope": "support.class",
+      "foreground": "#907aa9"
+    },
+    {
+      "scope": "support.type",
+      "foreground": "#907aa9"
+    },
+    {
+      "scope": "entity.other.attribute-name",
+      "foreground": "#ea9d34"
+    },
+    {
+      "scope": "variable.other",
+      "foreground": "#575279"
+    },
+    {
+      "scope": "variable.parameter",
+      "foreground": "#56949f"
+    },
+    {
+      "scope": "variable.object.property",
+      "foreground": "#797593"
+    },
+    {
+      "scope": "meta.object-literal.key",
+      "foreground": "#797593"
+    },
+    {
+      "scope": "support.type.property-name",
+      "foreground": "#797593"
+    },
+    {
+      "scope": "markup.heading",
+      "foreground": "#286983",
+      "fontStyle": "bold"
+    },
+    {
+      "scope": "markup.bold",
+      "foreground": "#b4637a",
+      "fontStyle": "bold"
+    },
+    {
+      "scope": "markup.italic",
+      "foreground": "#ea9d34",
+      "fontStyle": "italic"
+    }
+  ]
+}

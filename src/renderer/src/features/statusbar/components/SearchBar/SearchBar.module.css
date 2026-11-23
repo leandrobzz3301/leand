@@ -1,0 +1,57 @@
+/*
+ * Copyright 2026 Scrakk Studio — fork Leand Shell, modificado por Leand
+ * SPDX-License-Identifier: Apache-2.0
+ * Licencia completa en LICENSE (Apache License 2.0).
+ */
+
+/* SearchBar — trigger compacto de la paleta en la statusbar.
+   Centrado absoluto respecto al .bar (position: relative en StatusBar). */
+
+.wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 20px;
+  padding: 0 var(--space-2);
+  background: var(--color-hover);
+  border: none;
+  border-radius: var(--radius-sm);
+  /* Ancho de referencia; el componente lo recorta por medición (inline style). */
+  width: 220px;
+  min-width: 0;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  color: var(--color-text-secondary);
+  font-family: inherit;
+  font-size: var(--text-xs);
+  cursor: pointer;
+  transition:
+    background-color var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out);
+}
+
+.wrapper:hover {
+  background: var(--color-active);
+  color: var(--color-text);
+}
+
+.icon {
+  flex-shrink: 0;
+}
+
+/* Modo botón-icono (ventana angosta): se ve como la campana/ajustes. */
+.compact {
+  padding: 0;
+  gap: 0;
+}
+
+.label {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 1;
+  min-width: 0;
+}

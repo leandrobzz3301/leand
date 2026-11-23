@@ -1,0 +1,41 @@
+// Copyright 2026 Scrakk Studio — fork Leand Shell, modificado por Leand
+// SPDX-License-Identifier: Apache-2.0
+// Licencia completa en LICENSE (Apache License 2.0).
+
+import { resolve } from 'node:path'
+import { defineConfig } from 'vitest/config'
+
+const r = (...parts: string[]): string => resolve(__dirname, ...parts)
+
+export default defineConfig({
+  resolve: {
+    // Array ordenado: primero los prefijos largos para que '@ui/Modal' no
+    // lo capture la clave exacta '@ui' (deep @ui/* fallaba con "Cannot find
+    // package" en tests aunque Vite dev lo resuelve).
+    alias: [
+      { find: '@features/', replacement: r('src/renderer/src/features/') },
+      { find: '@services/', replacement: r('src/renderer/src/services/') },
+      { find: '@core/', replacement: r('src/renderer/src/core/') },
+      { find: '@layout/', replacement: r('src/renderer/src/components/layout/') },
+      { find: '@ui/', replacement: r('src/renderer/src/components/ui/') },
+      { find: '@shared/', replacement: r('src/shared/') },
+      { find: '@features', replacement: r('src/renderer/src/features') },
+      { find: '@services', replacement: r('src/renderer/src/services') },
+      { find: '@core', replacement: r('src/renderer/src/core') },
+      { find: '@layout', replacement: r('src/renderer/src/components/layout') },
+      { find: '@ui', replacement: r('src/renderer/src/components/ui/index.ts') },
+      { find: '@shared', replacement: r('src/shared') }
+    ]
+  },
+  // Defines de build compartidos por el renderer y los tests del shell.
+  define: {
+    __APP_VERSION__: JSON.stringify('0.0.0-test'),
+    __BUILD_ID__: JSON.stringify('test')
+  },
+  test: {
+    include: ['tests/**/*.test.ts'],
+    testTimeout: 20_000,
+    hookTimeout: 20_000,
+    env: {}
+  }
+})

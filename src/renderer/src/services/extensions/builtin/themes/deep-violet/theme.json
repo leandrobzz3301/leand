@@ -1,0 +1,133 @@
+{
+  "name": "Deep Violet",
+  "type": "dark",
+  "colors": {
+    "bg": "#0a0a0f",
+    "surface": "#12121a",
+    "border": "#1e1e2a",
+    "accent": "#4E11BA",
+    "text": "#e0e0e8",
+    "textSecondary": "#9090a0",
+    "textMuted": "#606070",
+    "error": "#ff5555",
+    "warning": "#ffb86c",
+    "success": "#50fa7b",
+    "info": "#8be9fd",
+    "scrollbarThumb": "#3a3a4a",
+    "scrollbarThumbHover": "#4a4a5a",
+    "indentGuide": "#252530",
+    "surfaceRaised": "#202028",
+    "hover": "#2e2e35",
+    "active": "#3d3d43",
+    "accentHover": "#6029c1",
+    "accentActive": "#6e3cc6",
+    "errorHover": "#ff6969",
+    "onAccent": "#ffffff",
+    "onError": "#ffffff",
+    "borderStrong": "#393944",
+    "editorBg": "#12121a",
+    "panelBorder": "#1e1e2a"
+  },
+  "tokenColors": [
+    {
+      "scope": "comment",
+      "foreground": "#606070",
+      "fontStyle": "italic"
+    },
+    {
+      "scope": "string",
+      "foreground": "#50fa7b"
+    },
+    {
+      "scope": "constant.numeric",
+      "foreground": "#ffb86c"
+    },
+    {
+      "scope": "constant.language",
+      "foreground": "#ffb86c"
+    },
+    {
+      "scope": "keyword",
+      "foreground": "#ff79c6"
+    },
+    {
+      "scope": "keyword.control",
+      "foreground": "#ff79c6"
+    },
+    {
+      "scope": "keyword.operator",
+      "foreground": "#9090a0"
+    },
+    {
+      "scope": "storage.type",
+      "foreground": "#c084fc",
+      "fontStyle": "italic"
+    },
+    {
+      "scope": "storage.modifier",
+      "foreground": "#c084fc"
+    },
+    {
+      "scope": "entity.name.function",
+      "foreground": "#8be9fd"
+    },
+    {
+      "scope": "entity.name.class",
+      "foreground": "#bd93f9"
+    },
+    {
+      "scope": "entity.name.type",
+      "foreground": "#bd93f9"
+    },
+    {
+      "scope": "entity.other.attribute-name",
+      "foreground": "#8be9fd"
+    },
+    {
+      "scope": "variable",
+      "foreground": "#e0e0e8"
+    },
+    {
+      "scope": "variable.parameter",
+      "foreground": "#ffb86c",
+      "fontStyle": "italic"
+    },
+    {
+      "scope": "support.function",
+      "foreground": "#8be9fd"
+    },
+    {
+      "scope": "support.class",
+      "foreground": "#bd93f9"
+    },
+    {
+      "scope": "support.type",
+      "foreground": "#bd93f9"
+    },
+    {
+      "scope": "punctuation",
+      "foreground": "#9090a0"
+    },
+    {
+      "scope": "meta.tag",
+      "foreground": "#ff5555"
+    },
+    {
+      "scope": "entity.name.tag",
+      "foreground": "#ff5555"
+    },
+    {
+      "scope": "markup.heading",
+      "foreground": "#d8b4fe",
+      "fontStyle": "bold"
+    },
+    {
+      "scope": "markup.bold",
+      "fontStyle": "bold"
+    },
+    {
+      "scope": "markup.italic",
+      "fontStyle": "italic"
+    }
+  ]
+}

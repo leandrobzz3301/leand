@@ -1,0 +1,145 @@
+{
+  "name": "Tokyo Night",
+  "type": "dark",
+  "colors": {
+    "bg": "#1a1b26",
+    "surface": "#24283b",
+    "border": "#414868",
+    "accent": "#7aa2f7",
+    "text": "#a9b1d6",
+    "textSecondary": "#787c99",
+    "textMuted": "#565f89",
+    "error": "#f7768e",
+    "warning": "#e0af68",
+    "success": "#9ece6a",
+    "info": "#7dcfff",
+    "scrollbarThumb": "#414868",
+    "scrollbarThumbHover": "#565f89",
+    "indentGuide": "#292e42",
+    "surfaceRaised": "#313547",
+    "hover": "#3e4253",
+    "active": "#4b4f5e",
+    "accentHover": "#87abf8",
+    "accentActive": "#92b3f8",
+    "errorHover": "#f8869c",
+    "onAccent": "#000000",
+    "onError": "#ffffff",
+    "borderStrong": "#585e7a",
+    "editorBg": "#24283b",
+    "panelBorder": "#414868"
+  },
+  "tokenColors": [
+    {
+      "scope": "comment",
+      "foreground": "#565f89",
+      "fontStyle": "italic"
+    },
+    {
+      "scope": "string",
+      "foreground": "#9ece6a"
+    },
+    {
+      "scope": "constant.numeric",
+      "foreground": "#ff9e64"
+    },
+    {
+      "scope": "constant.language",
+      "foreground": "#e0af68"
+    },
+    {
+      "scope": "keyword",
+      "foreground": "#bb9af7"
+    },
+    {
+      "scope": "keyword.control",
+      "foreground": "#bb9af7"
+    },
+    {
+      "scope": "keyword.operator",
+      "foreground": "#787c99"
+    },
+    {
+      "scope": "storage.type",
+      "foreground": "#7dcfff"
+    },
+    {
+      "scope": "storage.modifier",
+      "foreground": "#7dcfff"
+    },
+    {
+      "scope": "entity.name.function",
+      "foreground": "#7aa2f7"
+    },
+    {
+      "scope": "support.function",
+      "foreground": "#7aa2f7"
+    },
+    {
+      "scope": "entity.name.class",
+      "foreground": "#f7768e"
+    },
+    {
+      "scope": "entity.name.type",
+      "foreground": "#2ac3de"
+    },
+    {
+      "scope": "support.class",
+      "foreground": "#7aa2f7"
+    },
+    {
+      "scope": "support.type",
+      "foreground": "#2ac3de"
+    },
+    {
+      "scope": "entity.name.tag",
+      "foreground": "#f7768e"
+    },
+    {
+      "scope": "entity.other.attribute-name",
+      "foreground": "#2ac3de"
+    },
+    {
+      "scope": "variable",
+      "foreground": "#c0caf5"
+    },
+    {
+      "scope": "variable.other",
+      "foreground": "#c0caf5"
+    },
+    {
+      "scope": "variable.parameter",
+      "foreground": "#ff9e64"
+    },
+    {
+      "scope": "variable.object.property",
+      "foreground": "#7dcfff"
+    },
+    {
+      "scope": "meta.object-literal.key",
+      "foreground": "#2ac3de"
+    },
+    {
+      "scope": "support.type.property-name",
+      "foreground": "#7dcfff"
+    },
+    {
+      "scope": "punctuation",
+      "foreground": "#787c99"
+    },
+    {
+      "scope": "markup.heading",
+      "foreground": "#bb9af7",
+      "fontStyle": "bold"
+    },
+    {
+      "scope": "markup.bold",
+      "foreground": "#bb9af7",
+      "fontStyle": "bold"
+    },
+    {
+      "scope": "markup.italic",
+      "foreground": "#a9b1d6",
+      "fontStyle": "italic"
+    }
+  ]
+}

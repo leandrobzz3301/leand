@@ -1,0 +1,104 @@
+/*
+ * Copyright 2026 Scrakk Studio — fork Leand Shell, modificado por Leand
+ * SPDX-License-Identifier: Apache-2.0
+ * Licencia completa en LICENSE (Apache License 2.0).
+ */
+
+/* ==========================================================================
+   TOKENS DE DISEÑO — módulo core/theme
+   Estructura: radios, espaciado, tipografía y motion.
+   Los colores NO viven aquí: son tema, y vienen de los theme.json
+   del sistema de extensiones (services/extensions/builtin/themes).
+   ========================================================================== */
+
+/*
+ * Radios REGISTRADOS (no sólo variables): un `@property` con `syntax` vuelve la
+ * custom property ANIMABLE. Así, al cambiar de tema el valor se INTERPOLA y todo
+ * el chrome que usa `var(--radius-*)` sigue la animación en vivo (ver la
+ * `transition` de `:root.theme-animate`). Sin el registro, las variables saltan
+ * de golpe porque las custom properties no tienen tipo y no son interpolables.
+ */
+@property --radius-panel {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 12px;
+}
+@property --radius-md {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 12px;
+}
+@property --radius-sm {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 8px;
+}
+@property --radius-xs {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 4px;
+}
+@property --radius-input {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 10px;
+}
+
+:root {
+  /* Radios — estética cápsula */
+  --radius-capsule: 9999px;
+  --radius-xl: 24px;
+  --radius-lg: 18px;
+  --radius-md: 12px;
+  --radius-sm: 8px;
+  --radius-xs: 4px;
+  --radius-input: 10px;
+  /* Radio de los PANELES del layout. Es DINÁMICO: un tema lo redefine desde su
+     JSON (`radius`) y una extensión puede overridearlo en runtime. 0 = modo
+     "rect" (sin esquinas redondeadas). */
+  --radius-panel: var(--radius-md);
+
+  /* Espaciado */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+
+  /* Tipografía */
+  --font-sans:
+    'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Ubuntu, Cantarell,
+    'Noto Sans', sans-serif;
+  --text-xs: 12px;
+  --text-sm: 13px;
+  --text-md: 15px;
+  --text-lg: 17px;
+  --text-xl: 22px;
+  --leading-tight: 1.25;
+  --leading-normal: 1.5;
+
+  /* Motion — transiciones planas, sin glow */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --duration-fast: 120ms;
+  --duration-base: 200ms;
+
+  /* Geometría de ventana (38 debe coincidir con TITLEBAR_HEIGHT en el main) */
+  --titlebar-height: 38px;
+}
+
+/*
+ * Al CAMBIAR de tema, el radio se anima en vivo (no salta). La clase la pone
+ * `logic.ts` recién DESPUÉS del primer pintado: el tema inicial no se anima
+ * (evita el morph de arranque desde los radios por defecto). Sólo se animan los
+ * radios; los colores siguen cambiando de golpe.
+ */
+:root.theme-animate {
+  transition:
+    --radius-panel var(--duration-base) var(--ease-out),
+    --radius-md var(--duration-base) var(--ease-out),
+    --radius-sm var(--duration-base) var(--ease-out),
+    --radius-xs var(--duration-base) var(--ease-out),
+    --radius-input var(--duration-base) var(--ease-out);
+}

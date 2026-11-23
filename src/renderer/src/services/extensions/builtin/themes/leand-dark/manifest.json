@@ -1,0 +1,18 @@
+{
+  "id": "leand-dark",
+  "name": "Leand Dark",
+  "version": "0.1.0",
+  "author": "Leand Studio",
+  "description": "Tema Leand Dark — builtin (contribution themes).",
+  "engine": ">=0.1.0",
+  "contributes": {
+    "themes": [
+      {
+        "id": "leand-dark",
+        "name": "Leand Dark",
+        "type": "dark",
+        "path": "./theme.json"
+      }
+    ]
+  }
+}

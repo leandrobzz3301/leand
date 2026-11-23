@@ -1,0 +1,16 @@
+{
+  "statusbar.abrir.paleta.de.comandos": "Open command palette",
+  "statusbar.ajustes": "Settings",
+  "statusbar.barra.de.estado": "Status bar",
+  "statusbar.comandos": "Commands…",
+  "statusbar.historial.de.notificaciones": "Notification history",
+  "statusbar.mostrar": "Show",
+  "statusbar.notificaciones": "Notifications",
+  "statusbar.ocultar": "Hide",
+  "statusbar.paleta.de.comandos.mod.shift": "Command Palette (Mod+Shift+P)",
+  "statusbar.toggle.bottom": "Bottom panel",
+  "statusbar.toggle.center": "Center panel",
+  "statusbar.toggle.left": "Left panel",
+  "statusbar.toggle.right": "Right panel",
+  "statusbar.visibilidad.de.paneles": "Panel visibility"
+}

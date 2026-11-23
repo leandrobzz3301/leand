@@ -1,0 +1,150 @@
+# Copyright 2026 Scrakk Studio — fork Leand Shell, modificado por Leand
+# SPDX-License-Identifier: Apache-2.0
+# Licencia completa en LICENSE (Apache License 2.0).
+
+# Empaquetado Electron — pensado para ENTREGAR builds.
+#
+# Objetivo: que el artefacto no filtre más de lo necesario.
+#  - asar con solo lo de runtime (nada de fuentes, docs, tests, tools, secretos).
+#  - sin sourcemaps (los delata prod: `sourcemap: false` en electron-vite.prod).
+#  - el icono vive en `assets/leand-studio-b.png` — el MISMO que pinta la ventana
+#    (`getAppIcon()`). Un solo icono para las tres plataformas y para la ventana.
+#
+# Firma de código (win/mac) se agrega cuando haya certificados. ASAR integrity
+# se controla desde el main (ver EnableEmbeddedAsarIntegrityValidation).
+
+appId: art.leand.shell
+productName: Leand Shell
+copyright: Copyright © Leand
+author: Leand <founder@leand.art>
+homepage: https://leand.art
+
+directories:
+  output: release
+  buildResources: build-resources
+
+# Nombre estable para TODOS los artefactos.
+artifactName: "Leand-Shell-${version}.${ext}"
+
+asar: true
+
+# Fuses de Electron (se aplican al empaquetar). Sin esto, cualquiera puede
+# reabrir la app empaquetada como Node (`ELECTRON_RUN_AS_NODE`) o inyectar
+# `NODE_OPTIONS`/`--inspect` para ejecutar código en el proceso main.
+electronFuses:
+  # Necesario para lanzar el Extension Host como Node puro con `--permission`
+  # (el `utilityProcess` de Electron no aplica el modelo de permisos).
+  runAsNode: true
+  enableNodeOptionsEnvironmentVariable: false
+  enableNodeCliInspectArguments: false
+  enableCookieEncryption: true
+  onlyLoadAppFromAsar: true
+# Fuera del asar: todo lo que el sistema operativo tiene que abrir como ARCHIVO
+# REAL, no como ruta virtual del archivo.
+#  - los .node (nativos) no pueden ejecutarse desde adentro del asar;
+#  - los scripts que se lanzan como PROCESO HIJO con `utilityProcess.fork`
+#    (host de extensiones y worker de tree-sitter). Si quedan adentro, algunas
+#    distros (SELinux, noexec…) no los pueden ejecutar y la capa de extensiones
+#    —y con ella los .scm del resaltado— no arranca nunca.
+asarUnpack:
+  - '**/*.node'
+  # web-tree-sitter lo carga el worker de tree-sitter con un `require` de nivel
+  # superior. El worker corre DESEMPACADO (ver spawnEntry.ts) y Node NO resuelve
+  # módulos que están adentro del asar desde una ruta desempacada.
+  - '**/node_modules/web-tree-sitter/**'
+  - out/main/extension-host.js
+  # El host corre como Node puro (sandbox `--permission`), sin el parche asar
+  # de Electron: sus chunks tienen que estar desempacados o el require falla.
+  - out/main/chunks/**
+  - out/main/tree-sitter-worker.js
+  - out/main/*.node
+
+# Recursos extra: sólo el icono de la app en runtime (window icon en
+# Windows/Linux). `assets/` está EXCLUIDO de `files`, así que hay que copiarlo
+# a resources/ para que `getAppIcon()` lo encuentre empaquetado.
+extraResources:
+  - from: assets
+    to: assets
+    filter:
+      - leand-studio-b.png
+  # Apache-2.0 §4(a): los binarios distribuidos incluyen la licencia y el NOTICE
+  # (van a `resources/`, fuera del asar, junto al resto de recursos).
+  - from: .
+    to: .
+    filter:
+      - LICENSE
+      - NOTICE
+
+# El shell no tiene addons nativos que reconstruir (sin node-pty, sin search).
+npmRebuild: false
+
+# Solo lo que corre. Todo lo demás (fuentes, docs, tests, tools, secretos) NO
+# entra al paquete.
+files:
+  - out/**/*
+  - package.json
+  - '!**/*.map'
+  - '!**/*.ts'
+  - '!**/*.tsx'
+  - '!**/*.md'
+  - '!**/.env*'
+  - '!**/.dev.vars*'
+  - '!docs/**'
+  - '!tests/**'
+  - '!tools/**'
+  - '!native/**'
+  - '!files-otherapps/**'
+  - '!BorealChat-tauri/**'
+  - '!.opencode/**'
+  - '!.github/**'
+  - '!**/tsconfig*.json'
+  - '!**/vitest.config.*'
+  - '!**/electron.vite.config.*'
+
+linux:
+  target:
+    - AppImage
+    - deb
+    # tar.gz: el paquete portable para quien no usa gestor de paquetes ni
+    # AppImage (FUSE). Es el mismo linux-unpacked comprimido.
+    - tar.gz
+  category: Development
+  icon: assets/leand-studio-b.png
+  # Asocia las ventanas al .desktop (WM_CLASS) en Linux.
+  syncDesktopName: true
+  # Dependencias de runtime de Electron en Debian/Ubuntu.
+  depends:
+    - libnss3
+    - libatk1.0-0
+    - libatk-bridge2.0-0
+    - libcups2
+    - libdrm2
+    - libgtk-3-0
+    - libxkbcommon0
+    - libxcomposite1
+    - libxdamage1
+    - libxrandr2
+    - libgbm1
+    - libasound2
+    - libpango-1.0-0
+    - libcairo2
+    - libx11-6
+    - libxext6
+    - libxfixes3
+    - libxss1
+    - libglib2.0-0
+  deb:
+    # Nombre del paquete en dpkg/apt: `apt install leand-shell`.
+    packageName: leand-shell
+    section: utils
+    priority: optional
+
+win:
+  target:
+    - nsis
+  icon: assets/leand-studio-b.png
+
+nsis:
+  artifactName: "Leand-Shell-${version}.${ext}"
+
+# Solo Windows y Linux. No hay target macOS ni se publican artefactos para él.

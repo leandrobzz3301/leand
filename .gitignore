@@ -1,0 +1,69 @@
+# Dependencias
+node_modules/
+
+# Builds
+out/
+dist/
+.vite/
+
+# Rust nativo (leand-search)
+native/search/target/
+native/search/npm/
+native/search/*.node
+
+# Logs
+*.log
+npm-debug.log*
+
+# Sistema
+.DS_Store
+Thumbs.db
+release/
+
+# Ignorados repo publico
+files-otherapps/
+build-resources/
+# Extensiones de autor (paquetes .sef + fuentes). No versionar.
+# Anclado a la raíz: `extensions/` a secas también ignoraba
+# `src/renderer/src/services/extensions/` (código real del IDE).
+/extensions/
+# Herramienta admin local (usa service_role, solo para mí): no versionar.
+# El patrón cubre también backups/archivos sueltos (`tools/admin.zip`): un
+# `git add -A` los publicaría en el repo público con la service_role dentro.
+tools/admin
+tools/admin.zip
+
+# Backups y artefactos comprimidos locales: pueden contener .env o claves.
+*.zip
+*.7z
+*.tar.gz
+*.bak
+*.orig
+.codebase-memory/
+.freebuff/
+.jokit/
+.opencode/
+.jokitignore
+.stfolder/
+.perf/
+# Planes internos (decisiones sin shippear y spoilers de easter eggs): el repo
+# es público, esto NO se versiona.
+plans/
+
+# Secretos locales (R2, keys de dev) — NUNCA commitear
+.env
+
+# Estado local del IDE por proyecto (agentes/runtime). No versionar.
+.leand/
+
+# Bundle de docs generado (lo publica el workflow a R2)
+docs/.generated/
+
+# Caché local de la CLI de Supabase
+supabase/.temp/
+
+# Video promo de presentación (proyecto aislado, no versionar)
+video/
+
+# Nota local: cómo probar en Windows sin release oficial (build a Gofile).
+WINDOWS-TESTING.md

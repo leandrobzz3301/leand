@@ -1,0 +1,24 @@
+/*
+ * Copyright 2026 Scrakk Studio — fork Leand Shell, modificado por Leand
+ * SPDX-License-Identifier: Apache-2.0
+ * Licencia completa en LICENSE (Apache License 2.0).
+ */
+
+/* Cuerpo de los diálogos que una extensión abre vía `api.dialogs.confirm`.
+   El cromo (overlay, título, foco, Esc) lo pinta ModalHost: aquí sólo va el
+   contenido, con los tokens de tema del shell. */
+
+.message {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--text-sm);
+  line-height: 1.5;
+  white-space: pre-wrap;
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+}

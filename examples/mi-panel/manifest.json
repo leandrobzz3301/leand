@@ -1,0 +1,31 @@
+{
+  "id": "mi-panel",
+  "name": "Mi Panel",
+  "version": "0.1.0",
+  "author": "shell",
+  "description": "Extensión de prueba: un panel, un botón y un diálogo del shell.",
+  "engine": ">=0.1.0",
+  "permissions": [],
+  "entry": "dist/modules.js",
+  "contributes": {
+    "panels": [
+      {
+        "id": "mi-panel",
+        "title": "Mi Panel",
+        "closable": true,
+        "component": "panels/Panel.tsx"
+      }
+    ],
+    "activityBar": [
+      {
+        "id": "mi-panel-btn",
+        "label": "Mi Panel",
+        "icon": "icons/button.tsx",
+        "side": "left",
+        "target": "left",
+        "panelId": "mi-panel",
+        "order": 10
+      }
+    ]
+  }
+}

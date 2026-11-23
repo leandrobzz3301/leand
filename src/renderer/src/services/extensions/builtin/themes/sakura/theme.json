@@ -1,0 +1,145 @@
+{
+  "name": "Sakura",
+  "type": "dark",
+  "colors": {
+    "bg": "#2a1f2d",
+    "surface": "#3a2f3d",
+    "border": "#5a4a5d",
+    "accent": "#ffb7c5",
+    "text": "#fce4ec",
+    "textSecondary": "#f8bbd9",
+    "textMuted": "#7a5a6a",
+    "error": "#ff5252",
+    "warning": "#ffab91",
+    "success": "#80cbc4",
+    "info": "#81d4fa",
+    "scrollbarThumb": "#5a4a5d",
+    "scrollbarThumbHover": "#6a5a6d",
+    "indentGuide": "#4a3a4d",
+    "surfaceRaised": "#463b49",
+    "hover": "#524854",
+    "active": "#5d5460",
+    "accentHover": "#ffbecb",
+    "accentActive": "#ffc4cf",
+    "errorHover": "#ff6767",
+    "onAccent": "#000000",
+    "onError": "#ffffff",
+    "borderStrong": "#6e6070",
+    "editorBg": "#3a2f3d",
+    "panelBorder": "#5a4a5d"
+  },
+  "tokenColors": [
+    {
+      "scope": "comment",
+      "foreground": "#7a5a6a",
+      "fontStyle": "italic"
+    },
+    {
+      "scope": "string",
+      "foreground": "#80cbc4"
+    },
+    {
+      "scope": "constant.numeric",
+      "foreground": "#ffab91"
+    },
+    {
+      "scope": "constant.language",
+      "foreground": "#ff5252"
+    },
+    {
+      "scope": "keyword",
+      "foreground": "#ffb7c5"
+    },
+    {
+      "scope": "keyword.control",
+      "foreground": "#ffb7c5"
+    },
+    {
+      "scope": "keyword.operator",
+      "foreground": "#7a5a6a"
+    },
+    {
+      "scope": "storage.type",
+      "foreground": "#80cbc4"
+    },
+    {
+      "scope": "storage.modifier",
+      "foreground": "#80cbc4"
+    },
+    {
+      "scope": "entity.name.function",
+      "foreground": "#81d4fa"
+    },
+    {
+      "scope": "support.function",
+      "foreground": "#81d4fa"
+    },
+    {
+      "scope": "entity.name.class",
+      "foreground": "#ffab91"
+    },
+    {
+      "scope": "entity.name.type",
+      "foreground": "#ffab91"
+    },
+    {
+      "scope": "support.class",
+      "foreground": "#81d4fa"
+    },
+    {
+      "scope": "support.type",
+      "foreground": "#80cbc4"
+    },
+    {
+      "scope": "entity.name.tag",
+      "foreground": "#ff5252"
+    },
+    {
+      "scope": "entity.other.attribute-name",
+      "foreground": "#f8bbd9"
+    },
+    {
+      "scope": "variable",
+      "foreground": "#fce4ec"
+    },
+    {
+      "scope": "variable.other",
+      "foreground": "#fce4ec"
+    },
+    {
+      "scope": "variable.parameter",
+      "foreground": "#ffab91"
+    },
+    {
+      "scope": "variable.object.property",
+      "foreground": "#f8bbd9"
+    },
+    {
+      "scope": "meta.object-literal.key",
+      "foreground": "#f8bbd9"
+    },
+    {
+      "scope": "support.type.property-name",
+      "foreground": "#f8bbd9"
+    },
+    {
+      "scope": "punctuation",
+      "foreground": "#fce4ec"
+    },
+    {
+      "scope": "markup.heading",
+      "foreground": "#ffb7c5",
+      "fontStyle": "bold"
+    },
+    {
+      "scope": "markup.bold",
+      "foreground": "#ffb7c5",
+      "fontStyle": "bold"
+    },
+    {
+      "scope": "markup.italic",
+      "foreground": "#fce4ec",
+      "fontStyle": "italic"
+    }
+  ]
+}

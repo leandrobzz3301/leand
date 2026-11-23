@@ -1,0 +1,31 @@
+Leand Shell
+Copyright 2026 Scrakk Studio
+Modifications Copyright 2026 Leand
+
+This product is a fork of Scrakk Studio (https://scrakk.art) and is distributed
+under the Apache License, Version 2.0. The full license text is in LICENSE.
+
+The following changes were made in this fork ("Leand Shell"):
+
+- Rebranded the application from Scrakk Studio to Leand Shell (product name,
+  package name, app id, icons, strings, documentation and links).
+- Removed the IDE from the core: the agent chat, the AI providers/tools/skills,
+  the code editor, the file explorer, Git, LSP, completion, terminal, search and
+  the language/grammar pack are no longer part of this codebase.
+- Kept and refactored the shell infrastructure: layout engine, activity bars,
+  ToolDock, command and event buses, modals, notifications, tooltips, overlays,
+  storage/secrets, jailed filesystem, permissions, Extension Host, themes,
+  icons, i18n and window controls.
+- Reworked the extension system API so panels, tools and editors are provided by
+  extensions instead of the core, and added the `contributes.tokens` extension
+  point plus a per-type extension style registry.
+- Restored the account and extension-store backend (account, market, IPC, image
+  upload, SQL under `docs/backend`) as part of the extension system.
+- Replaced the original logo and app icon with new artwork.
+
+The names, logos and trademarks "Scrakk", "Scrakk Studio", "Leand" and
+"Leand Shell" are the property of their respective owners and are not granted
+by the Apache License 2.0 (see section 6 of the license).
+
+Files modified by this fork carry a notice in their header referencing this
+file.

@@ -1,0 +1,145 @@
+{
+  "name": "Ice Cold",
+  "type": "dark",
+  "colors": {
+    "bg": "#0f1a2a",
+    "surface": "#1a2a3a",
+    "border": "#2a4a5a",
+    "accent": "#a8dadc",
+    "text": "#f1faee",
+    "textSecondary": "#a8dadc",
+    "textMuted": "#457b9d",
+    "error": "#e63946",
+    "warning": "#f4a261",
+    "success": "#2a9d8f",
+    "info": "#1d3557",
+    "scrollbarThumb": "#2a4a5a",
+    "scrollbarThumbHover": "#3a5a6a",
+    "indentGuide": "#1f3545",
+    "surfaceRaised": "#283746",
+    "hover": "#354452",
+    "active": "#43505d",
+    "accentHover": "#b1dee0",
+    "accentActive": "#b8e1e2",
+    "errorHover": "#e9515c",
+    "onAccent": "#000000",
+    "onError": "#ffffff",
+    "borderStrong": "#44606e",
+    "editorBg": "#1a2a3a",
+    "panelBorder": "#2a4a5a"
+  },
+  "tokenColors": [
+    {
+      "scope": "comment",
+      "foreground": "#457b9d",
+      "fontStyle": "italic"
+    },
+    {
+      "scope": "string",
+      "foreground": "#2a9d8f"
+    },
+    {
+      "scope": "constant.numeric",
+      "foreground": "#f4a261"
+    },
+    {
+      "scope": "constant.language",
+      "foreground": "#f4a261"
+    },
+    {
+      "scope": "keyword",
+      "foreground": "#a8dadc"
+    },
+    {
+      "scope": "keyword.control",
+      "foreground": "#a8dadc"
+    },
+    {
+      "scope": "keyword.operator",
+      "foreground": "#e9515c"
+    },
+    {
+      "scope": "storage.type",
+      "foreground": "#b1dee0"
+    },
+    {
+      "scope": "storage.modifier",
+      "foreground": "#a8dadc"
+    },
+    {
+      "scope": "entity.name.function",
+      "foreground": "#e63946"
+    },
+    {
+      "scope": "entity.name.class",
+      "foreground": "#e63946"
+    },
+    {
+      "scope": "entity.name.type",
+      "foreground": "#e63946"
+    },
+    {
+      "scope": "variable",
+      "foreground": "#f1faee"
+    },
+    {
+      "scope": "variable.parameter",
+      "foreground": "#f4a261"
+    },
+    {
+      "scope": "support.function",
+      "foreground": "#e63946"
+    },
+    {
+      "scope": "support.class",
+      "foreground": "#b1dee0"
+    },
+    {
+      "scope": "entity.name.tag",
+      "foreground": "#e9515c"
+    },
+    {
+      "scope": "entity.other.attribute-name",
+      "foreground": "#f1faee"
+    },
+    {
+      "scope": "punctuation",
+      "foreground": "#f1faee"
+    },
+    {
+      "scope": "support.type",
+      "foreground": "#b1dee0"
+    },
+    {
+      "scope": "variable.other",
+      "foreground": "#f1faee"
+    },
+    {
+      "scope": "variable.object.property",
+      "foreground": "#457b9d"
+    },
+    {
+      "scope": "meta.object-literal.key",
+      "foreground": "#457b9d"
+    },
+    {
+      "scope": "support.type.property-name",
+      "foreground": "#457b9d"
+    },
+    {
+      "scope": "markup.heading",
+      "foreground": "#a8dadc",
+      "fontStyle": "bold"
+    },
+    {
+      "scope": "markup.bold",
+      "foreground": "#f4a261",
+      "fontStyle": "bold"
+    },
+    {
+      "scope": "markup.italic",
+      "foreground": "#2a9d8f",
+      "fontStyle": "italic"
+    }
+  ]
+}

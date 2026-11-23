@@ -1,0 +1,102 @@
+/*
+ * Copyright 2026 Scrakk Studio — fork Leand Shell, modificado por Leand
+ * SPDX-License-Identifier: Apache-2.0
+ * Licencia completa en LICENSE (Apache License 2.0).
+ */
+
+.frame {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  background: var(--color-bg);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  height: 34px;
+  /* El título arranca un poco más a la izquierda (12px en vez de 16px). */
+  padding: 0 var(--space-2) 0 var(--space-3);
+  border-bottom: 1px solid color-mix(in srgb, var(--color-border) 35%, transparent);
+  flex-shrink: 0;
+}
+
+/* Prefijo del header: acciones que el panel decide mostrar ANTES del título
+   (por ejemplo, un botón de volver). Mismo espaciado que las acciones. */
+.leading {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  flex-shrink: 0;
+}
+
+.leading button {
+  border-radius: var(--radius-sm);
+  width: 22px;
+  height: 22px;
+  position: relative;
+  left: 2px;
+}
+
+.title {
+  flex: 1;
+  min-width: 0;
+  /* Misma tipografía que la titlebar (MenuBar): sin letter-spacing raro. */
+  font-size: var(--text-sm);
+  font-weight: 400;
+  color: var(--color-text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  flex-shrink: 0;
+  margin-left: auto;
+}
+
+/* Botones de acción: tamaño y hover reducidos. Corridos 2px hacia la
+   derecha (pedido del explorer). */
+.actions button {
+  border-radius: var(--radius-sm);
+  width: 22px;
+  height: 22px;
+  position: relative;
+  left: 2px;
+}
+
+/* Botón de cierre del host (onClose): igual tamaño que las acciones. */
+.closeBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: none;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  position: relative;
+  left: 2px;
+}
+
+.closeBtn:hover {
+  color: var(--color-text);
+  background: var(--color-surface-raised);
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}

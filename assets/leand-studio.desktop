@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Leand Studio
+Comment=Leand Studio (dev)
+Exec=__EXEC__
+Icon=__ICON__
+Terminal=false
+Categories=Development;IDE;
+StartupWMClass=leand-studio
+StartupNotify=true
