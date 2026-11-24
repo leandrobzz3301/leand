@@ -42,6 +42,7 @@ and the list of changes.
 | [Project structure](getting-started/project-structure.md) | Repository layout |
 | [i18n](dev/i18n.md) | Translations |
 | [Contributing](dev/contributing.md) | Conventions |
+| [Changelog](dev/changelog.md) | Backend migration and file-by-file change rationale |
 
 ## Generic UI
 

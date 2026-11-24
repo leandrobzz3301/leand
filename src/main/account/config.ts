@@ -10,12 +10,20 @@
  * La `service_role` NUNCA vive en el IDE (sería una vulnerabilidad crítica).
  *
  * Se puede overridear por entorno (útil en tests / self-host).
+ *
+ * MIGRATION NOTE (English) — 2026-11-24:
+ * The defaults below were switched to the new Supabase project
+ * (navvapyjkjjlefvvdsob). The previous project was ufcwwigmzgmyyfauymim.
+ * See docs/dev/changelog.md for the full rationale, the migrations applied to
+ * the new database, and the known limitations (empty market data, and the auth
+ * API backend must point at the same project for existing sessions to work).
+ * Both values stay public by design; a service_role key must never live here.
  */
 export const SUPABASE_URL =
-  process.env.LEAND_SUPABASE_URL ?? 'https://ufcwwigmzgmyyfauymim.supabase.co'
+  process.env.LEAND_SUPABASE_URL ?? 'https://navvapyjkjjlefvvdsob.supabase.co'
 
 export const SUPABASE_PUBLISHABLE_KEY =
-  process.env.LEAND_SUPABASE_KEY ?? 'sb_publishable_l3U5_bv_76IH3EPrffeK6g_YC9a1wzc'
+  process.env.LEAND_SUPABASE_KEY ?? 'sb_publishable_4uGQZeLyoHecc6D0-Zmm5g_6BhTUYPu'
 
 /**
  * Base de la API del CLI (Cloudflare Pages). El IDE reutiliza su flujo de
