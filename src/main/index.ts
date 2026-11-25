@@ -26,6 +26,7 @@ import {
   shutdownExtensionHosts
 } from './ipc/extension-host'
 import { installShutdownHandler } from './shutdown'
+import { markQuitting, registerSettingsIpc } from './settings'
 import { loadLocalEnv } from './env'
 import { createMainWindow, isAppLocalUrl } from './windows/main-window'
 import { applyChromiumSwitches, registerGpuFallback } from './perf/startup'
@@ -51,13 +52,22 @@ const gotTheLock = app.requestSingleInstanceLock()
 if (!gotTheLock) {
   app.quit()
 } else {
-  app.on('second-instance', () => {
+  /** Re-muestra la ventana (también si quedó oculta en la bandeja). */
+  const showMainWindow = (): void => {
     const main = BrowserWindow.getAllWindows()[0]
-    if (main) {
-      if (main.isMinimized()) main.restore()
-      main.focus()
-    }
-  })
+    if (!main) return
+    if (main.isMinimized()) main.restore()
+    if (!main.isVisible()) main.show()
+    main.focus()
+  }
+
+  /** Salida desde la bandeja: marca el cierre real y hace el shutdown ordenado. */
+  const quitApp = (): void => {
+    markQuitting()
+    app.quit()
+  }
+
+  app.on('second-instance', () => showMainWindow())
 
   app.whenReady().then(() => {
     // SIN menú de aplicación: los atajos útiles (Recargar, DevTools, F11) se
@@ -89,6 +99,7 @@ if (!gotTheLock) {
     })
 
     registerWindowControlsIpc()
+    registerSettingsIpc(showMainWindow, quitApp)
     registerAccountIpc()
     registerMarketIpc()
     registerExtensionsIpc()
@@ -116,11 +127,17 @@ if (!gotTheLock) {
 
     createMainWindow()
 
-    // macOS: re-crear la ventana al activar el dock si no hay ninguna.
+    // macOS: re-crear la ventana al activar el dock; si quedó oculta en la
+    // bandeja, mostrarla en vez de crear otra.
     app.on('activate', () => {
       if (BrowserWindow.getAllWindows().length === 0) createMainWindow()
+      else showMainWindow()
     })
   })
+
+  // El cierre real (incluido "Salir" de la bandeja) desactiva la intercepción
+  // de `close` de la ventana: `app.quit()` NO debe ser frenado por hide-to-tray.
+  app.on('before-quit', () => markQuitting())
 
   // Cierre ordenado: se espera a que los extension hosts terminen antes de
   // dejar morir el proceso. El shell no tiene tokens ni search servers, pero

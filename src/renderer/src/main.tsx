@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: Apache-2.0
 // Licencia completa en LICENSE (Apache License 2.0).
 
-import '@services/api'
+import { api } from '@services/api'
 
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
@@ -10,6 +10,7 @@ import { App } from './app/App'
 import { AppErrorBoundary } from './components/layout/AppErrorBoundary/AppErrorBoundary'
 import { ThemeProvider } from '@core/theme/ThemeProvider'
 import { initI18n } from '@core/i18n'
+import { getPersistedHideOnClose } from '@services/storage'
 import { applyStartupTheme } from '@services/extensions/types/themes/bootstrap'
 import { setRadiusOverride, clearRadiusOverride } from '@services/extensions/types/themes/logic'
 import { prepareContributionStyles } from '@services/extensions'
@@ -43,6 +44,11 @@ applyStartupTheme()
 
 // Idioma de la interfaz (persistido o 'system') antes del primer render.
 initI18n()
+
+// El main necesita la preferencia de bandeja ANTES de que el usuario pueda
+// cerrar: el renderer es dueño del valor persistido y se lo sincroniza acá
+// (mismo patrón que el idioma y las roots del workspace).
+void api.settings.setHideOnClose(getPersistedHideOnClose())
 
 // Puente para bundles .sef: no pueden importar módulos del IDE, así que lo que
 // el shell les presta queda en `window.leand`.

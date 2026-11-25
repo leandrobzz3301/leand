@@ -80,20 +80,20 @@
       "at": "2026-09-25T17:09:27.662Z",
       "approvedAt": "2026-09-25T17:09:51.741Z"
     },
+    "appearance.font.none": {
+      "src": "56ff48a83c71427a",
+      "area": "appearance",
+      "machine": false,
+      "needsReview": false,
+      "at": "2026-11-24T18:40:00.000Z",
+      "approvedAt": "2026-11-24T18:40:00.000Z"
+    },
     "appearance.font.source": {
       "src": "606f69ab56cd2b66",
       "area": "appearance",
       "machine": true,
       "needsReview": false,
       "at": "2026-09-25T17:09:27.662Z",
-      "approvedAt": "2026-09-25T17:09:51.741Z"
-    },
-    "appearance.hint": {
-      "src": "30a7f78eeb3c032d",
-      "area": "appearance",
-      "machine": true,
-      "needsReview": false,
-      "at": "2026-09-25T17:09:27.661Z",
       "approvedAt": "2026-09-25T17:09:51.741Z"
     },
     "appearance.language.aria": {
@@ -1768,6 +1768,62 @@
       "at": "2026-09-25T17:29:52.462Z",
       "approvedAt": "2026-09-25T17:32:07.887Z"
     },
+    "settings.extensiones.carpeta": {
+      "src": "98e79e46450bc434",
+      "area": "settings",
+      "machine": false,
+      "needsReview": false,
+      "at": "2026-11-25T19:00:00.000Z",
+      "approvedAt": "2026-11-25T19:00:00.000Z"
+    },
+    "settings.extensiones.carpeta.aplicar": {
+      "src": "3a04898a6b8b6e0f",
+      "area": "settings",
+      "machine": false,
+      "needsReview": false,
+      "at": "2026-11-25T19:00:00.000Z",
+      "approvedAt": "2026-11-25T19:00:00.000Z"
+    },
+    "settings.extensiones.carpeta.abrir": {
+      "src": "ad38fa1197af8cc7",
+      "area": "settings",
+      "machine": false,
+      "needsReview": false,
+      "at": "2026-11-25T19:00:00.000Z",
+      "approvedAt": "2026-11-25T19:00:00.000Z"
+    },
+    "settings.extensiones.carpeta.aria": {
+      "src": "28ff4a6d69a56e38",
+      "area": "settings",
+      "machine": false,
+      "needsReview": false,
+      "at": "2026-11-25T19:00:00.000Z",
+      "approvedAt": "2026-11-25T19:00:00.000Z"
+    },
+    "settings.extensiones.carpeta.invalida": {
+      "src": "7fbec3edafefa7f9",
+      "area": "settings",
+      "machine": false,
+      "needsReview": false,
+      "at": "2026-11-25T19:00:00.000Z",
+      "approvedAt": "2026-11-25T19:00:00.000Z"
+    },
+    "settings.extensiones.carpeta.restablecer": {
+      "src": "9b0c3e4077f88dd8",
+      "area": "settings",
+      "machine": false,
+      "needsReview": false,
+      "at": "2026-11-25T19:00:00.000Z",
+      "approvedAt": "2026-11-25T19:00:00.000Z"
+    },
+    "settings.extensiones.carpeta.sin.bridge": {
+      "src": "573c17c7a8752444",
+      "area": "settings",
+      "machine": false,
+      "needsReview": false,
+      "at": "2026-11-25T19:20:00.000Z",
+      "approvedAt": "2026-11-25T19:20:00.000Z"
+    },
     "settings.extensiones.del.usuario.instaladas.desde": {
       "src": "12616e3204c72f4b",
       "area": "settings",
@@ -1832,6 +1888,14 @@
       "at": "2026-11-22T14:40:00.000Z",
       "approvedAt": "2026-11-22T14:40:00.000Z"
     },
+    "settings.nav.system": {
+      "src": "f150afd3c5994d18",
+      "area": "settings",
+      "machine": false,
+      "needsReview": false,
+      "at": "2026-11-24T18:30:00.000Z",
+      "approvedAt": "2026-11-24T18:30:00.000Z"
+    },
     "market.instaladas.local": {
       "src": "88e664914e7d0a74",
       "area": "market",
@@ -1865,7 +1929,7 @@
       "approvedAt": "2026-09-25T17:59:30.392Z"
     },
     "settings.leand": {
-      "src": "d7fb235bcef647bf",
+      "src": "c83fa080f922a0ca",
       "area": "settings",
       "machine": true,
       "needsReview": false,
@@ -1895,6 +1959,54 @@
       "needsReview": false,
       "at": "2026-09-25T17:59:26.781Z",
       "approvedAt": "2026-09-25T17:59:30.392Z"
+    },
+    "settings.system.hint": {
+      "src": "72203a753321ac48",
+      "area": "settings",
+      "machine": false,
+      "needsReview": false,
+      "at": "2026-11-24T18:30:00.000Z",
+      "approvedAt": "2026-11-24T18:30:00.000Z"
+    },
+    "settings.system.tray.hint": {
+      "src": "77876feff17f4c30",
+      "area": "settings",
+      "machine": false,
+      "needsReview": false,
+      "at": "2026-11-24T18:30:00.000Z",
+      "approvedAt": "2026-11-24T18:30:00.000Z"
+    },
+    "settings.system.tray.label": {
+      "src": "7d95fbe22f514d5c",
+      "area": "settings",
+      "machine": false,
+      "needsReview": false,
+      "at": "2026-11-24T18:30:00.000Z",
+      "approvedAt": "2026-11-24T18:30:00.000Z"
+    },
+    "settings.system.tray.quit": {
+      "src": "93fffbf7ce799f33",
+      "area": "settings",
+      "machine": false,
+      "needsReview": false,
+      "at": "2026-11-24T18:30:00.000Z",
+      "approvedAt": "2026-11-24T18:30:00.000Z"
+    },
+    "settings.system.tray.show": {
+      "src": "5c492f37a63f6e93",
+      "area": "settings",
+      "machine": false,
+      "needsReview": false,
+      "at": "2026-11-24T18:30:00.000Z",
+      "approvedAt": "2026-11-24T18:30:00.000Z"
+    },
+    "settings.system.tray.tooltip": {
+      "src": "ff8d4c539bd73e48",
+      "area": "settings",
+      "machine": false,
+      "needsReview": false,
+      "at": "2026-11-24T18:30:00.000Z",
+      "approvedAt": "2026-11-24T18:30:00.000Z"
     },
     "settings.volver.arriba": {
       "src": "e06e2e6400797b86",

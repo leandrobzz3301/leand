@@ -145,7 +145,8 @@ describe('gestor local: sección de Ajustes, no panel', () => {
     expect(SETTINGS_SECTIONS.map((entry) => entry.id)).toEqual([
       'appearance',
       'shortcuts',
-      'extensions'
+      'extensions',
+      'system'
     ])
   })
 

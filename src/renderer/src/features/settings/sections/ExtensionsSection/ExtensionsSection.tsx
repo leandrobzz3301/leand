@@ -37,6 +37,7 @@ import {
   LEAND_PRODUCT_ICON_THEME_ID
 } from '@services/productIcons'
 import {
+  loadInstalledExtensions,
   registerInstalledExtension,
   unregisterInstalledExtension
 } from '@services/extensions/loader/installed'
@@ -92,6 +93,7 @@ export function ExtensionsSection(): JSX.Element {
   const [installed, setInstalled] = useState<InstalledExtensionInfo[]>([])
   const [status, setStatus] = useState<Status>(null)
   const [busy, setBusy] = useState(false)
+  const [dir, setDir] = useState('')
   const [iconThemes, setIconThemes] = useState(() => listFileIconThemes())
   const [activeIconTheme, setActiveIconTheme] = useState<string | null>(() =>
     getActiveFileIconThemeId()
@@ -152,6 +154,81 @@ export function ExtensionsSection(): JSX.Element {
   useEffect(() => {
     void refreshInstalled()
   }, [refreshInstalled])
+
+  const refreshDir = useCallback(async () => {
+    if (!api?.extensions) return
+    try {
+      setDir(await api.extensions.extensionsDir())
+    } catch {
+      // Sin puente nativo: se muestra la ruta vacía.
+    }
+  }, [])
+
+  useEffect(() => {
+    void refreshDir()
+  }, [refreshDir])
+
+  // El bridge se captura una sola vez al arrancar: si el preload es anterior a
+  // estos métodos, no hay que invocarlos (TypeError). Se chequea la capacidad
+  // desde el propio contrato, sin nombres de canales ni textos hardcodeados.
+  // El listado de Ajustes sale del Registry del renderer (poblado en el boot),
+  // no de `listInstalled()`. Al cambiar la raíz hay que desregistrar lo viejo
+  // y volver a cargar desde la nueva, o se siguen viendo las mismas tarjetas.
+  const reloadInstalledRuntime = useCallback(async (): Promise<void> => {
+    for (const extension of [...ExtensionRegistry.getExtensions()]) {
+      if (!extension.isBuiltin) unregisterInstalledExtension(extension.id)
+    }
+    await loadInstalledExtensions()
+  }, [])
+
+  const dirBridgeReady = useCallback((): boolean => {
+    const methods = ['extensionsDir', 'setDir', 'resetDir', 'openDir'] as const
+    if (methods.every((method) => typeof api.extensions?.[method] === 'function')) return true
+    setStatus({ kind: 'error', text: t('settings.extensiones.carpeta.sin.bridge') })
+    return false
+  }, [])
+
+  const handleOpenDir = useCallback(async (): Promise<void> => {
+    if (!dirBridgeReady()) return
+    try {
+      const picked = await api.extensions.openDir()
+      if (picked) setDir(picked)
+    } catch (error) {
+      setStatus({ kind: 'error', text: errorText(error) })
+    }
+  }, [dirBridgeReady])
+
+  const handleApplyDir = useCallback(async (): Promise<void> => {
+    if (!dirBridgeReady()) return
+    setBusy(true)
+    setStatus(null)
+    try {
+      await api.extensions.setDir(dir.trim())
+      await reloadInstalledRuntime()
+      await refreshDir()
+      await refreshInstalled()
+    } catch (error) {
+      setStatus({ kind: 'error', text: errorText(error) })
+    } finally {
+      setBusy(false)
+    }
+  }, [dir, dirBridgeReady, reloadInstalledRuntime, refreshDir, refreshInstalled])
+
+  const handleResetDir = useCallback(async (): Promise<void> => {
+    if (!dirBridgeReady()) return
+    setBusy(true)
+    setStatus(null)
+    try {
+      await api.extensions.resetDir()
+      await reloadInstalledRuntime()
+      await refreshDir()
+      await refreshInstalled()
+    } catch (error) {
+      setStatus({ kind: 'error', text: errorText(error) })
+    } finally {
+      setBusy(false)
+    }
+  }, [dirBridgeReady, reloadInstalledRuntime, refreshDir, refreshInstalled])
 
   const installedIds = new Set(installed.map((entry) => entry.id))
 
@@ -318,6 +395,45 @@ export function ExtensionsSection(): JSX.Element {
         <p>
           {t('settings.extensiones.del.usuario.instaladas.desde')}
         </p>
+      </div>
+
+      <div className={styles.dirBox} title={t('settings.extensiones.carpeta')}>
+        <div className={styles.dirInputWrap}>
+          <input
+            className={styles.dirInput}
+            value={dir}
+            onChange={(event) => setDir(event.target.value)}
+            aria-label={t('settings.extensiones.carpeta.aria')}
+            spellCheck={false}
+          />
+          <button
+            type="button"
+            className={styles.dirIcon}
+            title={t('settings.extensiones.carpeta.restablecer')}
+            aria-label={t('settings.extensiones.carpeta.restablecer')}
+            disabled={busy}
+            onClick={() => void handleResetDir()}
+          >
+            <ProductIcon id="refresh" size={13} />
+          </button>
+          <button
+            type="button"
+            className={styles.dirIcon}
+            title={t('settings.extensiones.carpeta.abrir')}
+            aria-label={t('settings.extensiones.carpeta.abrir')}
+            onClick={() => void handleOpenDir()}
+          >
+            <ProductIcon id="folder" size={13} />
+          </button>
+        </div>
+        <button
+          type="button"
+          className={styles.dirButton}
+          disabled={busy}
+          onClick={() => void handleApplyDir()}
+        >
+          {t('settings.extensiones.carpeta.aplicar')}
+        </button>
       </div>
 
       <ul className={styles.list}>

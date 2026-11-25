@@ -3,9 +3,10 @@
 // Licencia completa en LICENSE (Apache License 2.0).
 
 import { join } from 'node:path'
-import { existsSync } from 'node:fs'
 import { app, BrowserWindow, shell } from 'electron'
 import { WINDOW_CONTROLS_IPC } from '@shared/window-controls'
+import { isQuitting, shouldHideOnClose } from '../settings'
+import { getAppIcon } from './app-icon'
 
 /** Debe coincidir con --titlebar-height en core/theme/tokens.css. */
 const TITLEBAR_HEIGHT = 38
@@ -41,18 +42,6 @@ export function isAppLocalUrl(url: string): boolean {
   } catch {
     return false
   }
-}
-
-/**
- * Ruta del icono de app: en dev vive en assets/ del repo; empaquetada,
- * en resources. undefined si no existe (BrowserWindow lo acepta).
- */
-function getAppIcon(): string | undefined {
-  const devPath = join(__dirname, '../../assets/leand-studio-b.png')
-  if (existsSync(devPath)) return devPath
-  const prodPath = join(process.resourcesPath, 'assets/leand-studio-b.png')
-  if (existsSync(prodPath)) return prodPath
-  return undefined
 }
 
 /**
@@ -177,6 +166,15 @@ export function createMainWindow(): BrowserWindow {
   const showFallback = setTimeout(showOnce, 2500)
   showFallback.unref?.()
   window.on('closed', () => clearTimeout(showFallback))
+
+  // "Ocultar en la bandeja al cerrar" (sección Sistema). Un solo listener
+  // cubre el botón nativo del OS y el `api.windowControls.close()` del menú.
+  // Durante `app.quit()` NO se intercepta: el cierre ordenado debe continuar.
+  window.on('close', (event) => {
+    if (isQuitting() || !shouldHideOnClose()) return
+    event.preventDefault()
+    window.hide()
+  })
 
   // Links externos → navegador del sistema, nunca dentro de la app. El propio
   // dev server (HMR) jamás se abre afuera.

@@ -10,13 +10,13 @@
  * anónimo; escrituras con el cliente de la cuenta (RLS).
  */
 
-import { app } from 'electron'
 import * as fs from 'node:fs/promises'
 import * as path from 'node:path'
 import { createClient, type SupabaseClient } from '@supabase/supabase-js'
 import { SUPABASE_PUBLISHABLE_KEY, SUPABASE_URL } from '../account/config'
 import { getClientFor } from '../supabaseClient'
 import { installSefFromBuffer } from '../ipc/extensions'
+import { getExtensionsRoot } from '../extensions/extensionRoot'
 import { confirmExtensionInstall } from '../extensions/consent'
 import { sniffMime, uploadToR2 } from '../images/r2'
 import { resolveLatestRelease } from './releases'
@@ -62,7 +62,7 @@ function slugify(value: string): string {
 }
 
 function extensionsRoot(): string {
-  return path.join(app.getPath('userData'), 'extensions')
+  return getExtensionsRoot()
 }
 
 function toExtension(row: Row, owner?: Row): MarketExtension {

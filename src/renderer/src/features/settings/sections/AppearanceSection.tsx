@@ -26,13 +26,7 @@ import {
   type RegisteredThemeEntry,
   type FontFallbackMode
 } from '@services/extensions'
-import { SegmentedTabs } from '@ui'
-import {
-  getLocalePreference,
-  setLocalePreference,
-  useT,
-  type LocalePreference
-} from '@core/i18n'
+import { useT } from '@core/i18n'
 import styles from './AppearanceSection.module.css'
 
 type ThemeSort = 'creator' | 'version' | 'name'
@@ -130,7 +124,6 @@ export function AppearanceSection(): JSX.Element {
   const [themes, setThemes] = useState<RegisteredThemeEntry[]>([])
   const [activeId, setActiveId] = useState<string | null>(null)
   const [fallback, setFallback] = useState<FontFallbackMode>(() => getFontFallbackMode())
-  const [localePref, setLocalePref] = useState<LocalePreference>(() => getLocalePreference())
 
   const refresh = useCallback((): void => {
     setThemes(listRegisteredThemes())
@@ -169,11 +162,6 @@ export function AppearanceSection(): JSX.Element {
   const pickFallback = (mode: FontFallbackMode): void => {
     setFontFallbackMode(mode)
     setFallback(mode)
-  }
-
-  const pickLocale = (preference: LocalePreference): void => {
-    setLocalePreference(preference)
-    setLocalePref(preference)
   }
 
   const [query, setQuery] = useState('')
@@ -353,38 +341,11 @@ export function AppearanceSection(): JSX.Element {
     browser.scrollTop += target.top - box.top - (browser.clientHeight - target.height) / 2
   }, [activeId, visibleThemes.length])
 
-  // El aviso menciona `.sef` en medio del texto: se parte por ese token para
-  // conservar el `<code>` sin meter HTML en el catálogo.
-  const [hintBefore, hintAfter] = t('appearance.hint').split('.sef')
-
   return (
     <div className={styles.section}>
       <div className={styles.headerText}>
         <h3>{t('settings.nav.appearance')}</h3>
-        <p>{t('appearance.hint')}</p>
       </div>
-      <div className={styles.fontBox}>
-        <div className={styles.fontHead}>
-          <span className={styles.fontName}>{t('appearance.language.label')}</span>
-        </div>
-        <SegmentedTabs
-          ariaLabel={t('appearance.language.aria')}
-          activeId={localePref}
-          onChange={(id) => pickLocale(id as LocalePreference)}
-          items={[
-            { id: 'system', label: t('common.system') },
-            { id: 'es', label: t('settings.espanol') },
-            { id: 'en', label: t('settings.english') }
-          ]}
-        />
-        <p className={styles.hint}>{t('appearance.language.hint')}</p>
-      </div>
-
-      <p className={styles.hint}>
-        {hintBefore}
-        <code>.sef</code>
-        {hintAfter ?? ''}
-      </p>
 
       {allThemes.length === 0 ? (
         <p className={styles.empty}>{t('appearance.empty')}</p>
@@ -445,6 +406,14 @@ export function AppearanceSection(): JSX.Element {
                   aria-hidden="true"
                 />
               </button>
+              <button
+                type="button"
+                className={styles.resetBtn}
+                disabled={activeId === null}
+                onClick={handleReset}
+              >
+                {t('appearance.active.reset')}
+              </button>
             </div>
           </div>
           {visibleThemes.length === 0 ? (
@@ -468,49 +437,39 @@ export function AppearanceSection(): JSX.Element {
         </div>
       )}
 
-      {activeFontFamily ? (
-        <div className={styles.fontBox}>
-          <div className={styles.fontHead}>
-            <span className={styles.fontName}>{activeFontFamily}</span>
-            <span className={styles.fontTag}>{t('appearance.font.source')}</span>
-          </div>
-          <p className={styles.hint}>{t('appearance.font.fallbackHint')}</p>
-          <div
-            className={styles.fontTabs}
-            role="tablist"
-            aria-label={t('appearance.font.fallbackAria')}
-          >
-            {(['system', 'original'] as const).map((mode) => (
-              <button
-                key={mode}
-                type="button"
-                role="tab"
-                aria-selected={fallback === mode}
-                className={[styles.fontTab, fallback === mode ? styles.fontTabActive : null]
-                  .filter(Boolean)
-                  .join(' ')}
-                onClick={() => pickFallback(mode)}
-              >
-                {mode === 'system' ? t('common.system') : t('common.original')}
-              </button>
-            ))}
-          </div>
-        </div>
-      ) : null}
-
-      {activeId !== null ? (
-        <div className={styles.activeRow}>
-          <span className={styles.activeText}>
-            {t('appearance.active.prefix')}{' '}
-            <strong>{themes.find((theme) => theme.id === activeId)?.name ?? activeId}</strong>
+      {/* Fuente del tema SIEMPRE abajo del explorador (aunque el tema activo no
+          declare fuente): el respaldo sigue siendo una preferencia del cascarón. */}
+      <div className={styles.fontBox}>
+        <div className={styles.fontHead}>
+          <span className={styles.fontName}>
+            {activeFontFamily ?? t('appearance.font.none')}
           </span>
-          <button type="button" className={styles.resetBtn} onClick={handleReset}>
-            {t('appearance.active.reset')}
-          </button>
+          <span className={styles.fontTag}>{t('appearance.font.source')}</span>
         </div>
-      ) : (
-        <p className={styles.baseNote}>{t('appearance.base.note')}</p>
-      )}
+        <p className={styles.hint}>{t('appearance.font.fallbackHint')}</p>
+        <div
+          className={styles.fontTabs}
+          role="tablist"
+          aria-label={t('appearance.font.fallbackAria')}
+        >
+          {(['system', 'original'] as const).map((mode) => (
+            <button
+              key={mode}
+              type="button"
+              role="tab"
+              aria-selected={fallback === mode}
+              className={[styles.fontTab, fallback === mode ? styles.fontTabActive : null]
+                .filter(Boolean)
+                .join(' ')}
+              onClick={() => pickFallback(mode)}
+            >
+              {mode === 'system' ? t('common.system') : t('common.original')}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {activeId === null ? <p className={styles.baseNote}>{t('appearance.base.note')}</p> : null}
       {menu ? (
         <ContextMenu
           x={menu.x}

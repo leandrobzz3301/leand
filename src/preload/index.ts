@@ -15,6 +15,7 @@ import { contextBridge, ipcRenderer, type IpcRendererEvent } from 'electron'
 import { ACCOUNT_IPC, type AccountApi } from '@shared/account'
 import { MARKET_IPC, type MarketApi } from '@shared/market'
 import { I18N_IPC, SHELL_IPC, WINDOW_CONTROLS_IPC, type WindowApi } from '@shared/window-controls'
+import { SETTINGS_IPC, type SettingsApi } from '@shared/settings'
 import {
   EXTENSIONS_IPC,
   EXT_FS_IPC,
@@ -76,6 +77,11 @@ const api: WindowApi = {
   shell: {
     setRoots: (roots: string[]) => ipcRenderer.invoke(SHELL_IPC.setRoots, roots) as Promise<void>
   },
+  /** Preferencias del shell (sección Sistema de Ajustes). */
+  settings: {
+    setHideOnClose: (value: boolean) =>
+      ipcRenderer.invoke(SETTINGS_IPC.setHideOnClose, value) as Promise<void>
+  } satisfies SettingsApi,
   /** Cuenta Leand: la usa el panel de extensiones para Tienda / Mías. */
   account: {
     requestCode: (req: Parameters<AccountApi['requestCode']>[0]) =>
@@ -125,6 +131,9 @@ const api: WindowApi = {
     listInstalled: () =>
       ipcRenderer.invoke(EXTENSIONS_IPC.listInstalled) as Promise<InstalledExtensionInfo[]>,
     extensionsDir: () => ipcRenderer.invoke(EXTENSIONS_IPC.extensionsDir) as Promise<string>,
+    setDir: (dir: string) => ipcRenderer.invoke(EXTENSIONS_IPC.setDir, dir) as Promise<void>,
+    resetDir: () => ipcRenderer.invoke(EXTENSIONS_IPC.resetDir) as Promise<void>,
+    openDir: () => ipcRenderer.invoke(EXTENSIONS_IPC.openDir) as Promise<string | null>,
     /**
      * loader de extensiones: lee manifest/runtime/assets del paquete instalado.
      * El main valida que la ruta no salga de userData/extensions (canal

@@ -122,6 +122,17 @@ export function markTelemetryAsked(at: number = Date.now()): void {
   lsSet(STORAGE_KEYS.TELEMETRY_ASKED_AT, at)
 }
 
+// ── Sistema (bandeja) ────────────────────────────────────────────────────────
+
+/** Default: cerrar de verdad. Ocultar en bandeja es opt-in. */
+export function getPersistedHideOnClose(): boolean {
+  return lsGet<unknown>(STORAGE_KEYS.SYSTEM_HIDE_ON_CLOSE) === true
+}
+
+export function persistHideOnClose(value: boolean): void {
+  lsSet(STORAGE_KEYS.SYSTEM_HIDE_ON_CLOSE, value)
+}
+
 // ── Utilidades globales ──────────────────────────────────────────────────────
 
 export function clearAllStorage(): void {

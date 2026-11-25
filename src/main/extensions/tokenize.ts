@@ -48,7 +48,7 @@
 import * as fs from 'fs/promises'
 import * as path from 'path'
 import { createRequire } from 'node:module'
-import { app } from 'electron'
+import { getExtensionsRoot } from './extensionRoot'
 import { Registry, parseRawGrammar, type IGrammar, type StateStack } from 'vscode-textmate'
 import * as oniguruma from 'vscode-oniguruma'
 
@@ -143,7 +143,7 @@ function loadOniguruma(): Promise<void> {
  * manifest es dato de terceros.
  */
 export async function assertGrammarPathAllowed(filePath: string): Promise<void> {
-  const roots = [path.join(app.getPath('userData'), 'extensions')]
+  const roots = [getExtensionsRoot()]
   // Windows es case-insensitive: comparar en minúsculas evita que una mera
   // diferencia de mayúsculas entre la ruta que manda el renderer y la raíz real
   // tumbe la verificación (dejando el archivo sin colores, y en silencio).

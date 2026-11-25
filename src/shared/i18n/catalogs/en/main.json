@@ -29,6 +29,7 @@
   "main.instalar.extension.vs.code.vsix": "Install VS Code extension (.vsix)",
   "main.la.foto.debe.ser.un": "The photo must be a valid link",
   "main.la.foto.es.demasiado.pesada": "The photo is too large",
+  "main.leand.extension.sef": "Leand Extension (SEF)",
   "main.no.hay.ventana.para.atender": "No window to handle request",
   "main.no.pudimos.contactar.el.servidor": "We were unable to contact the server. Please check your connection.",
   "main.no.se.pudo.abrir.la": "Unable to log in",
@@ -41,7 +42,6 @@
   "main.otp.espera": "Wait {seconds} s before requesting another code.",
   "main.pon.tu.nombre": "Enter your name",
   "main.r2.no.configurado": "R2 not configured",
-  "main.leand.extension.sef": "Leand Extension (SEF)",
   "main.tu.sesion.expiro.vuelve.a": "Your session has expired. Please log in again.",
   "main.vs.code.extension": "VS Code Extension"
 }

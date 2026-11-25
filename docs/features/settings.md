@@ -15,9 +15,10 @@ adding one entry —the shell does not change.
 
 | Id | Section | What it controls |
 |---|---|---|
-| `appearance` | Appearance | Theme (color/light-dark), fonts, language/background |
+| `appearance` | Appearance | Theme catalogue (color/light-dark), font fallback, theme filters |
 | `shortcuts` | Shortcuts | Effective keybindings and keymap presets |
-| `extensions` | Extensions | Local extension manager: install `.sef`/`.vsix`, enable/disable, icon themes |
+| `extensions` | Extensions | Extensions folder (open / change / reset), local manager: install `.sef`/`.vsix`, enable/disable, icon themes |
+| `system` | System | Interface language (moved from Appearance) and hide-to-tray on close |
 
 The **Store** is not a Settings section: it is a built-in panel of the layout
 (id `extensions`, declared in `features/layout/registry.tsx`), with its
@@ -49,9 +50,14 @@ land there too.
 
 ## Persistence
 
-Settings persist through `@services/storage` (localStorage keys such as
-`leand-studio:*`), each section storing its own slice; sections subscribe to
-changes so the UI follows the active language and theme.
+Settings persist through `@services/storage` (localStorage keys prefixed
+`leand:`), each section storing its own slice; sections subscribe to changes so
+the UI follows the active language and theme. The **System** section owns
+`system.hideOnClose`; the renderer persists it and syncs it to the main process
+over `settings:set-hide-on-close`, where `windows/tray.ts` provides the tray
+icon and `windows/main-window.ts` turns `close` into `hide()` when enabled.
+Without a tray icon the close interception is disabled, so the app can always
+be quit.
 
 ## Limits
 

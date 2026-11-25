@@ -19,6 +19,7 @@ import { t, type MessageKey } from '@core/i18n'
 import { AppearanceSection } from './AppearanceSection'
 import { ExtensionsSection } from './ExtensionsSection'
 import { ShortcutsSection } from './ShortcutsSection/ShortcutsSection'
+import { SystemSection } from './SystemSection'
 
 export interface SettingsSectionDef<Id extends string = string, Parent extends string = string> {
   id: Id
@@ -63,10 +64,14 @@ const EXTENSIONS_SECTION = section(
   ExtensionsSection
 )
 
+/** Preferencias del cascarón: idioma y bandeja al cerrar. */
+const SYSTEM_SECTION = section('system', 'settings.nav.system', 'settings', SystemSection)
+
 export const SETTINGS_SECTIONS = [
   APPEARANCE_SECTION,
   SHORTCUTS_SECTION,
-  EXTENSIONS_SECTION
+  EXTENSIONS_SECTION,
+  SYSTEM_SECTION
 ] as const
 
 /** Ids derivados del registry: cambiar una sección no obliga a tocar nada más. */

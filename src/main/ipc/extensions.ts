@@ -10,7 +10,7 @@
  * descomprime con fflate (puro JS), se valida el manifest y se extrae.
  */
 
-import { app, dialog, ipcMain } from 'electron'
+import { dialog, ipcMain } from 'electron'
 import * as fs from 'fs/promises'
 import * as path from 'path'
 import { unzipSync } from 'fflate'
@@ -43,12 +43,17 @@ import { confirmExtensionInstall } from '../extensions/consent'
 import { verifySefFiles } from '../extensions/signature'
 import { publisherStatus, rememberPublisher, forgetPublisher } from '../extensions/publisherTrust'
 import { atomicInstall, cleanupStaleInstalls } from '../extensions/atomicInstall'
+import {
+  getExtensionsRoot,
+  resetExtensionsRoot,
+  setExtensionsRoot
+} from '../extensions/extensionRoot'
 import { shutdownExtensionHost } from './extension-host'
 
 let staleInstallCleanupDone = false
 
 async function extensionsRoot(): Promise<string> {
-  const dir = path.join(app.getPath('userData'), 'extensions')
+  const dir = getExtensionsRoot()
   await fs.mkdir(dir, { recursive: true })
   // Restos de un crash/EPERM de una sesión anterior (`.staging-*`/`.backup-*`).
   if (!staleInstallCleanupDone) {
@@ -351,6 +356,24 @@ export function registerExtensionsIpc(): void {
   })
 
   ipcMain.handle(EXTENSIONS_IPC.extensionsDir, async (): Promise<string> => extensionsRoot())
+
+  // Ajustes → Extensiones: la raíz es configurable, con default del sistema.
+  ipcMain.handle(EXTENSIONS_IPC.setDir, (_event, dir: unknown): void => {
+    if (typeof dir !== 'string') throw new Error(t('settings.extensiones.carpeta.invalida'))
+    setExtensionsRoot(dir)
+  })
+
+  ipcMain.handle(EXTENSIONS_IPC.resetDir, (): void => {
+    resetExtensionsRoot()
+  })
+
+  ipcMain.handle(EXTENSIONS_IPC.openDir, async (): Promise<string | null> => {
+    const { canceled, filePaths } = await dialog.showOpenDialog({
+      properties: ['openDirectory'],
+      defaultPath: getExtensionsRoot()
+    })
+    return canceled || filePaths.length === 0 ? null : filePaths[0]
+  })
 
   /**
    * `extensions:read-package-file` — loader de paquetes instalados.

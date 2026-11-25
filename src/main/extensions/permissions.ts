@@ -18,6 +18,7 @@ import { ipcMain } from 'electron'
 import * as fs from 'fs/promises'
 import * as path from 'path'
 import { app } from 'electron'
+import { getExtensionsRoot } from './extensionRoot'
 import {
   checkPathAccess,
   hasPermission,
@@ -47,7 +48,7 @@ const CACHE_TTL_MS = 5_000
 const permCache = new Map<string, { permissions: readonly string[] | null; at: number }>()
 
 function extensionsRoot(): string {
-  return path.join(app.getPath('userData'), 'extensions')
+  return getExtensionsRoot()
 }
 
 /**

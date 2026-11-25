@@ -20,6 +20,7 @@ import { BrowserWindow, app, ipcMain, protocol, type WebContents } from 'electro
 import * as fs from 'node:fs/promises'
 import { existsSync } from 'node:fs'
 import * as path from 'node:path'
+import { getExtensionsRoot } from '../extensions/extensionRoot'
 import {
   EXTENSION_HOST_IPC,
   type HostCommandRequest,
@@ -83,7 +84,7 @@ export function registerExtensionScheme(): void {
 // ── Rutas ─────────────────────────────────────────────────────────────────
 
 function extensionsRoot(): string {
-  return path.join(app.getPath('userData'), 'extensions')
+  return getExtensionsRoot()
 }
 
 /**

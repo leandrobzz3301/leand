@@ -10,6 +10,7 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-4);
+  height: 100%;
 }
 
 .headerText h3 {
@@ -33,13 +34,6 @@
   line-height: var(--leading-normal);
 }
 
-.hint code {
-  padding: 1px 5px;
-  border-radius: var(--radius-sm);
-  background: var(--color-hover);
-  font-size: 11px;
-}
-
 .empty,
 .baseNote {
   margin: 0;
@@ -47,13 +41,17 @@
   color: var(--color-text-muted);
 }
 
-/* ── Explorador de temas: contenedor chico con scroll interno, sin borde ─ */
+/* ── Explorador de temas: llena la sección, scrollea por dentro ────────── */
 
 .browser {
   display: flex;
   flex-direction: column;
   gap: var(--space-2);
-  max-height: 340px;
+  /* Ocupa TODO el alto visual de la sección. Las cards scrollean AQUÍ, así
+     no hace falta recorrerlas hasta el final: la fuente del tema está fuera,
+     abajo, y se alcanza scrolleando el panel (por fuera del contenedor). */
+  flex: 0 0 100%;
+  min-height: 0;
   overflow-y: auto;
   padding: var(--space-3);
   border: none;
@@ -295,28 +293,9 @@
   color: var(--color-text);
 }
 
-/* ── Estado activo / reset ─────────────────────────────────────────────── */
-
-.activeRow {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-3);
-  padding: var(--space-2) var(--space-3);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
-}
-
-.activeText {
-  font-size: var(--text-xs);
-  color: var(--color-text-secondary);
-}
-
-.activeText strong {
-  color: var(--color-text);
-}
-
 .resetBtn {
+  /* En la barra de filtros: pegado al borde derecho, como una acción más. */
+  margin-left: auto;
   padding: 4px 12px;
   border: none;
   border-radius: var(--radius-capsule);
@@ -331,7 +310,12 @@
     color var(--duration-fast) var(--ease-out);
 }
 
-.resetBtn:hover {
+.resetBtn:hover:not(:disabled) {
   background: var(--color-active);
   color: var(--color-text);
+}
+
+.resetBtn:disabled {
+  opacity: 0.5;
+  cursor: default;
 }

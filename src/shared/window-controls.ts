@@ -12,6 +12,7 @@
 import type { AccountApi } from './account'
 import type { ExtensionsApi } from './extensions'
 import type { MarketApi } from './market'
+import type { SettingsApi } from './settings'
 
 export const WINDOW_CONTROLS_IPC = {
   minimize: 'window-controls:minimize',
@@ -92,4 +93,6 @@ export interface WindowApi {
   market: MarketApi
   /** Workspace del shell (roots para el jail de extensiones). */
   shell: ShellApi
+  /** Preferencias del shell (sección Sistema de Ajustes). */
+  settings: SettingsApi
 }

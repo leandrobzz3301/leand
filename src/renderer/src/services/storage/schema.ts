@@ -28,7 +28,9 @@ export const STORAGE_KEYS = {
   /** Telemetría del cascarón (global). Default: apagada. */
   TELEMETRY_ENABLED: 'telemetry.enabled',
   /** Epoch ms de la primera vez que se preguntó por telemetría. */
-  TELEMETRY_ASKED_AT: 'telemetry.askedAt'
+  TELEMETRY_ASKED_AT: 'telemetry.askedAt',
+  /** Ocultar la ventana en la bandeja al cerrar (sección Sistema). */
+  SYSTEM_HIDE_ON_CLOSE: 'system.hideOnClose'
 } as const
 
 export type StorageKey = (typeof STORAGE_KEYS)[keyof typeof STORAGE_KEYS]
@@ -92,4 +94,5 @@ export interface StorageSchema {
   [STORAGE_KEYS.I18N_LOCALE]: LocalePreference
   [STORAGE_KEYS.TELEMETRY_ENABLED]: boolean
   [STORAGE_KEYS.TELEMETRY_ASKED_AT]: number | null
+  [STORAGE_KEYS.SYSTEM_HIDE_ON_CLOSE]: boolean
 }

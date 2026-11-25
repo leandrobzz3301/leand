@@ -30,6 +30,9 @@ export const EXTENSIONS_IPC = {
   uninstall: 'extensions:uninstall',
   listInstalled: 'extensions:list-installed',
   extensionsDir: 'extensions:extensions-dir',
+  setDir: 'extensions:set-dir',
+  resetDir: 'extensions:reset-dir',
+  openDir: 'extensions:open-dir',
   /**
    * renderer → main: leer un archivo TEXTUAL de un paquete instalado
    * (`userData/extensions/<id>/…`). Es el canal que usa el loader para traer
@@ -609,8 +612,14 @@ export interface ExtensionsApi {
   uninstall: (id: string) => Promise<UninstallResponse>
   /** Lista las extensiones del usuario instaladas en userData. */
   listInstalled: () => Promise<InstalledExtensionInfo[]>
-  /** Ruta absoluta de userData/extensions (creada si no existe). */
+  /** Ruta absoluta de las extensiones (override aplicado, creada si no existe). */
   extensionsDir: () => Promise<string>
+  /** Cambia la raíz de extensiones (ruta absoluta) y la persiste en el main. */
+  setDir: (dir: string) => Promise<void>
+  /** Vuelve a la raíz predeterminada de userData. */
+  resetDir: () => Promise<void>
+  /** Abre el selector nativo de carpeta; devuelve la elegida o null si cancela. */
+  openDir: () => Promise<string | null>
   /**
    * Lee un archivo de texto de un paquete instalado (`extensions:read-package-file`).
    * El main valida el jail: sólo `userData/extensions/<id>/…`, sin symlinks que

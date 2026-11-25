@@ -38,6 +38,7 @@ export {
   clearAllStorage
 } from './storageService'
 export { getPersistedLocalePreference, persistLocalePreference } from './storageService'
+export { getPersistedHideOnClose, persistHideOnClose } from './storageService'
 export { getPersistedKeymapPreset, persistKeymapPreset } from './storageService'
 export {
   getPersistedKeymapOverrides,
