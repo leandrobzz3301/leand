@@ -27,6 +27,7 @@ import servicesEs from './es/services.json'
 import settingsEs from './es/settings.json'
 import statusbarEs from './es/statusbar.json'
 import titlebarEs from './es/titlebar.json'
+import vaultEs from './es/vault.json'
 import activitybarEn from './en/activitybar.json'
 import appEn from './en/app.json'
 import appearanceEn from './en/appearance.json'
@@ -44,10 +45,11 @@ import servicesEn from './en/services.json'
 import settingsEn from './en/settings.json'
 import statusbarEn from './en/statusbar.json'
 import titlebarEn from './en/titlebar.json'
+import vaultEn from './en/vault.json'
 
-export const esCatalog = { ...activitybarEs, ...appEs, ...appearanceEs, ...commonEs, ...coreEs, ...extensionviewsEs, ...featuresEs, ...layoutEs, ...mainEs, ...marketEs, ...modalsEs, ...onboardingEs, ...paletteEs, ...servicesEs, ...settingsEs, ...statusbarEs, ...titlebarEs }
+export const esCatalog = { ...activitybarEs, ...appEs, ...appearanceEs, ...commonEs, ...coreEs, ...extensionviewsEs, ...featuresEs, ...layoutEs, ...mainEs, ...marketEs, ...modalsEs, ...onboardingEs, ...paletteEs, ...servicesEs, ...settingsEs, ...statusbarEs, ...titlebarEs, ...vaultEs }
 
-export const enCatalog = { ...activitybarEn, ...appEn, ...appearanceEn, ...commonEn, ...coreEn, ...extensionviewsEn, ...featuresEn, ...layoutEn, ...mainEn, ...marketEn, ...modalsEn, ...onboardingEn, ...paletteEn, ...servicesEn, ...settingsEn, ...statusbarEn, ...titlebarEn }
+export const enCatalog = { ...activitybarEn, ...appEn, ...appearanceEn, ...commonEn, ...coreEn, ...extensionviewsEn, ...featuresEn, ...layoutEn, ...mainEn, ...marketEn, ...modalsEn, ...onboardingEn, ...paletteEn, ...servicesEn, ...settingsEn, ...statusbarEn, ...titlebarEn, ...vaultEn }
 
 export const catalogs = { es: esCatalog, en: enCatalog } as const
 

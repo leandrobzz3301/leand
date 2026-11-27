@@ -2361,5 +2361,85 @@
     "at": "2026-11-26T06:00:00.000Z",
     "approvedAt": "2026-11-26T06:00:00.000Z"
   },
+  "titlebar.agregar.vault": {
+    "src": "419a5cd397e4e5a5",
+    "area": "titlebar",
+    "machine": false,
+    "needsReview": false,
+    "at": "2026-11-27T00:00:00.000Z",
+    "approvedAt": "2026-11-27T00:00:00.000Z"
+  },
+  "titlebar.historial.de.vaults": {
+    "src": "7ca7a9fc6a396c34",
+    "area": "titlebar",
+    "machine": false,
+    "needsReview": false,
+    "at": "2026-11-27T00:00:00.000Z",
+    "approvedAt": "2026-11-27T00:00:00.000Z"
+  },
+  "titlebar.sin.vault": {
+    "src": "8aee932069058088",
+    "area": "titlebar",
+    "machine": false,
+    "needsReview": false,
+    "at": "2026-11-27T00:00:00.000Z",
+    "approvedAt": "2026-11-27T00:00:00.000Z"
+  },
+  "titlebar.sin.vault.anterior": {
+    "src": "54400f4432b61cc3",
+    "area": "titlebar",
+    "machine": false,
+    "needsReview": false,
+    "at": "2026-11-27T00:00:00.000Z",
+    "approvedAt": "2026-11-27T00:00:00.000Z"
+  },
+  "titlebar.sin.vaults.todavia": {
+    "src": "63a39ae2a975b72e",
+    "area": "titlebar",
+    "machine": false,
+    "needsReview": false,
+    "at": "2026-11-27T00:00:00.000Z",
+    "approvedAt": "2026-11-27T00:00:00.000Z"
+  },
+  "titlebar.vault.anterior": {
+    "src": "4b06419ae8d3996f",
+    "area": "titlebar",
+    "machine": false,
+    "needsReview": false,
+    "at": "2026-11-27T00:00:00.000Z",
+    "approvedAt": "2026-11-27T00:00:00.000Z"
+  },
+  "titlebar.vault.siguiente": {
+    "src": "9871f050258a670e",
+    "area": "titlebar",
+    "machine": false,
+    "needsReview": false,
+    "at": "2026-11-27T00:00:00.000Z",
+    "approvedAt": "2026-11-27T00:00:00.000Z"
+  },
+  "titlebar.vaults": {
+    "src": "4ecc60b789df7d14",
+    "area": "titlebar",
+    "machine": false,
+    "needsReview": false,
+    "at": "2026-11-27T00:00:00.000Z",
+    "approvedAt": "2026-11-27T00:00:00.000Z"
+  },
+  "vault.elegi.para.ver": {
+    "src": "93e6e2e8dfff7abe",
+    "area": "vault",
+    "machine": false,
+    "needsReview": false,
+    "at": "2026-11-27T01:00:00.000Z",
+    "approvedAt": "2026-11-27T01:00:00.000Z"
+  },
+  "vault.elegir": {
+    "src": "438a578931f7ddd2",
+    "area": "vault",
+    "machine": false,
+    "needsReview": false,
+    "at": "2026-11-27T01:00:00.000Z",
+    "approvedAt": "2026-11-27T01:00:00.000Z"
+  },
   "version": 1
 }

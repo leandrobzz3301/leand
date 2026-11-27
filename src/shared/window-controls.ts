@@ -93,6 +93,8 @@ export interface WindowApi {
   market: MarketApi
   /** Workspace del shell (roots para el jail de extensiones). */
   shell: ShellApi
+  /** Estado persistido DENTRO del vault activo. */
+  vault: import('./vault').VaultStorageApi
   /** Preferencias del shell (sección Sistema de Ajustes). */
   settings: SettingsApi
 }

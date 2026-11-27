@@ -16,6 +16,7 @@ import { ACCOUNT_IPC, type AccountApi } from '@shared/account'
 import { MARKET_IPC, type MarketApi } from '@shared/market'
 import { I18N_IPC, SHELL_IPC, WINDOW_CONTROLS_IPC, type WindowApi } from '@shared/window-controls'
 import { SETTINGS_IPC, type SettingsApi } from '@shared/settings'
+import { VAULT_IPC } from '@shared/vault'
 import {
   EXTENSIONS_IPC,
   EXT_FS_IPC,
@@ -74,6 +75,13 @@ const api: WindowApi = {
    */
   shell: {
     setRoots: (roots: string[]) => ipcRenderer.invoke(SHELL_IPC.setRoots, roots) as Promise<void>
+  },
+  /** Estado del vault activo: el main resuelve la ruta, el renderer no. */
+  vault: {
+    load: () => ipcRenderer.invoke(VAULT_IPC.load) as Promise<Record<string, string>>,
+    save: (key: string, value: string | null) =>
+      ipcRenderer.invoke(VAULT_IPC.save, key, value) as Promise<void>,
+    clear: () => ipcRenderer.invoke(VAULT_IPC.clear) as Promise<void>
   },
   /** Preferencias del shell (sección Sistema de Ajustes). */
   settings: {

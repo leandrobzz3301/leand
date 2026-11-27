@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: Apache-2.0
 // Licencia completa en LICENSE (Apache License 2.0).
 
+import { webStorage } from '@services/vault/storage'
 /**
  * Estado de "tabs acopladas".
  *
@@ -10,7 +11,7 @@
  * panel de la activity bar (`tabs`). El estado de las tabs no cambia: son las
  * mismas; solo cambia dónde se ven.
  *
- * Persiste en localStorage y publica la clave de contexto `tabsDocked` para
+ * Persiste en webStorage y publica la clave de contexto `tabsDocked` para
  * que el botón de la activity bar (que declara `when: 'tabsDocked'`) aparezca
  * solo cuando el modo está activo.
  *
@@ -32,7 +33,7 @@ let publisher: ContextPublisher | null = null
 
 function readStored(): boolean {
   try {
-    return localStorage.getItem(STORAGE_KEY) === '1'
+    return webStorage.getItem(STORAGE_KEY) === '1'
   } catch {
     return false
   }
@@ -71,7 +72,7 @@ export function setTabsDocked(next: boolean): void {
   if (docked === next) return
   docked = next
   try {
-    localStorage.setItem(STORAGE_KEY, next ? '1' : '0')
+    webStorage.setItem(STORAGE_KEY, next ? '1' : '0')
   } catch {
     // Sin storage: el modo queda solo en memoria esta sesión.
   }

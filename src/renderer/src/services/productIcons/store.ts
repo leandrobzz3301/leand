@@ -1,9 +1,10 @@
 // Copyright 2026 Scrakk Studio — fork Leand Shell, modificado por Leand
 // SPDX-License-Identifier: Apache-2.0
 // Licencia completa en LICENSE (Apache License 2.0).
+import { webStorage } from '@services/vault/storage'
 
 /**
- * ProductIcons — persistencia del tema activo (localStorage).
+ * ProductIcons — persistencia del tema activo (webStorage).
  * Espejo de services/fileIcons/store.ts.
  */
 
@@ -15,7 +16,7 @@ export interface StoredActiveProductIconTheme {
 
 export function loadStoredActiveProductTheme(): StoredActiveProductIconTheme | null {
   try {
-    const raw = localStorage.getItem(STORAGE_KEY)
+    const raw = webStorage.getItem(STORAGE_KEY)
     if (!raw) return null
     const parsed = JSON.parse(raw) as Partial<StoredActiveProductIconTheme>
     if (typeof parsed.id !== 'string') return null
@@ -27,7 +28,7 @@ export function loadStoredActiveProductTheme(): StoredActiveProductIconTheme | n
 
 export function saveStoredActiveProductTheme(active: StoredActiveProductIconTheme): void {
   try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(active))
+    webStorage.setItem(STORAGE_KEY, JSON.stringify(active))
   } catch {
     // Sin almacenamiento: el tema activo queda solo en memoria.
   }
@@ -35,7 +36,7 @@ export function saveStoredActiveProductTheme(active: StoredActiveProductIconThem
 
 export function clearStoredActiveProductTheme(): void {
   try {
-    localStorage.removeItem(STORAGE_KEY)
+    webStorage.removeItem(STORAGE_KEY)
   } catch {
     // no-op
   }

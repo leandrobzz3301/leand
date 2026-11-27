@@ -30,8 +30,28 @@ import { loadInstalledExtensions } from './loader/installed'
 import { installVSCodeBuiltinCommands } from './vscodeCommands'
 import { installRuntimeUiApi } from './runtime/bridge'
 import { publishTelemetryEnabled } from './telemetry'
+import { getActiveVault } from '@services/vault'
+
+/**
+ * Se resuelve cuando el boot terminó de registrar las extensiones del usuario.
+ * El layout inicial necesita esperarlo: el primer botón de la activity bar
+ * puede venir de una extensión, no del cascarón.
+ */
+let markExtensionsReady: () => void
+export const extensionsReady = new Promise<void>((resolve) => {
+  markExtensionsReady = resolve
+})
 
 export async function bootExtensions(): Promise<void> {
+  try {
+    await bootExtensionsInner()
+  } finally {
+    // Aunque una extensión rompa, el layout inicial no se queda esperando.
+    markExtensionsReady()
+  }
+}
+
+async function bootExtensionsInner(): Promise<void> {
   // Estado on/off ANTES de registrar nada (las desactivadas se saltan).
   hydrateEnabled()
   initExtensionHostBridge()
@@ -54,5 +74,7 @@ export async function bootExtensions(): Promise<void> {
       setTimeout(resolve, 0)
     }
   })
-  await loadInstalledExtensions()
+  // Sin vault activo no hay extensiones del usuario: viven DENTRO del vault.
+  // Las builtin siguen cargando siempre (temas, iconos primarios).
+  if (getActiveVault()) await loadInstalledExtensions()
 }

@@ -9,6 +9,7 @@
  * extensiones. Conserva slots, splits, drag & drop y toggles.
  */
 
+import { webStorage } from '@services/vault/storage'
 import type { ComponentType } from 'react'
 import {
   tabsStore,
@@ -61,9 +62,8 @@ const lastPanelPerSlot: Record<SlotId, PanelId | null> = {
 }
 
 function loadLastPanelPerSlot(): void {
-  if (typeof localStorage === 'undefined') return
   try {
-    const raw = localStorage.getItem(LAST_PANEL_KEY)
+    const raw = webStorage.getItem(LAST_PANEL_KEY)
     if (!raw) return
     const parsed = JSON.parse(raw) as Record<string, unknown>
     if (!parsed || typeof parsed !== 'object') return
@@ -77,9 +77,8 @@ function loadLastPanelPerSlot(): void {
 }
 
 function persistLastPanelPerSlot(): void {
-  if (typeof localStorage === 'undefined') return
   try {
-    localStorage.setItem(LAST_PANEL_KEY, JSON.stringify(lastPanelPerSlot))
+    webStorage.setItem(LAST_PANEL_KEY, JSON.stringify(lastPanelPerSlot))
   } catch {
     // Sin storage: queda en memoria.
   }

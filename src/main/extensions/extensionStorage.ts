@@ -97,15 +97,24 @@ async function writeJson(file: string, value: unknown): Promise<void> {
   await fs.rename(tmp, file)
 }
 
+/** La base puede ser fija (tests) o resolverse en cada acceso (vault activo). */
+export type StorageBaseDir = string | (() => string)
+
 export class ExtensionStorage {
-  private readonly baseDir: string
+  private readonly resolveBaseDir: () => string
   private readonly codec: SecretCodec
   /** Cache de lo leído/escrito por archivo (evita leer en cada `get`). */
   private readonly cache = new Map<string, Record<string, unknown>>()
 
-  constructor(options: { baseDir: string; codec?: SecretCodec }) {
-    this.baseDir = options.baseDir
+  constructor(options: { baseDir: StorageBaseDir; codec?: SecretCodec }) {
+    this.resolveBaseDir =
+      typeof options.baseDir === 'function' ? options.baseDir : () => options.baseDir as string
     this.codec = options.codec ?? createSafeStorageCodec()
+  }
+
+  /** Raíz resuelta en el momento del acceso: sigue al vault activo. */
+  private get baseDir(): string {
+    return this.resolveBaseDir()
   }
 
   get secretsEncrypted(): boolean {

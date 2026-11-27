@@ -7,11 +7,12 @@
  *
  * Los botones se declaran en `buttons/<id>/index.ts` (lado y orden default)
  * o los aportan extensiones; ESTE módulo guarda lo que el usuario cambió
- * drageando (persistido en localStorage). Sin overrides, todo es default.
+ * drageando (persistido en webStorage). Sin overrides, todo es default.
  *
  * Patrón idéntico al resto de stores: Map + Set<Listener> + emit().
  */
 
+import { webStorage } from '@services/vault/storage'
 import { ExtensionRegistry } from '@services/extensions'
 import { activityBarButtons } from './registry'
 import type { ActivityBarButton, ActivityBarSide } from './types'
@@ -50,8 +51,7 @@ function emit(): void {
 
 function readStorage(): string | null {
   try {
-    if (typeof localStorage === 'undefined') return memoryFallback
-    return localStorage.getItem(STORAGE_KEY)
+    return webStorage.getItem(STORAGE_KEY)
   } catch {
     return memoryFallback
   }
@@ -60,8 +60,7 @@ function readStorage(): string | null {
 function writeStorage(value: string): void {
   memoryFallback = value
   try {
-    if (typeof localStorage === 'undefined') return
-    localStorage.setItem(STORAGE_KEY, value)
+    webStorage.setItem(STORAGE_KEY, value)
   } catch {
     // Sin almacenamiento: queda en memoria.
   }

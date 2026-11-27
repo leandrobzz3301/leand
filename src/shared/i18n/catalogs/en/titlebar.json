@@ -1,5 +1,13 @@
 {
   "menu.file.closeWindow": "Close window",
+  "titlebar.agregar.vault": "Add vault",
+  "titlebar.historial.de.vaults": "Vault history",
   "titlebar.menu.de.la.aplicacion": "Application menu",
+  "titlebar.sin.vault": "No vault",
+  "titlebar.sin.vault.anterior": "No previous vault",
+  "titlebar.sin.vaults.todavia": "No vaults yet",
+  "titlebar.vault.anterior": "Previous vault",
+  "titlebar.vault.siguiente": "Next vault",
+  "titlebar.vaults": "Vaults",
   "titlebar.widgets.de.la.titlebar": "Titlebar widgets"
 }

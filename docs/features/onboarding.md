@@ -21,7 +21,8 @@ registry, so a new step is a new component plus one registry entry.
 There is no separate "first launch" flag. The trigger is the **absence of a persisted
 status**. `readState()` builds the initial machine state from storage; a missing status means
 `running` and the wizard opens at the saved step (0 if none). The status and the step are
-persisted through `@services/storage` (localStorage keys are prefixed with `leand:`):
+persisted through `@services/storage` into the active vault's `.leand/state.json`
+(keys are still prefixed with `leand:`):
 
 | Key | Meaning | Default |
 |---|---|---|

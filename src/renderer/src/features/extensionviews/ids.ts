@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: Apache-2.0
 // Licencia completa en LICENSE (Apache License 2.0).
 
+import { webStorage } from '@services/vault/storage'
 /**
  * Identidad de un panel de extensión.
  *
@@ -82,7 +83,7 @@ const MODE_KEY_PREFIX = 'leand-studio:ext-host-mode:'
  */
 export function readHostMode(extensionId: string): 'strict' | 'compat' {
   try {
-    const value = localStorage.getItem(MODE_KEY_PREFIX + extensionId)
+    const value = webStorage.getItem(MODE_KEY_PREFIX + extensionId)
     return value === 'compat' ? 'compat' : 'strict'
   } catch {
     return 'strict'
@@ -91,7 +92,7 @@ export function readHostMode(extensionId: string): 'strict' | 'compat' {
 
 export function setHostMode(extensionId: string, mode: 'strict' | 'compat'): void {
   try {
-    localStorage.setItem(MODE_KEY_PREFIX + extensionId, mode)
+    webStorage.setItem(MODE_KEY_PREFIX + extensionId, mode)
   } catch {
     // Sin almacenamiento: queda en 'strict' (el default seguro).
   }

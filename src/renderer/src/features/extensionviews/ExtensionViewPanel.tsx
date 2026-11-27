@@ -34,9 +34,9 @@ import { ProductIcon } from '@services/productIcons/components'
 import { usePanelTitleOptional } from '@features/layout/state/PanelTitleContext'
 import { usePanelIdOptional } from '@features/layout/state/PanelIdContext'
 import {
-  getExtensionWorkspaceRoots,
-  subscribeToExtensionWorkspaceRoots
-} from '@services/extensions/workspaceRoots'
+  getVaultRoots,
+  subscribeToVaultRoots
+} from '@services/extensions/vaultRoots'
 import { visibleViews, type ContainerWelcome } from './containers'
 import {
   getExtensionContextKey,
@@ -201,7 +201,7 @@ function ExtensionView({
   const [kind, setKind] = useState<'webview' | 'tree' | null>(null)
   const [documentUrl, setDocumentUrl] = useState<string | null>(null)
   const [reload, setReload] = useState(0)
-  const [workspaceVersion, setWorkspaceVersion] = useState(0)
+  const [vaultVersion, setWorkspaceVersion] = useState(0)
   const frameRef = useRef<HTMLIFrameElement | null>(null)
 
   // El título del header lo puede cambiar la extensión (`view.title`).
@@ -212,7 +212,7 @@ function ExtensionView({
   // Si el shell publica nuevas raíces, el jail del fs del host queda viejo:
   // hay que volver a asegurar el host con los roots nuevos.
   useEffect(
-    () => subscribeToExtensionWorkspaceRoots(() => setWorkspaceVersion((v) => v + 1)),
+    () => subscribeToVaultRoots(() => setWorkspaceVersion((v) => v + 1)),
     []
   )
 
@@ -227,10 +227,10 @@ function ExtensionView({
 
     let cancelled = false
     void (async () => {
-      const workspaceRoots = getExtensionWorkspaceRoots()
+      const roots = getVaultRoots()
       const ensured = await host.ensure({
         id: extensionId,
-        workspaceRoots,
+        workspaceRoots: roots,
         mode: readHostMode(extensionId)
       })
       if (cancelled) return
@@ -265,7 +265,7 @@ function ExtensionView({
     return () => {
       cancelled = true
     }
-  }, [extensionId, viewId, viewName, workspaceVersion])
+  }, [extensionId, viewId, viewName, vaultVersion])
 
   // ── Eventos del host hacia este panel ──────────────────────────────────
   useEffect(() => {

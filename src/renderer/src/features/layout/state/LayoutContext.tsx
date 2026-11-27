@@ -50,16 +50,20 @@ export function flushLayoutPersist(): void {
   persistLayoutSnapshot()
 }
 
-// Boot UNA vez (módulo): hidrata strips + árbol, instala el resolver de drops
-// y el detector global de headers drageables.
-{
+/**
+ * Boot del layout — lo llama el composition root DESPUÉS de hidratar el vault.
+ *
+ * Antes se hacía al importar el módulo, o sea antes de que `state.json` estuviera
+ * disponible: `readLayoutSlotsRaw()` veía una caché vacía y el layout caía en
+ * `defaultRoots()` (los cuatro slots abiertos), ignorando lo guardado.
+ */
+export function bootLayout(): void {
   const g = globalThis as unknown as { __boreal_layout_booted__?: boolean }
-  if (!g.__boreal_layout_booted__) {
-    bootLayoutStrips()
-    installLayoutDropResolver()
-    installDragHeaderDetection()
-    g.__boreal_layout_booted__ = true
-  }
+  if (g.__boreal_layout_booted__) return
+  bootLayoutStrips()
+  installLayoutDropResolver()
+  installDragHeaderDetection()
+  g.__boreal_layout_booted__ = true
 }
 
 export type LayoutSlots = Record<SlotId, PanelId | null>

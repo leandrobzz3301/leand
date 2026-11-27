@@ -51,31 +51,18 @@ describe('raíz de extensiones configurable', () => {
     expect(handlers).toContain("properties: ['openDirectory']")
   })
 
-  it('la UI va arriba de la lista, sin hardcodear texto ni ruta', () => {
-    const section = src(
-      'src/renderer/src/features/settings/sections/ExtensionTools.tsx'
-    )
-    expect(section.indexOf('styles.dirBox')).toBeLessThan(section.indexOf('styles.list'))
-    expect(section).toContain("api.extensions.extensionsDir()")
-    expect(section).toContain('api.extensions.setDir(')
-    expect(section).toContain('api.extensions.resetDir()')
-    expect(section).toContain('api.extensions.openDir()')
-    // El bridge se captura al arrancar: se chequea la capacidad antes de usar
-    // los métodos nuevos, para no lanzar TypeError con un preload anterior.
-    expect(section).toContain('dirBridgeReady')
-    // La lista del registro del renderer se recarga al cambiar de raíz.
-    expect(section).toContain('reloadInstalledRuntime')
-    expect(section).toContain('loadInstalledExtensions')
-    expect(section).toContain('settings.extensiones.carpeta.sin.bridge')
-    for (const key of [
-      'settings.extensiones.carpeta',
-      'settings.extensiones.carpeta.abrir',
-      'settings.extensiones.carpeta.aplicar',
-      'settings.extensiones.carpeta.restablecer',
-      'settings.extensiones.carpeta.aria'
-    ]) {
-      expect(section).toContain(`t('${key}')`)
-    }
+  it('la ruta ya no se elige en Ajustes: la fija el vault activo', () => {
+    const tools = src('src/renderer/src/features/settings/sections/ExtensionTools.tsx')
+    expect(tools).not.toContain('styles.dirBox')
+    expect(tools).not.toContain('api.extensions.setDir(')
+    expect(tools).not.toContain('dirBridgeReady')
+
+    const root = src('src/renderer/src/services/vault/root.ts')
+    expect(root).toContain('api.extensions.setDir(joinVaultPath(target, VAULT_INSTALLED_DIR))')
+    expect(root).toContain('loadInstalledExtensions()')
+    const gate = src('src/renderer/src/features/vault/VaultGate.tsx')
+    expect(gate).toContain('getActiveVault()')
+    expect(gate).toContain('openFolder()')
   })
 
   it('las claves nuevas están en ambos catálogos', () => {

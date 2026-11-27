@@ -1,6 +1,7 @@
 // Copyright 2026 Scrakk Studio — fork Leand Shell, modificado por Leand
 // SPDX-License-Identifier: Apache-2.0
 // Licencia completa en LICENSE (Apache License 2.0).
+import { webStorage } from '@services/vault/storage'
 
 /**
  * Modo PC mala — switch global de bajo consumo.
@@ -30,7 +31,7 @@ function emit(): void {
 
 function load(): boolean {
   try {
-    return localStorage.getItem(LOW_END_STORAGE_KEY) === '1'
+    return webStorage.getItem(LOW_END_STORAGE_KEY) === '1'
   } catch {
     return false
   }
@@ -53,7 +54,7 @@ export function setLowEndMode(value: boolean): void {
   if (enabled === value) return
   enabled = value
   try {
-    localStorage.setItem(LOW_END_STORAGE_KEY, value ? '1' : '0')
+    webStorage.setItem(LOW_END_STORAGE_KEY, value ? '1' : '0')
   } catch {
     // Sin almacenamiento: queda solo en memoria esta sesión.
   }
@@ -64,7 +65,7 @@ export function setLowEndMode(value: boolean): void {
 export function resetLowEndModeForTests(): void {
   enabled = false
   try {
-    localStorage.removeItem(LOW_END_STORAGE_KEY)
+    webStorage.removeItem(LOW_END_STORAGE_KEY)
   } catch {
     // no-op
   }
@@ -89,7 +90,7 @@ function emitJelly(): void {
 
 function loadJelly(): boolean {
   try {
-    return localStorage.getItem(NODE_JELLY_STORAGE_KEY) !== '0'
+    return webStorage.getItem(NODE_JELLY_STORAGE_KEY) !== '0'
   } catch {
     return true
   }
@@ -112,7 +113,7 @@ export function setNodeJellyEnabled(value: boolean): void {
   if (jellyEnabled === value) return
   jellyEnabled = value
   try {
-    localStorage.setItem(NODE_JELLY_STORAGE_KEY, value ? '1' : '0')
+    webStorage.setItem(NODE_JELLY_STORAGE_KEY, value ? '1' : '0')
   } catch {
     // Sin almacenamiento: queda solo en memoria esta sesión.
   }

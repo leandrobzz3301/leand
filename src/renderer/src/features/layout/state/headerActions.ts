@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: Apache-2.0
 // Licencia completa en LICENSE (Apache License 2.0).
 
+import { webStorage } from '@services/vault/storage'
 /**
  * Orden de los botones del header de un panel — overrides por acción.
  *
@@ -62,8 +63,7 @@ function emit(): void {
 
 function readStorage(): string | null {
   try {
-    if (typeof localStorage === 'undefined') return memoryFallback
-    return localStorage.getItem(STORAGE_KEY)
+    return webStorage.getItem(STORAGE_KEY)
   } catch {
     return memoryFallback
   }
@@ -72,8 +72,7 @@ function readStorage(): string | null {
 function writeStorage(value: string): void {
   memoryFallback = value
   try {
-    if (typeof localStorage === 'undefined') return
-    localStorage.setItem(STORAGE_KEY, value)
+    webStorage.setItem(STORAGE_KEY, value)
   } catch {
     // Sin almacenamiento: queda en memoria.
   }

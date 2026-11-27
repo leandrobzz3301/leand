@@ -10,13 +10,14 @@
  *     (leand-night / leand-day): los temas convertidos traen un subset de
  *     keys y el <style> se reemplaza entero — sin este merge, las vars no
  *     definidas quedarían transparentes (context menus, tabs activas…).
- *  2. `tokenColors` → localStorage 'leand-active-theme-tokens', que el
+ *  2. `tokenColors` → webStorage 'leand-active-theme-tokens', que el
  *     puente de Innerta ya lee (innertaTheme.ts). Estos NO se fusionan.
  *  3. Evento 'theme-changed' → titlebar overlay, Innerta y demás listeners.
  *
  * El applier NO toca la font del editor.
  */
 
+import { webStorage } from '@services/vault/storage'
 import type {
   ThemeAnsi,
   ThemeBackground,
@@ -62,7 +63,7 @@ export type FontFallbackMode = 'system' | 'original'
 
 function loadFallbackMode(): FontFallbackMode {
   try {
-    if (typeof localStorage !== 'undefined' && localStorage.getItem(FALLBACK_KEY) === 'original') {
+    if (webStorage.getItem(FALLBACK_KEY) === 'original') {
       return 'original'
     }
   } catch {
@@ -81,9 +82,7 @@ export function getFontFallbackMode(): FontFallbackMode {
 
 export function setFontFallbackMode(mode: FontFallbackMode): void {
   try {
-    if (typeof localStorage !== 'undefined') {
-      localStorage.setItem(FALLBACK_KEY, mode)
-    }
+    webStorage.setItem(FALLBACK_KEY, mode)
   } catch {
     // Sin almacenamiento: solo memoria de sesión (se reaplica al activar).
   }
@@ -553,9 +552,9 @@ export function activateTheme(id: string): boolean {
 
   try {
     if (def.tokenColors && def.tokenColors.length > 0) {
-      localStorage.setItem(TOKENS_KEY, JSON.stringify(def.tokenColors))
+      webStorage.setItem(TOKENS_KEY, JSON.stringify(def.tokenColors))
     } else {
-      localStorage.removeItem(TOKENS_KEY)
+      webStorage.removeItem(TOKENS_KEY)
     }
   } catch {
     // Sin almacenamiento: los tokenColors no llegan a Innerta esta sesión.
@@ -565,9 +564,9 @@ export function activateTheme(id: string): boolean {
   try {
     const ansi = resolveThemeAnsi(def)
     if (ansi && Object.keys(ansi).length > 0) {
-      localStorage.setItem(ANSI_KEY, JSON.stringify(ansi))
+      webStorage.setItem(ANSI_KEY, JSON.stringify(ansi))
     } else {
-      localStorage.removeItem(ANSI_KEY)
+      webStorage.removeItem(ANSI_KEY)
     }
   } catch {
     // Sin almacenamiento: la terminal queda con la paleta del motor.
@@ -600,8 +599,8 @@ function deactivate(): void {
   document.getElementById(FONT_LINK_ID)?.remove()
   delete document.documentElement.dataset.theme
   try {
-    localStorage.removeItem(TOKENS_KEY)
-    localStorage.removeItem(ANSI_KEY)
+    webStorage.removeItem(TOKENS_KEY)
+    webStorage.removeItem(ANSI_KEY)
   } catch {
     // no-op
   }

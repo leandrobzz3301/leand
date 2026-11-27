@@ -1,6 +1,7 @@
 // Copyright 2026 Scrakk Studio — fork Leand Shell, modificado por Leand
 // SPDX-License-Identifier: Apache-2.0
 // Licencia completa en LICENSE (Apache License 2.0).
+import { webStorage } from '@services/vault/storage'
 
 export type TimelineAction = 'created' | 'opened' | 'modified' | 'saved' | 'closed';
 
@@ -22,8 +23,7 @@ class FileTimelineService {
 
   private load() {
     try {
-      if (typeof localStorage === 'undefined') return
-      const saved = localStorage.getItem('fileTimelines');
+        const saved = webStorage.getItem('fileTimelines');
       if (saved) {
         const data = JSON.parse(saved);
         for (const [path, entries] of Object.entries(data)) {
@@ -39,13 +39,12 @@ class FileTimelineService {
   }
 
   private save() {
-    if (typeof localStorage === 'undefined') return
     const obj: Record<string, TimelineEntry[]> = {};
     this.timelines.forEach((entries, path) => {
       // Solo guardar las últimas 50 entradas por archivo
       obj[path] = entries.slice(0, 50);
     });
-    localStorage.setItem('fileTimelines', JSON.stringify(obj));
+    webStorage.setItem('fileTimelines', JSON.stringify(obj));
   }
 
   private notify(filePath: string) {

@@ -9,6 +9,8 @@
  */
 
 export { lsGet, lsSet, lsRemove, lsClear } from './localStorage'
+/** Backing del estado: el vault activo (o Web Storage en tests). */
+export { webStorage } from '@services/vault/storage'
 
 export type {
   LayoutSlotsData,

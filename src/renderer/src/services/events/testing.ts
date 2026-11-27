@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: Apache-2.0
 // Licencia completa en LICENSE (Apache License 2.0).
 
+import { webStorage } from '@services/vault/storage'
 /**
  * Modo TESTING de eventos + reloj falso.
  *
@@ -33,7 +34,7 @@ function emitAll(listeners: Set<Listener>): void {
 
 function loadTesting(): boolean {
   try {
-    return localStorage.getItem(TESTING_KEY) === '1'
+    return webStorage.getItem(TESTING_KEY) === '1'
   } catch {
     return false
   }
@@ -56,7 +57,7 @@ export function setTestingEvents(value: boolean): void {
   if (testing === value) return
   testing = value
   try {
-    localStorage.setItem(TESTING_KEY, value ? '1' : '0')
+    webStorage.setItem(TESTING_KEY, value ? '1' : '0')
   } catch {
     // Sin almacenamiento: el flag vive lo que dure la sesión.
   }
@@ -110,7 +111,7 @@ export function resetEventsTestingForTests(): void {
   testing = false
   fakeNow = null
   try {
-    localStorage.removeItem(TESTING_KEY)
+    webStorage.removeItem(TESTING_KEY)
   } catch {
     // Sin almacenamiento no hay nada que limpiar.
   }

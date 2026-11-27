@@ -10,6 +10,78 @@ The version in `package.json` is still **0.1.5**; everything below is unreleased
 
 ## Settings and extensions
 
+### Layout boots after the vault, with a single default panel
+
+The layout used to hydrate at module-import time, before the vault's
+`state.json` was available, so `readLayoutSlotsRaw()` always saw an empty cache
+and `hydrateLayout()` fell back to `defaultRoots()` — an open leaf per slot.
+The workspace showed four empty panels and ignored the saved layout.
+
+`bootLayout()` is now called by the composition root after vault hydration, and
+`hydrateLayout()` defaults to **all slots closed**. When a vault has no saved
+layout, `installDefaultPanel()` opens only the panel of the topmost left
+activity-bar button, in the slot that button declares, after extension
+registration settles. No panel ids are hardcoded, and a saved layout is always
+respected.
+
+### The vault is the only data root
+
+`localStorage` is now reserved for the vault registry (history + active path).
+Every other persisted value — layout, locale, keymap, onboarding, telemetry,
+active theme/icons, event state, timeline, performance flags and the extension
+system's own settings — lives in `<vault>/.leand/state.json`, read and written
+by main through `VAULT_IPC` and mirrored synchronously in the renderer.
+
+The renderer's `window.localStorage` is replaced with that vault-backed
+`Storage` before any extension loads, so legacy SEF bundles (Geoda · Pendientes,
+Notas, Rutina, …) keep writing to the same API but their documents land inside
+the vault. A one-time migration moves existing localStorage values into the
+active vault and leaves the registry untouched.
+
+On disk the vault is laid out as:
+
+```
+.leand/state.json                       shell state
+.leand/extensions/installed/<id>/       installed .sef packages
+.leand/extensions/data/globalStorage/   globalState + encrypted secrets
+.leand/extensions/data/workspaceStorage/ workspaceState + settings
+.leand/extensions/data/logs/            extension logs
+```
+
+`ExtensionStorage` now resolves its base directory from the active vault root
+(the first `shell:set-roots` entry) and `safeStorage` is finally wired in, so
+secrets are encrypted when the OS keyring is available.
+
+Switching vaults reloads the window (as VS Code does when switching
+workspaces). SEF bundles seed their caches during `activate()` and never see
+the backing `localStorage` change, so without a reload they kept rendering the
+previous vault's documents. `VaultGate` unmounts the panels while the switch is
+in flight to prevent those stale caches from writing into the new vault.
+
+### Vaults gate the workspace
+
+Without an active vault the workspace shows no panels at all: `VaultGate`
+replaces the activity bars and the panel layout with an empty state prompting
+the user to choose a vault. Installed extensions are no longer loaded at boot
+unless a vault is active, because they live inside the selected vault. Choosing
+a vault now also points the extensions root at that folder and loads its
+extensions. The extensions-folder picker was removed from Settings; the native
+picker lives in the vault widget and in the empty state. The active vault is
+persisted to `localStorage` so the gate and extension loading survive a restart.
+Added the `vault` catalog area for the new strings.
+
+### Vault widget in the titlebar
+
+The folder selector from Scrakk Studio is now a titlebar widget in Leand, named
+**Vault**: it shows the active folder name, navigates the recent folders with
+‹ › and opens the native picker from the trailing `+`. The history and its keys
+come from the original implementation; in this fork the chosen folder is
+published as the extension root and the picker delegates to the existing
+extensions IPC. Names, ids, storage keys and labels were renamed from
+`workspace` to `vault` throughout the feature, including the `vault-changed`
+event. The underlying Extension Host contract field `workspaceRoots` is
+unchanged.
+
 ### Temas y Extensiones replaces Appearance
 
 Appearance was renamed to **Temas y Extensiones** and is now the single place

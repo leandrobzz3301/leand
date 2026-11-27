@@ -3,12 +3,17 @@
 // Licencia completa en LICENSE (Apache License 2.0).
 
 /**
- * Motor de bajo nivel sobre window.localStorage.
+ * Motor de bajo nivel del estado persistido del cascarón.
  *
- * Abstrae el acceso crudo a la Web Storage API con try/catch controlado
- * (localStorage puede fallar en modo privado o sin cuota disponible).
+ * Sigue siendo la misma API Web Storage de siempre, pero el backing ya no es
+ * `window.localStorage`: es el archivo `state.json` del vault activo (ver
+ * `services/vault/storage.ts`). El prefijo `leand:` se mantiene para no romper
+ * las claves existentes ni los tests.
+ *
  * No contiene lógica de negocio: solo get / set / remove / clear.
  */
+
+import { webStorage } from '@services/vault/storage'
 
 const PREFIX = 'leand:'
 
@@ -18,7 +23,7 @@ function prefixedKey(k: string): string {
 
 export function lsGet<T>(k: string): T | null {
   try {
-    const raw = window.localStorage.getItem(prefixedKey(k))
+    const raw = webStorage.getItem(prefixedKey(k))
     if (raw === null) return null
     return JSON.parse(raw) as T
   } catch {
@@ -28,15 +33,15 @@ export function lsGet<T>(k: string): T | null {
 
 export function lsSet<T>(k: string, value: T): void {
   try {
-    window.localStorage.setItem(prefixedKey(k), JSON.stringify(value))
+    webStorage.setItem(prefixedKey(k), JSON.stringify(value))
   } catch {
-    // localStorage lleno o no disponible — se ignora silenciosamente.
+    // Sin vault o sin cuota: se ignora silenciosamente.
   }
 }
 
 export function lsRemove(k: string): void {
   try {
-    window.localStorage.removeItem(prefixedKey(k))
+    webStorage.removeItem(prefixedKey(k))
   } catch {
     /* noop */
   }
@@ -45,11 +50,11 @@ export function lsRemove(k: string): void {
 export function lsClear(): void {
   try {
     const toRemove: string[] = []
-    for (let i = 0; i < window.localStorage.length; i++) {
-      const raw = window.localStorage.key(i)
+    for (let i = 0; i < webStorage.length; i++) {
+      const raw = webStorage.key(i)
       if (raw && raw.startsWith(PREFIX)) toRemove.push(raw)
     }
-    toRemove.forEach((k) => window.localStorage.removeItem(k))
+    toRemove.forEach((k) => webStorage.removeItem(k))
   } catch {
     /* noop */
   }

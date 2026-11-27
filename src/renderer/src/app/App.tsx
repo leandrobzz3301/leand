@@ -23,6 +23,7 @@ import {
 } from '@features/settings'
 import { ActivityBar } from '@features/activitybar'
 import { Titlebar } from '@features/titlebar'
+import { VaultGate } from '@features/vault/VaultGate'
 import { CommandPalette } from '@features/palette/CommandPalette'
 import { OnboardingProvider, OnboardingWizard } from '@features/onboarding'
 import { commandRegistry, type Command } from '@services/commands'
@@ -103,11 +104,13 @@ export function App() {
           <LayoutShortcuts />
           <LayoutCommandsBridge />
           <Titlebar onOpenSettings={openSettings} />
-          <div className="app-workspace">
-            <ActivityBar side="left" />
-            <PanelLayout />
-            <ActivityBar side="right" />
-          </div>
+          <VaultGate>
+            <div className="app-workspace">
+              <ActivityBar side="left" />
+              <PanelLayout />
+              <ActivityBar side="right" />
+            </div>
+          </VaultGate>
           <StatusBar onOpenSettings={openSettings} />
           {/* Ghost del drag & drop de tabs + overlay del split direccional. */}
           <DragGhost />

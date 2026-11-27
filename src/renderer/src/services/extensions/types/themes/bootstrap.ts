@@ -15,6 +15,7 @@
  *  3. Default: DEFAULT_THEME_ID (leand-night).
  */
 
+import { webStorage } from '@services/vault/storage'
 import { normalizeThemeDefinition } from './schema'
 import { builtinAnsiDefinition, mergeAnsiFile } from './ansiJson'
 import { loadStoredActive } from './store'
@@ -66,7 +67,7 @@ export function applyStartupTheme(): void {
   // 2) Migración de la key legacy del ThemeProvider core.
   let legacyLight = false
   try {
-    legacyLight = localStorage.getItem(LEGACY_KEY) === 'light'
+    legacyLight = webStorage.getItem(LEGACY_KEY) === 'light'
   } catch {
     // Sin almacenamiento: cae al default.
   }

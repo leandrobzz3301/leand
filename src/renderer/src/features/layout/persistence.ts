@@ -272,7 +272,10 @@ export function hydrateLayout(): {
 } {
   const parsed = parsePersistedLayout()
   if (!parsed) {
-    return { slots: defaultSlots(), tree: splitTreeStore.defaultRoots(), migrated: false }
+    // Primer arranque (o vault nuevo): NINGÚN slot abierto. El panel inicial
+    // lo elige `defaultPanel.ts` desde el primer botón de la activity bar.
+    const closed: SlotRoots = { left: null, center: null, right: null, bottom: null }
+    return { slots: defaultSlots(), tree: closed, migrated: false }
   }
   return migrateContentSplits(parsed.slots, parsed.tree)
 }

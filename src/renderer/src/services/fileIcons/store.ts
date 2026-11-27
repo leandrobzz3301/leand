@@ -2,8 +2,9 @@
 // SPDX-License-Identifier: Apache-2.0
 // Licencia completa en LICENSE (Apache License 2.0).
 
+import { webStorage } from '@services/vault/storage'
 /**
- * FileIcons — persistencia del tema activo (localStorage).
+ * FileIcons — persistencia del tema activo (webStorage).
  * Espejo de services/extensions/types/themes/store.ts.
  */
 
@@ -15,7 +16,7 @@ export interface StoredActiveFileIconTheme {
 
 export function loadStoredActiveTheme(): StoredActiveFileIconTheme | null {
   try {
-    const raw = localStorage.getItem(STORAGE_KEY)
+    const raw = webStorage.getItem(STORAGE_KEY)
     if (!raw) return null
     const parsed = JSON.parse(raw) as Partial<StoredActiveFileIconTheme>
     if (typeof parsed.id !== 'string') return null
@@ -27,7 +28,7 @@ export function loadStoredActiveTheme(): StoredActiveFileIconTheme | null {
 
 export function saveStoredActiveTheme(active: StoredActiveFileIconTheme): void {
   try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(active))
+    webStorage.setItem(STORAGE_KEY, JSON.stringify(active))
   } catch {
     // Sin almacenamiento: el tema activo queda solo en memoria.
   }
@@ -35,7 +36,7 @@ export function saveStoredActiveTheme(active: StoredActiveFileIconTheme): void {
 
 export function clearStoredActiveTheme(): void {
   try {
-    localStorage.removeItem(STORAGE_KEY)
+    webStorage.removeItem(STORAGE_KEY)
   } catch {
     // no-op
   }

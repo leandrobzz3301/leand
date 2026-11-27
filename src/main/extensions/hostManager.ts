@@ -19,7 +19,7 @@
  * el resto (permisos, ruteo, caché de webviews).
  */
 
-import { app, utilityProcess } from 'electron'
+import { app, safeStorage, utilityProcess } from 'electron'
 import { fork, spawn, type ChildProcess } from 'node:child_process'
 import * as fs from 'node:fs/promises'
 import type { Dirent } from 'node:fs'
@@ -28,7 +28,8 @@ import { hostname } from 'node:os'
 import { join, relative, sep } from 'node:path'
 import { resolveSpawnEntry } from '../spawnEntry'
 import { SKIPPED_DIRS, matchesGlob } from './host/globs'
-import { ExtensionStorage } from './extensionStorage'
+import { createSafeStorageCodec, ExtensionStorage } from './extensionStorage'
+import { getPermissionWorkspaceRoots } from './permissions'
 import {
   HOST_PROTOCOL_VERSION,
   type CommandRegisteredPayload,
@@ -384,9 +385,23 @@ export class ExtensionHostManager {
     this.renderer = options.renderer
     this.sink = options.sink
     this.homeDir = options.homeDir ?? app.getPath('home')
+    // El storage de las extensiones vive DENTRO del vault activo (la primera
+    // root publicada por shell:set-roots). Sin vault se cae al userData para
+    // no romper los builtin, pero sin vault no hay extensiones de usuario.
     this.storage =
       options.storage ??
-      new ExtensionStorage({ baseDir: join(app.getPath('userData'), 'User') })
+      new ExtensionStorage({
+        baseDir: () => {
+          const vaultRoot = getPermissionWorkspaceRoots()[0]
+          return join(
+            vaultRoot ?? app.getPath('userData'),
+            vaultRoot ? '.leand/extensions/data' : 'User'
+          )
+        },
+        // Los secretos ahora viajan DENTRO del vault: cifrar con safeStorage
+        // cuando el sistema lo permite (si no, el codec lo avisa y ofusca).
+        codec: createSafeStorageCodec(safeStorage)
+      })
     this.envInfo = options.envInfo ?? {}
   }
 

@@ -30,7 +30,8 @@ import {
   isV2Layout,
   defaultSlots,
   toStripId,
-  migrateContentSplits
+  migrateContentSplits,
+  hydrateLayout
 } from '../src/renderer/src/features/layout/persistence'
 import type { StripState } from '../src/renderer/src/features/tabs/types'
 
@@ -48,6 +49,11 @@ beforeEach(() => {
 describe('layout del cascarón', () => {
   it('el layout por defecto está vacío', () => {
     expect(defaultSlots()).toEqual({ left: null, center: null, right: null, bottom: null })
+  })
+
+  it('sin layout guardado NO hay slots abiertos (ni frames vacíos)', () => {
+    const { tree } = hydrateLayout()
+    expect(tree).toEqual({ left: null, center: null, right: null, bottom: null })
   })
 
   it('los formatos del IDE (v1) se ignoran: arranca vacío', () => {

@@ -2,7 +2,8 @@
 // SPDX-License-Identifier: Apache-2.0
 // Licencia completa en LICENSE (Apache License 2.0).
 
-export { LayoutProvider, useLayout } from './state'
+export { LayoutProvider, useLayout, bootLayout } from './state'
+export { installDefaultPanel } from './defaultPanel'
 export type { LayoutSlots } from './state'
 export {
   PanelTitleProvider,

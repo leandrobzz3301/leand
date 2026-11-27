@@ -3,10 +3,10 @@
 // Licencia completa en LICENSE (Apache License 2.0).
 
 /**
- * Roots del workspace para el Extension Host — getter inyectable del shell.
+ * Roots del vault para el Extension Host — getter inyectable del shell.
  *
- * El cascarón no tiene explorador, así que el shell (o quien abra un workspace)
- * publica las raíces aquí con `setExtensionWorkspaceRoots()`. Las vistas de
+ * El cascarón no tiene explorador, así que el shell (o quien abra un vault)
+ * publica las raíces aquí con `setVaultRoots()`. Las vistas de
  * extensión leen de este módulo (el cascarón no tiene explorador propio).
  * Sin inyección no hay roots: el host recibe `[]`, no un path inventado.
  */
@@ -29,7 +29,7 @@ function emit(): void {
 }
 
 /** Copia de las raíces actuales (vacía si el shell no las publicó). */
-export function getExtensionWorkspaceRoots(): string[] {
+export function getVaultRoots(): string[] {
   return [...roots]
 }
 
@@ -37,13 +37,13 @@ export function getExtensionWorkspaceRoots(): string[] {
  * Publica las raíces desde el shell. Avisa a las vistas montadas y mantiene
  * el jail del main (`shell:set-roots`) alineado con el getter del renderer.
  */
-export function setExtensionWorkspaceRoots(next: readonly string[]): void {
+export function setVaultRoots(next: readonly string[]): Promise<void> {
   roots = next.filter((root) => typeof root === 'string' && root.length > 0)
   emit()
-  void api?.shell?.setRoots?.(roots)
+  return api?.shell?.setRoots?.(roots) ?? Promise.resolve()
 }
 
-export function subscribeToExtensionWorkspaceRoots(listener: Listener): () => void {
+export function subscribeToVaultRoots(listener: Listener): () => void {
   listeners.add(listener)
   return () => {
     listeners.delete(listener)
@@ -52,15 +52,15 @@ export function subscribeToExtensionWorkspaceRoots(listener: Listener): () => vo
 
 /**
  * El shell puede publicar el cambio con un evento DOM en vez de importar este
- * módulo. Se aceptan `detail.roots` y `detail.workspaceRoot` (un solo root).
+ * módulo. Se aceptan `detail.roots` y `detail.vaultRoot` (un solo root).
  */
 if (typeof window !== 'undefined') {
-  window.addEventListener('workspace-changed', (event: Event) => {
-    const detail = (event as CustomEvent<{ roots?: unknown; workspaceRoot?: unknown }>).detail
+  window.addEventListener('vault-changed', (event: Event) => {
+    const detail = (event as CustomEvent<{ roots?: unknown; vaultRoot?: unknown }>).detail
     const fromRoots = Array.isArray(detail?.roots)
       ? detail.roots.filter((root): root is string => typeof root === 'string')
       : null
-    const fromSingle = typeof detail?.workspaceRoot === 'string' ? [detail.workspaceRoot] : null
-    if (fromRoots ?? fromSingle) setExtensionWorkspaceRoots(fromRoots ?? fromSingle ?? [])
+    const fromSingle = typeof detail?.vaultRoot === 'string' ? [detail.vaultRoot] : null
+    if (fromRoots ?? fromSingle) setVaultRoots(fromRoots ?? fromSingle ?? [])
   })
 }

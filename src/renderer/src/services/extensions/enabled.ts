@@ -2,13 +2,14 @@
 // SPDX-License-Identifier: Apache-2.0
 // Licencia completa en LICENSE (Apache License 2.0).
 
+import { webStorage } from '@services/vault/storage'
 /**
  * Estado enabled/disabled de extensiones.
  *
  * Cada extensión (builtin o usuario) se puede activar/desactivar en vivo
  * desde Ajustes → Extensiones. Desactivar desregistra TODAS sus
  * contribuciones (paneles, botones, tabs, temas, iconos) sin desinstalar;
- * activar vuelve a registrar. El estado persiste en localStorage con
+ * activar vuelve a registrar. El estado persiste en webStorage con
  * fallback en memoria (navegación privada, tests).
  *
  * Por defecto todo está activado: solo se guardan las desactivadas.
@@ -51,7 +52,7 @@ export function subscribeToEnabled(listener: Listener): () => void {
 
 function storageGet(): string | null {
   try {
-    return localStorage.getItem(STORAGE_KEY)
+    return webStorage.getItem(STORAGE_KEY)
   } catch {
     return memoryFallback.get(STORAGE_KEY) ?? null
   }
@@ -59,7 +60,7 @@ function storageGet(): string | null {
 
 function storageSet(value: string): void {
   try {
-    localStorage.setItem(STORAGE_KEY, value)
+    webStorage.setItem(STORAGE_KEY, value)
   } catch {
     memoryFallback.set(STORAGE_KEY, value)
   }
@@ -115,7 +116,7 @@ export function resetEnabledForTests(): void {
   disabled = {}
   memoryFallback.clear()
   try {
-    localStorage.removeItem(STORAGE_KEY)
+    webStorage.removeItem(STORAGE_KEY)
   } catch {
     // Sin almacenamiento: solo memoria.
   }

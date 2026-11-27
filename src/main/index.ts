@@ -20,6 +20,7 @@ import { registerMarketIpc } from './ipc/market'
 import { flushAllTokens } from './supabaseClient'
 import { registerExtensionsIpc } from './ipc/extensions'
 import { registerExtensionFsIpc, setPermissionWorkspaceRoots } from './extensions/permissions'
+import { registerVaultIpc } from './ipc/vault'
 import {
   registerExtensionHostIpc,
   registerExtensionScheme,
@@ -104,6 +105,7 @@ if (!gotTheLock) {
     registerMarketIpc()
     registerExtensionsIpc()
     registerExtensionFsIpc()
+    registerVaultIpc()
     registerExtensionHostIpc()
 
     // Links externos (target=_blank) se abren en el navegador del sistema,

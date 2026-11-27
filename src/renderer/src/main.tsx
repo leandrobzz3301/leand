@@ -14,6 +14,7 @@ import { getPersistedHideOnClose } from '@services/storage'
 import { applyStartupTheme } from '@services/extensions/types/themes/bootstrap'
 import { setRadiusOverride, clearRadiusOverride } from '@services/extensions/types/themes/logic'
 import { prepareContributionStyles } from '@services/extensions'
+import { bootLayout, installDefaultPanel } from '@features/layout'
 import {
   registerPaletteCommand,
   type LeandRuntimeApi
@@ -22,8 +23,14 @@ import type {
   ExtensionNotificationsApi,
   ExtensionTooltipApi
 } from '@services/extensions/extensionApi'
-import { setExtensionWorkspaceRoots } from '@services/extensions/workspaceRoots'
+import { setVaultRoots } from '@services/extensions/vaultRoots'
 import { bootExtensions } from '@services/extensions/boot'
+import {
+  getActiveVault,
+  hydrateVaultStorage,
+  installVaultWebStorage,
+  migrateLegacyStorage
+} from '@services/vault'
 import { bootEvents, registerEventCommands } from '@services/events'
 import { initZoomGuard } from './core/zoomGuard'
 
@@ -38,17 +45,6 @@ import './styles/global.css'
 // `services/extensions/styles.ts`. El cascade queda determinista sin nombres
 // de producto hardcodeados y sin importar el orden de boot de los paquetes.
 prepareContributionStyles()
-
-// Aplicar el tema JSON (persistido o default) antes del primer paint (sin flash).
-applyStartupTheme()
-
-// Idioma de la interfaz (persistido o 'system') antes del primer render.
-initI18n()
-
-// El main necesita la preferencia de bandeja ANTES de que el usuario pueda
-// cerrar: el renderer es dueño del valor persistido y se lo sincroniza acá
-// (mismo patrón que el idioma y las roots del workspace).
-void api.settings.setHideOnClose(getPersistedHideOnClose())
 
 // Puente para bundles .sef: no pueden importar módulos del IDE, así que lo que
 // el shell les presta queda en `window.leand`.
@@ -76,36 +72,59 @@ window.leand ??= {
   commands: { register: registerPaletteCommand }
 }
 
-// El cascarón no tiene explorador ni workspace: publicamos la lista VACÍA de
-// raíces ANTES de arrancar las extensiones. Sin esto el jail del main niega
-// cualquier acceso a fs. Si en el futuro hay workspace, este mismo sitio debe
-// publicar las raíces reales (o despachar `workspace-changed` con `detail.roots`).
-setExtensionWorkspaceRoots([])
+// Arranque en dos tiempos: primero el vault (roots + estado persistido), luego
+// el paint. Así el tema y el idioma del vault se aplican SIN flash y las roots
+// del jail ya están publicadas cuando el primer bundle .sef pide acceso a fs.
+async function bootstrap(): Promise<void> {
+  const active = getActiveVault()
+  await setVaultRoots(active ? [active] : [])
 
-// La UI de extensiones del core NO es un panel: vive en Ajustes y se declara
-// en el registry de secciones (`features/settings/sections`). Acá no hay
-// contribución de panel ni botón de ActivityBar que registrar.
+  // Con vault hay estado donde escribir: los bundles SEF legacy siguen usando
+  // window.localStorage, así que lo cambiamos por el storage del vault ANTES
+  // de cargar cualquier extensión. Sin vault se deja la nativa (fail-soft).
+  if (active) installVaultWebStorage()
+  await hydrateVaultStorage()
+  if (active) await migrateLegacyStorage()
 
-// Sistema de extensiones SEF: carga builtin + extensiones del usuario.
-void bootExtensions()
-// El zoom de PÁGINA de Chromium queda guardado en el perfil: se frena en toda
-// la UI para que un Ctrl+rueda no encoja el cascarón sin forma de volver.
-initZoomGuard()
-// Eventos SEF: comandos de paleta + revisión de ventanas (los activa el usuario
-// o los dispara la ventana).
-registerEventCommands()
-bootEvents()
+  // El layout se hidrata AHORA, con state.json ya disponible. Antes se hacía
+  // al importar el módulo y caía en "todos los slots abiertos". La decisión
+  // del panel inicial se captura antes de que boot persista el snapshot vacío.
+  installDefaultPanel()
+  bootLayout()
 
-const rootElement = document.getElementById('root')
+  // Aplicar el tema JSON (persistido o default) antes del primer paint.
+  applyStartupTheme()
+  // Idioma de la interfaz (persistido o 'system') antes del primer render.
+  initI18n()
 
-if (rootElement) {
-  createRoot(rootElement).render(
-    <StrictMode>
-      <AppErrorBoundary>
-        <ThemeProvider>
-          <App />
-        </ThemeProvider>
-      </AppErrorBoundary>
-    </StrictMode>
-  )
+  // El main necesita la preferencia de bandeja ANTES de que el usuario pueda
+  // cerrar: el renderer es dueño del valor persistido y se lo sincroniza acá.
+  void api.settings.setHideOnClose(getPersistedHideOnClose())
+
+  // La UI de extensiones del core NO es un panel: vive en Ajustes y se declara
+  // en el registry de secciones (`features/settings/sections`).
+
+  // Sistema de extensiones SEF: carga builtin + extensiones del usuario.
+  void bootExtensions()
+  // El zoom de PÁGINA de Chromium queda guardado en el perfil: se frena en toda
+  // la UI para que un Ctrl+rueda no encoja el cascarón sin forma de volver.
+  initZoomGuard()
+  // Eventos SEF: comandos de paleta + revisión de ventanas.
+  registerEventCommands()
+  bootEvents()
+
+  const rootElement = document.getElementById('root')
+  if (rootElement) {
+    createRoot(rootElement).render(
+      <StrictMode>
+        <AppErrorBoundary>
+          <ThemeProvider>
+            <App />
+          </ThemeProvider>
+        </AppErrorBoundary>
+      </StrictMode>
+    )
+  }
 }
+
+void bootstrap()

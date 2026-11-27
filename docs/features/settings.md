@@ -49,9 +49,10 @@ land there too.
 
 ## Persistence
 
-Settings persist through `@services/storage` (localStorage keys prefixed
-`leand:`), each section storing its own slice; sections subscribe to changes so
-the UI follows the active language and theme. The **System** section owns
+Settings persist through `@services/storage` into the active vault's
+`.leand/state.json` (keys still prefixed `leand:`); each section stores its own
+slice, so switching vaults switches the whole set of preferences. Sections
+subscribe to changes so the UI follows the active language and theme. The **System** section owns
 `system.hideOnClose`; the renderer persists it and syncs it to the main process
 over `settings:set-hide-on-close`, where `windows/tray.ts` provides the tray
 icon and `windows/main-window.ts` turns `close` into `hide()` when enabled.
@@ -61,7 +62,7 @@ be quit.
 ## Limits
 
 - There is **no settings search** across sections yet (VS Code has one).
-- Settings are per-machine (localStorage); no settings sync.
+- Settings are per-vault (`.leand/state.json`); no settings sync between vaults.
 
 ## Next steps
 

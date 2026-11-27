@@ -4,7 +4,7 @@
 
 /**
  * Tipo 'fileIcons' — store: re-exporta la persistencia del servicio global.
- * La verdad vive en services/fileIcons/store.ts (localStorage
+ * La verdad vive en services/fileIcons/store.ts (storage del vault, clave
  * 'leand:active-file-icon-theme'); aquí solo se re-exporta para la
  * convención types/<kind>/store.ts.
  */
