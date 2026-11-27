@@ -27,15 +27,16 @@ import { VAULT_IPC, VAULT_STATE_FILE } from '@shared/vault'
 const MAX_VALUE_LENGTH = 1_000_000
 const MAX_KEY_LENGTH = 256
 
-/** Clave segura: sin separadores, sin `..`, sin chars de control. */
+/**
+ * Clave válida. Las barras se permiten: las extensiones SEF guardan sus
+ * documentos con claves jerárquicas (`geoda-pendientes:doc:tasks/canales.json`).
+ * La clave es una entrada del mapa en `state.json`, no una ruta de archivo.
+ */
 function isSafeKey(key: unknown): key is string {
   return (
     typeof key === 'string' &&
     key.length > 0 &&
     key.length <= MAX_KEY_LENGTH &&
-    !key.includes('/') &&
-    !key.includes('\\') &&
-    !key.includes('..') &&
     !/[\u0000-\u001f]/.test(key)
   )
 }
