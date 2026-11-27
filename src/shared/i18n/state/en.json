@@ -2441,5 +2441,21 @@
     "at": "2026-11-27T01:00:00.000Z",
     "approvedAt": "2026-11-27T01:00:00.000Z"
   },
+  "vault.eliminar": {
+    "src": "c9894cf002f90bd0",
+    "area": "vault",
+    "machine": false,
+    "needsReview": false,
+    "at": "2026-11-27T02:00:00.000Z",
+    "approvedAt": "2026-11-27T02:00:00.000Z"
+  },
+  "vault.opciones": {
+    "src": "f67f525ebc5b2510",
+    "area": "vault",
+    "machine": false,
+    "needsReview": false,
+    "at": "2026-11-27T02:00:00.000Z",
+    "approvedAt": "2026-11-27T02:00:00.000Z"
+  },
   "version": 1
 }

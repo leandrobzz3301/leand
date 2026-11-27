@@ -2,13 +2,19 @@
 // SPDX-License-Identifier: Apache-2.0
 // Licencia completa en LICENSE (Apache License 2.0).
 
-import { useEffect, useState, type JSX } from 'react'
+import { useEffect, useState, type JSX, type MouseEvent } from 'react'
+import {
+  ContextMenu,
+  IconButton,
+  type ContextMenuItem
+} from '@ui'
 import { ProductIcon } from '@services/productIcons/components'
-import { setVaultRoot } from '@services/vault'
 import {
   baseNameOf,
+  forgetVault,
   getActiveVault,
   listVaults,
+  setVaultRoot,
   subscribeToVaults
 } from '@services/vault'
 import { openFolder } from '@services/vault'
@@ -23,6 +29,14 @@ interface VaultHistoryPanelProps {
 /** Cuántas cards se muestran por página en el popover. */
 const PAGE_SIZE = 6
 
+interface MenuState {
+  x: number
+  y: number
+  path: string
+  trigger: Element
+  items: ContextMenuItem[]
+}
+
 /**
  * Historial de vaults — contenido del popover anclado (botón de la
  * titlebar). Lista el historial + botón de agregar.
@@ -32,6 +46,7 @@ export function VaultHistoryPanel({ onNavigate }: VaultHistoryPanelProps): JSX.E
   const [history, setHistory] = useState<string[]>(() => listVaults())
   const [current, setCurrent] = useState<string | null>(() => getActiveVault())
   const [page, setPage] = useState(0)
+  const [menu, setMenu] = useState<MenuState | null>(null)
 
   useEffect(() => {
     const sync = (): void => {
@@ -60,6 +75,33 @@ export function VaultHistoryPanel({ onNavigate }: VaultHistoryPanelProps): JSX.E
   const addVault = (): void => {
     void openFolder()
     onNavigate?.()
+  }
+
+  /**
+   * Menú de un vault. Los ítems se arman con el mismo `ContextMenuItem` que
+   * usa el resto de la app; el trigger evita que el segundo clic lo reabra.
+   */
+  const openMenu = (trigger: Element, x: number, y: number, path: string): void => {
+    const items: ContextMenuItem[] = [
+      {
+        label: t('vault.eliminar'),
+        icon: <ProductIcon id="trash" size={14} aria-hidden="true" />,
+        danger: true,
+        onClick: () => void forgetVault(path)
+      }
+    ]
+    setMenu((prev) => (prev?.trigger === trigger ? null : { x, y, path, trigger, items }))
+  }
+
+  const openFromKebab = (event: MouseEvent<HTMLButtonElement>, path: string): void => {
+    event.stopPropagation()
+    const rect = event.currentTarget.getBoundingClientRect()
+    openMenu(event.currentTarget, rect.left, rect.bottom + 2, path)
+  }
+
+  const openFromRightClick = (event: MouseEvent<HTMLDivElement>, path: string): void => {
+    event.preventDefault()
+    openMenu(event.currentTarget, event.clientX, event.clientY, path)
   }
 
   // Paginación (no scroll): `current` ya es el vault activo, así que la
@@ -108,27 +150,43 @@ export function VaultHistoryPanel({ onNavigate }: VaultHistoryPanelProps): JSX.E
           {visible.map((path) => {
             const active = path === current
             return (
-              <button
+              <div
                 key={path}
-                type="button"
                 role="option"
                 aria-selected={active}
                 className={[styles.row, active ? styles.rowActive : null]
                   .filter(Boolean)
                   .join(' ')}
                 title={path}
-                onClick={() => openVault(path)}
+                onContextMenu={(event) => openFromRightClick(event, path)}
               >
-                <span className={styles.rowIcon} aria-hidden="true">
-                  <ProductIcon id="folder" size={13} />
-                </span>
-                <span className={styles.rowMain}>
-                  <span className={styles.rowTop}>
-                    <span className={styles.rowName}>{baseNameOf(path)}</span>
+                <button
+                  type="button"
+                  className={styles.rowOpen}
+                  onClick={() => openVault(path)}
+                >
+                  <span className={styles.rowIcon} aria-hidden="true">
+                    <ProductIcon id="folder" size={13} />
                   </span>
-                  <span className={styles.rowPath}>{path}</span>
-                </span>
-              </button>
+                  <span className={styles.rowMain}>
+                    <span className={styles.rowTop}>
+                      <span className={styles.rowName}>{baseNameOf(path)}</span>
+                    </span>
+                    <span className={styles.rowPath}>{path}</span>
+                  </span>
+                </button>
+                <IconButton
+                  label={t('vault.opciones')}
+                  size="sm"
+                  shape="rounded"
+                  className={styles.rowMore}
+                  aria-haspopup="menu"
+                  aria-expanded={menu?.path === path}
+                  onClick={(event) => openFromKebab(event, path)}
+                >
+                  <ProductIcon id="more" size={14} aria-hidden="true" />
+                </IconButton>
+              </div>
             )
           })}
         </div>
@@ -138,6 +196,16 @@ export function VaultHistoryPanel({ onNavigate }: VaultHistoryPanelProps): JSX.E
         <ProductIcon id="plus" size={12} />
         {t('titlebar.agregar.vault')}
       </button>
+
+      {menu ? (
+        <ContextMenu
+          x={menu.x}
+          y={menu.y}
+          items={menu.items}
+          trigger={menu.trigger}
+          onClose={() => setMenu(null)}
+        />
+      ) : null}
     </div>
   )
 }

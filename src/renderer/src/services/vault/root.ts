@@ -20,7 +20,7 @@ import {
   migrateLegacyStorage
 } from './storage'
 import { applyVaultPreferences } from './preferences'
-import { getActiveVault, recordVault } from './history'
+import { getActiveVault, recordVault, removeVault } from './history'
 
 function normalize(path: string): string {
   return path.replace(/[\\/]+$/, '')
@@ -105,6 +105,26 @@ export async function setVaultRoot(path: string): Promise<void> {
     // Un vault ilegible no debe tumbar la UI: se conserva el estado anterior.
     console.warn('[vault] no se pudo activar el vault', error)
     setSwitching(false)
+  }
+}
+
+/**
+ * Olvida un vault del historial. Si era el activo se cierra el workspace y se
+ * recarga, igual que al cambiar de vault: los SEF deben soltar su caché.
+ */
+export async function forgetVault(path: string): Promise<void> {
+  if (!path) return
+  const wasActive = removeVault(normalize(path))
+  try {
+    if (wasActive) {
+      await flushVaultStorage()
+      await setVaultRoots([])
+      if (typeof window !== 'undefined' && typeof window.location?.reload === 'function') {
+        window.location.reload()
+      }
+    }
+  } catch (error) {
+    console.warn('[vault] no se pudo olvidar el vault activo', error)
   }
 }
 

@@ -67,6 +67,32 @@ describe('widget de vault', () => {
     expect(panel).not.toContain('runCommand')
   })
 
+  it('el menú de cada vault reusa @ui y responde al ⋯ y al clic derecho', () => {
+    const panel = src(H)
+    expect(panel).toContain("from '@ui'")
+    expect(panel).toContain('ContextMenu')
+    expect(panel).toContain('IconButton')
+    expect(panel).toContain('type ContextMenuItem')
+    expect(panel).toContain('<ProductIcon id="more"')
+    expect(panel).toContain('<ProductIcon id="trash"')
+    expect(panel).toContain('onContextMenu=')
+    expect(panel).toContain('openFromKebab(')
+    expect(panel).toContain("t('vault.eliminar')")
+    expect(panel).toContain('danger: true')
+    expect(panel).toContain('forgetVault(path)')
+    expect(panel).toContain('prev?.trigger === trigger ? null')
+
+    // El portal del menú no puede cerrar el popover en capture: mataría el click.
+    const host = src('src/renderer/src/features/modals/ModalHost.tsx')
+    expect(host).toContain("event.target.closest('[role=\"menu\"]')")
+
+    const history = src(`${S}/history.ts`)
+    expect(history).toContain('export function removeVault(path: string): boolean')
+    const root = src(`${S}/root.ts`)
+    expect(root).toContain('export async function forgetVault(path: string): Promise<void>')
+    expect(root).toContain('await setVaultRoots([])')
+  })
+
   it('sin vault no se pinta ningún panel, solo el estado vacío', () => {
     const app = src('src/renderer/src/app/App.tsx')
     expect(app).toContain('<VaultGate>')
@@ -74,14 +100,27 @@ describe('widget de vault', () => {
     expect(app.indexOf('<VaultGate>')).toBeLessThan(app.indexOf('<PanelLayout />'))
 
     const gate = src('src/renderer/src/features/vault/VaultGate.tsx')
-    expect(gate).toContain('if (switching) return <div className={styles.empty} />')
-    expect(gate).toContain('if (vault) return <>{children}</>')
+    expect(gate).toContain('export function useVaultAvailable(): boolean')
+    expect(gate).toContain('export function VaultGuard(')
+    expect(gate).toContain('if (useVaultAvailable()) return <>{children}</>')
     expect(gate).toContain("t('vault.elegi.para.ver')")
     expect(gate).toContain("t('vault.elegir')")
     expect(gate).toContain('openFolder()')
 
     const boot = src('src/renderer/src/services/extensions/boot.ts')
     expect(boot).toContain('if (getActiveVault()) await loadInstalledExtensions()')
+  })
+
+  it('sin vault se ocultan statusbar y menú, pero queda el selector de vault', () => {
+    const app = src('src/renderer/src/app/App.tsx')
+    expect(app).toContain('<VaultGuard>')
+    expect(app).toContain('<StatusBar onOpenSettings={openSettings} />')
+    expect(app.indexOf('<VaultGuard>')).toBeLessThan(app.indexOf('<StatusBar'))
+
+    const titlebar = src('src/renderer/src/features/titlebar/Titlebar.tsx')
+    expect(titlebar.indexOf('<VaultGuard>')).toBeLessThan(titlebar.indexOf('<MenuBar'))
+    // El widget de vault NO va dentro del guard: es la única forma de elegir.
+    expect(titlebar.indexOf('<WidgetContainer />')).toBeGreaterThan(titlebar.indexOf('</VaultGuard>'))
   })
 
   it('los textos están en ambos catálogos', () => {
@@ -95,7 +134,8 @@ describe('widget de vault', () => {
         'titlebar.vault.anterior', 'titlebar.sin.vault.anterior',
         'titlebar.vault.siguiente', 'titlebar.agregar.vault',
         'titlebar.sin.vaults.todavia', 'titlebar.historial.de.vaults',
-        'vault.elegir', 'vault.elegi.para.ver'
+        'vault.elegir', 'vault.elegi.para.ver',
+        'vault.eliminar', 'vault.opciones'
       ]) {
         expect(keys[key], `${catalog}:${key}`).toBeTruthy()
       }

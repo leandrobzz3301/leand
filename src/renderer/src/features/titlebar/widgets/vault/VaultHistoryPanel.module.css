@@ -20,26 +20,52 @@
 .row {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 2px;
   width: 100%;
   /* Card compacta, sin borde: el fondo solo la separa del popover. */
-  padding: 4px 6px;
-  border: none;
+  padding: 2px 4px 2px 6px;
   border-radius: var(--radius-sm);
   background: var(--color-surface);
   color: var(--color-text);
-  font-family: inherit;
-  text-align: left;
-  cursor: pointer;
   transition: background-color var(--duration-fast) var(--ease-out);
 }
 
-.row:hover {
+.row:hover,
+.row:focus-within {
   background: var(--color-hover);
 }
 
 .rowActive {
   background: color-mix(in srgb, var(--color-accent) 12%, transparent);
+}
+
+/* Zona clicable del vault: el botón de opciones es hermano, no hijo. */
+.rowOpen {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: 1;
+  min-width: 0;
+  padding: 2px 0;
+  border: none;
+  background: transparent;
+  color: inherit;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+/* El ⋯ aparece al hover/foco de la fila (o con el menú abierto). */
+.rowMore {
+  flex-shrink: 0;
+  opacity: 0;
+  transition: opacity var(--duration-fast) var(--ease-out);
+}
+
+.row:hover .rowMore,
+.row:focus-within .rowMore,
+.rowMore[aria-expanded='true'] {
+  opacity: 1;
 }
 
 .rowIcon {

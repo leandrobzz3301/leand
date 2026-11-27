@@ -131,6 +131,28 @@ export function recordVault(path: string): void {
   if (changed) emit()
 }
 
+/**
+ * Quita un vault del historial. Si era el activo, limpia la raíz para que el
+ * gate muestre el estado vacío. Devuelve si era el vault activo.
+ */
+export function removeVault(path: string): boolean {
+  const clean = normalize(path)
+  if (!clean) return false
+  const wasActive = getActiveVault() === clean
+  cached = load().filter((item) => item !== clean)
+  persist()
+  if (wasActive) {
+    lastRecorded = null
+    try {
+      getNativeStorage()?.removeItem(ROOT_KEY)
+    } catch {
+      // Sin almacenamiento: ya quedó fuera del historial en memoria.
+    }
+  }
+  emit()
+  return wasActive
+}
+
 /** Anterior en el historial respecto a `current`. Null si no hay. */
 export function prevVault(current: string | null): string | null {
   if (!current) return null

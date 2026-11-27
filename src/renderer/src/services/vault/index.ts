@@ -12,6 +12,7 @@ export {
   recordVault,
   prevVault,
   nextVault,
+  removeVault,
   _resetVaultsForTests,
   type VaultListener
 } from './history'
@@ -19,6 +20,7 @@ export {
 export {
   setVaultRoot,
   openFolder,
+  forgetVault,
   isVaultSwitching,
   subscribeToVaultSwitch
 } from './root'

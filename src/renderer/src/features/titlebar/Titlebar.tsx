@@ -4,6 +4,7 @@
 
 import { useEffect, type JSX, type MouseEvent } from 'react'
 import { MenuBar } from './components/MenuBar/MenuBar'
+import { VaultGuard } from '@features/vault/VaultGate'
 import { WidgetContainer } from './widgets/WidgetContainer'
 import { useWindowControls } from './hooks/useWindowControls'
 import { subscribeToThemes } from '@services/extensions'
@@ -60,7 +61,9 @@ export function Titlebar({ onOpenSettings }: TitlebarProps): JSX.Element {
     <header className={styles.titlebar} onDoubleClick={handleDoubleClick}>
       <div className={styles.content}>
         <div className={styles.left}>
-          <MenuBar onOpenSettings={onOpenSettings} />
+          <VaultGuard>
+            <MenuBar onOpenSettings={onOpenSettings} />
+          </VaultGuard>
         </div>
         <div className={styles.center}>
           <WidgetContainer />

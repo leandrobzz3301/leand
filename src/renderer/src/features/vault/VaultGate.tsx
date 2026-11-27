@@ -7,6 +7,10 @@
  *
  * Sin vault no se pinta ningún panel: la zona de trabajo muestra una invitación
  * a elegir uno. El widget de la titlebar sigue disponible para hacerlo.
+ *
+ * `VaultGuard` es la misma condición sin el estado vacío: sirve para ocultar
+ * piezas de chrome (statusbar, menú de la titlebar) sin duplicar la lógica ni
+ * hardcodear qué debe esconderse.
  */
 
 import { useEffect, useState, type JSX, type ReactNode } from 'react'
@@ -22,26 +26,32 @@ import styles from './VaultGate.module.css'
 
 import { t } from '@core/i18n'
 
-export function VaultGate({ children }: { children: ReactNode }): JSX.Element {
-  const [vault, setVault] = useState<string | null>(() => getActiveVault())
-  const [switching, setSwitching] = useState(() => isVaultSwitching())
+/** ¿Hay un vault usable? Re-activo ante cambios de vault o de cambio en curso. */
+export function useVaultAvailable(): boolean {
+  const [available, setAvailable] = useState(() => !!getActiveVault() && !isVaultSwitching())
 
   useEffect(() => {
-    const sync = (): void => setVault(getActiveVault())
+    const sync = (): void => setAvailable(!!getActiveVault() && !isVaultSwitching())
     sync()
     const unsubVaults = subscribeToVaults(sync)
-    const unsubSwitch = subscribeToVaultSwitch(() => setSwitching(isVaultSwitching()))
+    const unsubSwitch = subscribeToVaultSwitch(sync)
     return () => {
       unsubVaults()
       unsubSwitch()
     }
   }, [])
 
-  // Durante el cambio se desmontan los paneles: ningún SEF puede escribir en
-  // el vault nuevo con la caché del anterior antes de que recargue la ventana.
-  if (switching) return <div className={styles.empty} />
+  return available
+}
 
-  if (vault) return <>{children}</>
+/** Oculta sus hijos mientras no haya vault (o mientras se está cambiando). */
+export function VaultGuard({ children }: { children: ReactNode }): JSX.Element | null {
+  if (!useVaultAvailable()) return null
+  return <>{children}</>
+}
+
+export function VaultGate({ children }: { children: ReactNode }): JSX.Element {
+  if (useVaultAvailable()) return <>{children}</>
 
   return (
     <div className={styles.empty}>

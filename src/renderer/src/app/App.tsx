@@ -23,7 +23,7 @@ import {
 } from '@features/settings'
 import { ActivityBar } from '@features/activitybar'
 import { Titlebar } from '@features/titlebar'
-import { VaultGate } from '@features/vault/VaultGate'
+import { VaultGate, VaultGuard } from '@features/vault/VaultGate'
 import { CommandPalette } from '@features/palette/CommandPalette'
 import { OnboardingProvider, OnboardingWizard } from '@features/onboarding'
 import { commandRegistry, type Command } from '@services/commands'
@@ -111,7 +111,9 @@ export function App() {
               <ActivityBar side="right" />
             </div>
           </VaultGate>
-          <StatusBar onOpenSettings={openSettings} />
+          <VaultGuard>
+            <StatusBar onOpenSettings={openSettings} />
+          </VaultGuard>
           {/* Ghost del drag & drop de tabs + overlay del split direccional. */}
           <DragGhost />
           <SplitOverlay />

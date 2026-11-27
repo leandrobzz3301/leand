@@ -1,4 +1,6 @@
 {
   "vault.elegi.para.ver": "Choose a vault to see extensions.",
-  "vault.elegir": "Choose vault"
+  "vault.elegir": "Choose vault",
+  "vault.eliminar": "Delete",
+  "vault.opciones": "Vault options"
 }

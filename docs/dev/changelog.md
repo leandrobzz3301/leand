@@ -10,6 +10,17 @@ The version in `package.json` is still **0.1.5**; everything below is unreleased
 
 ## Settings and extensions
 
+### Vault rows expose an options menu
+
+Each vault in the titlebar history shows a `⋯` button on hover/focus and opens
+the same menu on right-click. Both use the shell's existing `IconButton` and
+`ContextMenu` from `@ui`, the `more`/`trash` product icons and translated labels;
+no menu or icon is hardcoded. The single destructive item forgets the vault
+(removes it from the registry and, if it was active, closes the workspace and
+reloads). The anchored-modal host ignores pointerdowns originating in a
+`[role="menu"]` portal: otherwise it closed the popover in the capture phase
+before the menu item's click could run, so the action never fired.
+
 ### Layout boots after the vault, with a single default panel
 
 The layout used to hydrate at module-import time, before the vault's
@@ -62,7 +73,10 @@ in flight to prevent those stale caches from writing into the new vault.
 
 Without an active vault the workspace shows no panels at all: `VaultGate`
 replaces the activity bars and the panel layout with an empty state prompting
-the user to choose a vault. Installed extensions are no longer loaded at boot
+the user to choose a vault. `VaultGuard` shares the same condition (without the
+empty state) and also hides the status bar and the titlebar hamburger menu, so
+choosing a vault is the only available action; the vault widget stays visible.
+Installed extensions are no longer loaded at boot
 unless a vault is active, because they live inside the selected vault. Choosing
 a vault now also points the extensions root at that folder and loads its
 extensions. The extensions-folder picker was removed from Settings; the native

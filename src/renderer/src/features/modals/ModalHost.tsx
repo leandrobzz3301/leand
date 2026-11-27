@@ -111,6 +111,11 @@ function AnchoredPanel({ id, spec }: { id: string; spec: AnchoredModalSpec }): J
     const handlePointerDown = (event: PointerEvent): void => {
       // El clic sobre el botón ancla no cierra: su onClick hace el toggle.
       if (spec.trigger && spec.trigger.contains(event.target as Node)) return
+      // Los menús contextuales se portalean al body. Un click en un ítem cae
+      // "afuera" del panel y, como esto corre en capture, cerraría el popover
+      // ANTES del click del ítem (su onClick nunca llegaba a ejecutarse).
+      // `role="menu"` es la semántica del primitivo: no conviene ningún menú.
+      if (event.target instanceof Element && event.target.closest('[role="menu"]')) return
       const panel = document.querySelector(`[data-anchored-id="${id}"]`)
       if (panel && !panel.contains(event.target as Node)) close()
     }
