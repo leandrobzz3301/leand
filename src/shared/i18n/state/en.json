@@ -824,14 +824,6 @@
       "at": "2026-09-25T17:48:43.448Z",
       "approvedAt": "2026-09-25T17:48:47.914Z"
     },
-    "main.instalar.extension.vs.code.vsix": {
-      "src": "7a7caa80b0171e92",
-      "area": "main",
-      "machine": true,
-      "needsReview": false,
-      "at": "2026-09-25T17:48:43.448Z",
-      "approvedAt": "2026-09-25T17:48:47.914Z"
-    },
     "main.no.hay.ventana.para.atender": {
       "src": "c1582a1c414fba93",
       "area": "main",
@@ -842,14 +834,6 @@
     },
     "main.leand.extension.sef": {
       "src": "1a3b641ca07aa19b",
-      "area": "main",
-      "machine": true,
-      "needsReview": false,
-      "at": "2026-09-25T18:24:36.168Z",
-      "approvedAt": "2026-09-25T18:24:40.590Z"
-    },
-    "main.vs.code.extension": {
-      "src": "a3a04d16841f5e7c",
       "area": "main",
       "machine": true,
       "needsReview": false,
@@ -1850,14 +1834,6 @@
     },
     "settings.instalar.sef": {
       "src": "fb537822806e53c2",
-      "area": "settings",
-      "machine": true,
-      "needsReview": false,
-      "at": "2026-09-25T17:29:52.462Z",
-      "approvedAt": "2026-09-25T17:32:07.887Z"
-    },
-    "settings.instalar.vsix": {
-      "src": "0445eb8966ff0a67",
       "area": "settings",
       "machine": true,
       "needsReview": false,

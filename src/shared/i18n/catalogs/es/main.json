@@ -26,9 +26,9 @@
   "main.imagen.invalida": "Imagen inválida",
   "main.imagen.vacia": "Imagen vacía",
   "main.instalar.extension": "Instalar extensión",
-  "main.instalar.extension.vs.code.vsix": "Instalar extensión VS Code (.vsix)",
   "main.la.foto.debe.ser.un": "La foto debe ser un enlace válido",
   "main.la.foto.es.demasiado.pesada": "La foto es demasiado pesada",
+  "main.leand.extension.sef": "Leand Extension (SEF)",
   "main.no.hay.ventana.para.atender": "no hay ventana para atender la petición",
   "main.no.pudimos.contactar.el.servidor": "No pudimos contactar el servidor. Revisa tu conexión.",
   "main.no.se.pudo.abrir.la": "No se pudo abrir la sesión",
@@ -41,7 +41,5 @@
   "main.otp.espera": "Esperá {seconds} s antes de pedir otro código.",
   "main.pon.tu.nombre": "Pon tu nombre",
   "main.r2.no.configurado": "R2 no configurado",
-  "main.leand.extension.sef": "Leand Extension (SEF)",
-  "main.tu.sesion.expiro.vuelve.a": "Tu sesión expiró. Vuelve a entrar.",
-  "main.vs.code.extension": "VS Code Extension"
+  "main.tu.sesion.expiro.vuelve.a": "Tu sesión expiró. Vuelve a entrar."
 }

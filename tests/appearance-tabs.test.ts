@@ -59,9 +59,26 @@ describe('tabs de Apariencia', () => {
     for (const cls of [
       'browser', 'browserCompact', 'searchWrap', 'searchInput', 'controlsRow', 'controlButton',
       'grid', 'card', 'cardActive', 'cardName', 'cardSource', 'contributions',
-      'cardMeta', 'badge', 'author'
+      'cardMeta', 'badge', 'author', 'resetBtn'
     ]) {
       expect(css, `.${cls}`).toContain(`.${cls}`)
+    }
+  })
+
+  it('Instalar .sef está en el toolbar como Restaurar tema base, sin .vsix', () => {
+    const browser = src(BROWSER)
+    expect(browser).toContain('styles.resetBtn')
+    expect(browser).toContain("t('settings.instalar.sef')")
+    expect(browser).toContain('handleInstall')
+    expect(browser).not.toContain('vsix')
+
+    const preload = src('src/preload/index.ts')
+    const shared = src('src/shared/extensions.ts')
+    expect(preload).not.toContain('Vsix')
+    expect(shared).not.toContain('vsix')
+    for (const catalog of ['es', 'en']) {
+      const raw = src(`src/shared/i18n/catalogs/${catalog}/settings.json`)
+      expect(raw).not.toContain('settings.instalar.vsix')
     }
   })
 

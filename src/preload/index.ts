@@ -38,10 +38,8 @@ import {
   type HostViewRequest,
   type HostResolveViewResponse,
   type InstallSefResponse,
-  type InstallVsixResponse,
   type InstalledExtensionInfo,
   type PickSefResponse,
-  type PickVsixResponse,
   type ReadPackageFileResponse,
   type ScopedFsReadResponse,
   type ScopedFsWriteRequest,
@@ -124,8 +122,6 @@ const api: WindowApi = {
   extensions: {
     installSef: (path: string) =>
       ipcRenderer.invoke(EXTENSIONS_IPC.installSef, { path }) as Promise<InstallSefResponse>,
-    installVsix: (path: string) =>
-      ipcRenderer.invoke(EXTENSIONS_IPC.installVsix, { path }) as Promise<InstallVsixResponse>,
     uninstall: (id: string) =>
       ipcRenderer.invoke(EXTENSIONS_IPC.uninstall, { id }) as Promise<UninstallResponse>,
     listInstalled: () =>
@@ -142,13 +138,6 @@ const api: WindowApi = {
     readPackageFile: (path: string) =>
       ipcRenderer.invoke(EXTENSIONS_IPC.readPackageFile, { path }) as Promise<ReadPackageFileResponse>,
     pickSef: () => ipcRenderer.invoke(EXTENSIONS_IPC.pickSef) as Promise<PickSefResponse>,
-    pickVsix: () => ipcRenderer.invoke(EXTENSIONS_IPC.pickVsix) as Promise<PickVsixResponse>,
-    retranslateVsix: () =>
-      ipcRenderer.invoke(EXTENSIONS_IPC.retranslateVsix) as Promise<{
-        success: boolean
-        updated: string[]
-        skipped: string[]
-      }>,
     tokenize: (request: TokenizeRequest) =>
       ipcRenderer.invoke(EXTENSIONS_IPC.tokenize, request) as Promise<TokenizeResult>,
     tokenizeDynamic: (request: DynamicTokenizeRequest) =>

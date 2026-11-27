@@ -11,7 +11,7 @@
  *
  * La tienda de extensiones es un PANEL del layout (ver
  * `features/layout/registry.tsx`), no una sección: acá queda únicamente el
- * gestor local (.sef/.vsix, activar/desactivar, temas), como siempre.
+ * gestor local (.sef, activar/desactivar, temas), como siempre.
  */
 
 import type { ComponentType } from 'react'

@@ -19,9 +19,6 @@ import {
   type InstallSefRequest,
   type InstallSefResponse,
   type InstalledExtensionInfo,
-  type InstallVsixRequest,
-  type InstallVsixResponse,
-  type PickVsixResponse,
   type ReadPackageFileRequest,
   type ReadPackageFileResponse,
   type UninstallRequest,
@@ -34,7 +31,6 @@ import {
   type ExtensionSource,
   EXTENSION_ID_RE
 } from '@shared/extensions'
-import { convertVsix } from '@shared/compatibility'
 import { tokenizeText } from '../extensions/tokenize'
 import { treeSitterManager } from '../extensions/treeSitter/manager'
 
@@ -78,7 +74,7 @@ interface ParsedSef {
   files: Map<string, Uint8Array>
 }
 
-/** Límites anti zip-bomb de un `.sef` (un `.vsix` ya los tenía). */
+/** Límites anti zip-bomb de un `.sef`. */
 const MAX_SEF_DOWNLOAD_BYTES = 100 * 1024 * 1024
 const MAX_SEF_EXTRACTED_BYTES = 256 * 1024 * 1024
 const MAX_SEF_FILES = 20_000
@@ -144,7 +140,6 @@ function manifestInfo(
 }
 
 /** Versión del traductor — bump al mejorar conversiones; fuerza re-instalación. */
-const COMPAT_TRANSLATOR_VERSION = 3
 
 /** Lee el sidecar .source.json (procedencia del traductor) si existe. */
 async function readSourceSidecar(dir: string): Promise<{ source?: ExtensionSource; coverage?: number; translator?: number }> {
@@ -266,58 +261,6 @@ export function registerExtensionsIpc(): void {
   )
 
   ipcMain.handle(
-    EXTENSIONS_IPC.installVsix,
-    async (_event, request: InstallVsixRequest): Promise<InstallVsixResponse> => {
-      try {
-        const buffer = await fs.readFile(request.path)
-        const converted = convertVsix(new Uint8Array(buffer))
-        const manifest = converted.manifest as Record<string, unknown>
-        if (!(await confirmExtensionInstall(manifest, 'vsix'))) {
-          return { success: false, error: t('main.ext.cancelada') }
-        }
-
-        await shutdownExtensionHost(converted.id)
-        const root = await extensionsRoot()
-        const { targetDir } = await atomicInstall({
-          root,
-          id: converted.id,
-          files: converted.files,
-          extraFiles: {
-            '.source.json': JSON.stringify({
-              source: 'vscode',
-              coverage: converted.report.coverage,
-              translator: COMPAT_TRANSLATOR_VERSION,
-              // Para re-traducir sin el .vsix original guardado.
-              originalPath: request.path
-            })
-          }
-        })
-
-        const contributes = manifest.contributes as Record<string, unknown> | undefined
-        const countOf = (key: string): number =>
-          Array.isArray(contributes?.[key]) ? (contributes?.[key] as unknown[]).length : 0
-        return {
-          success: true,
-          extension: manifestInfo(targetDir, manifest, {
-            source: 'vscode',
-            coverage: converted.report.coverage
-          }),
-          compat: {
-            coverage: converted.report.coverage,
-            warning: converted.report.warning,
-            translatedFileIcons: countOf('fileIcons'),
-            translatedThemes: countOf('themes'),
-            translatedProductIcons: countOf('productIcons'),
-            requiresNode: converted.report.requiresNode
-          }
-        }
-      } catch (error) {
-        return { success: false, error: error instanceof Error ? error.message : String(error) }
-      }
-    }
-  )
-
-  ipcMain.handle(
     EXTENSIONS_IPC.uninstall,
     async (_event, request: UninstallRequest): Promise<UninstallResponse> => {
       const id = safeExtensionId(request.id)
@@ -427,74 +370,6 @@ export function registerExtensionsIpc(): void {
     }
     return { success: true, path: result.filePaths[0] }
   })
-
-  ipcMain.handle(EXTENSIONS_IPC.pickVsix, async (): Promise<PickVsixResponse> => {
-    const result = await dialog.showOpenDialog({
-      title: t('main.instalar.extension.vs.code.vsix'),
-      properties: ['openFile'],
-      filters: [{ name: t('main.vs.code.extension'), extensions: ['vsix', 'zip'] }]
-    })
-    if (result.canceled || result.filePaths.length === 0) {
-      return { success: false }
-    }
-    return { success: true, path: result.filePaths[0] }
-  })
-
-  /**
-   * Re-traduce las extensiones VSIX viejas cuyo traductor cambió (misma
-   * API que installVsix, pero recorre userData). Requiere el .vsix original
-   * en su path guardado; si ya no existe, se salta (la versión materializada
-   * sigue funcionando con el convertidor con el que nació).
-   */
-  ipcMain.handle(
-    EXTENSIONS_IPC.retranslateVsix,
-    async (): Promise<{ success: boolean; updated: string[]; skipped: string[] }> => {
-      const root = await extensionsRoot()
-      const entries = await fs.readdir(root, { withFileTypes: true })
-      const updated: string[] = []
-      const skipped: string[] = []
-      for (const entry of entries) {
-        if (!entry.isDirectory()) continue
-        const dir = path.join(root, entry.name)
-        const meta = await readSourceSidecar(dir)
-        if (meta.source !== 'vscode' || meta.translator === COMPAT_TRANSLATOR_VERSION) continue
-        try {
-          const sidecar = JSON.parse(
-            await fs.readFile(path.join(dir, '.source.json'), 'utf-8')
-          ) as { originalPath?: string }
-          if (!sidecar.originalPath) {
-            skipped.push(entry.name)
-            continue
-          }
-          await fs.access(sidecar.originalPath)
-          const buffer = await fs.readFile(sidecar.originalPath)
-          const converted = convertVsix(new Uint8Array(buffer))
-          if (converted.id !== entry.name) {
-            skipped.push(entry.name)
-            continue
-          }
-          await shutdownExtensionHost(entry.name)
-          await atomicInstall({
-            root,
-            id: entry.name,
-            files: converted.files,
-            extraFiles: {
-              '.source.json': JSON.stringify({
-                source: 'vscode',
-                coverage: converted.report.coverage,
-                translator: COMPAT_TRANSLATOR_VERSION,
-                originalPath: sidecar.originalPath
-              })
-            }
-          })
-          updated.push(entry.name)
-        } catch {
-          skipped.push(entry.name)
-        }
-      }
-      return { success: true, updated, skipped }
-    }
-  )
 
   /**
    * Tokenizado con la gramática TextMate de una extensión de lenguaje.

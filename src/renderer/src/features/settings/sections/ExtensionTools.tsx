@@ -4,19 +4,15 @@
 
 /**
  * Herramientas de la sección Extensiones: carpeta configurable, instalación
- * de `.sef`/`.vsix` y temas de iconos. Módulo compartido: lo usa la sección
+ * de `.sef`, y temas de iconos. Módulo compartido: lo usa la sección
  * Extensiones y también el tab Extensiones de Apariencia, debajo del
  * explorador de tarjetas.
  */
 
 import { useCallback, useEffect, useState, type JSX } from 'react'
 import { ProductIcon } from '@services/productIcons/components'
-import { enableExtension, ExtensionRegistry } from '@services/extensions'
-import {
-  loadInstalledExtensions,
-  registerInstalledExtension,
-  unregisterInstalledExtension
-} from '@services/extensions/loader/installed'
+import { ExtensionRegistry } from '@services/extensions'
+import { loadInstalledExtensions, unregisterInstalledExtension } from '@services/extensions/loader/installed'
 import {
   listFileIconThemes,
   getActiveFileIconThemeId,
@@ -40,22 +36,9 @@ function errorText(error: unknown): string {
   return error instanceof Error ? error.message : String(error)
 }
 
-function activateIconThemes(extensionId: string): string[] {
-  const applied: string[] = []
-  const fileTheme = listFileIconThemes().find((theme) => theme.extensionId === extensionId)
-  if (fileTheme && setActiveFileIconTheme(fileTheme.id)) {
-    applied.push(`iconos de archivos: ${fileTheme.name}`)
-  }
-  const productTheme = listProductIconThemes().find((theme) => theme.extensionId === extensionId)
-  if (productTheme && setActiveProductIconTheme(productTheme.id)) {
-    applied.push(`iconos UI: ${productTheme.name}`)
-  }
-  return applied
-}
-
 export function ExtensionTools(): JSX.Element {
   const [dir, setDir] = useState('')
-  const [status, setStatus] = useState<Status>(null)
+  const [, setStatus] = useState<Status>(null)
   const [busy, setBusy] = useState(false)
   const [iconThemes, setIconThemes] = useState(() => listFileIconThemes())
   const [activeIconTheme, setActiveIconTheme] = useState<string | null>(() =>
@@ -152,72 +135,6 @@ export function ExtensionTools(): JSX.Element {
     }
   }, [dirBridgeReady, reloadInstalledRuntime, refreshDir])
 
-  const handleInstall = useCallback(async (): Promise<void> => {
-    if (!api?.extensions) {
-      setStatus({ kind: 'error', text: t('settings.el.puente.nativo.no.esta') })
-      return
-    }
-    setBusy(true)
-    setStatus(null)
-    try {
-      const picked = await api.extensions.pickSef()
-      if (!picked.success || !picked.path) return
-      const result = await api.extensions.installSef(picked.path)
-      if (!result.success) {
-        setStatus({ kind: 'error', text: result.error })
-        return
-      }
-      await registerInstalledExtension(result.extension)
-      enableExtension(result.extension.id)
-      const applied = activateIconThemes(result.extension.id)
-      setStatus({
-        kind: 'ok',
-        text: `"${result.extension.name}" instalada.` +
-          (applied.length > 0 ? ` Aplicados: ${applied.join(' + ')}.` : '')
-      })
-    } catch (error) {
-      setStatus({ kind: 'error', text: errorText(error) })
-    } finally {
-      setBusy(false)
-    }
-  }, [])
-
-  const handleInstallVsix = useCallback(async (): Promise<void> => {
-    if (!api?.extensions) {
-      setStatus({ kind: 'error', text: t('settings.el.puente.nativo.no.esta') })
-      return
-    }
-    setBusy(true)
-    setStatus(null)
-    try {
-      const picked = await api.extensions.pickVsix()
-      if (!picked.success || !picked.path) return
-      const result = await api.extensions.installVsix(picked.path)
-      if (!result.success) {
-        setStatus({ kind: 'error', text: result.error })
-        return
-      }
-      await registerInstalledExtension(result.extension)
-      enableExtension(result.extension.id)
-      const pct = Math.round(result.compat.coverage * 100)
-      const parts: string[] = []
-      if (result.compat.translatedFileIcons > 0) parts.push(`${result.compat.translatedFileIcons} tema(s) de iconos`)
-      if (result.compat.translatedThemes > 0) parts.push(`${result.compat.translatedThemes} tema(s) de color`)
-      if (result.compat.translatedProductIcons > 0) parts.push(`${result.compat.translatedProductIcons} tema(s) de iconos UI`)
-      const base = `"${result.extension.name}" convertida (${pct}% compatible, ${parts.join(' + ') || t('settings.sin.aportes')}).`
-      const applied = activateIconThemes(result.extension.id)
-      const appliedText = applied.length > 0 ? ` Aplicados: ${applied.join(' + ')}.` : ''
-      setStatus({
-        kind: result.compat.warning ? 'error' : 'ok',
-        text: result.compat.warning ? `${base} ${result.compat.warning}${appliedText}` : `${base}${appliedText}`
-      })
-    } catch (error) {
-      setStatus({ kind: 'error', text: errorText(error) })
-    } finally {
-      setBusy(false)
-    }
-  }, [])
-
   return (
     <>
       <div className={styles.dirBox} title={t('settings.extensiones.carpeta')}>
@@ -257,20 +174,6 @@ export function ExtensionTools(): JSX.Element {
         >
           {t('settings.extensiones.carpeta.aplicar')}
         </button>
-      </div>
-
-      <div className={styles.footer}>
-        <button type="button" className={styles.primaryButton} disabled={busy} onClick={() => void handleInstall()}>
-          <ProductIcon id="download" size={14} />
-          {t('settings.instalar.sef')}
-        </button>
-        <button type="button" className={styles.primaryButton} disabled={busy} onClick={() => void handleInstallVsix()}>
-          <ProductIcon id="download" size={14} />
-          {t('settings.instalar.vsix')}
-        </button>
-        {status ? (
-          <span className={status.kind === 'ok' ? styles.statusOk : styles.statusError}>{status.text}</span>
-        ) : null}
       </div>
 
       {iconThemes.length > 0 && (

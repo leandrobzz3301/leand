@@ -27,6 +27,8 @@ import {
   registerBuiltinExtensionById
 } from '@services/extensions'
 import { unregisterInstalledExtension } from '@services/extensions/loader/installed'
+import { listFileIconThemes, setActiveFileIconTheme } from '@services/fileIcons'
+import { listProductIconThemes, setActiveProductIconTheme } from '@services/productIcons'
 import type { InstalledExtensionInfo } from '@shared/extensions'
 import { api } from '@services/api'
 import { t } from '@core/i18n'
@@ -46,6 +48,19 @@ interface Item {
 
 function errorText(error: unknown): string {
   return error instanceof Error ? error.message : String(error)
+}
+
+function activateIconThemes(extensionId: string): string[] {
+  const applied: string[] = []
+  const fileTheme = listFileIconThemes().find((theme) => theme.extensionId === extensionId)
+  if (fileTheme && setActiveFileIconTheme(fileTheme.id)) {
+    applied.push(`iconos de archivos: ${fileTheme.name}`)
+  }
+  const productTheme = listProductIconThemes().find((theme) => theme.extensionId === extensionId)
+  if (productTheme && setActiveProductIconTheme(productTheme.id)) {
+    applied.push(`iconos UI: ${productTheme.name}`)
+  }
+  return applied
 }
 
 function contributionsText(id: string, enabled: boolean): string {
@@ -223,6 +238,37 @@ export function ExtensionBrowser({ compact = false }: { compact?: boolean }): JS
     }
   }, [refresh, refreshInstalled])
 
+  const handleInstall = useCallback(async (): Promise<void> => {
+    if (!api?.extensions) {
+      setStatus({ kind: 'error', text: t('settings.el.puente.nativo.no.esta') })
+      return
+    }
+    setBusy(true)
+    setStatus(null)
+    try {
+      const picked = await api.extensions.pickSef()
+      if (!picked.success || !picked.path) return
+      const result = await api.extensions.installSef(picked.path)
+      if (!result.success) {
+        setStatus({ kind: 'error', text: result.error })
+        return
+      }
+      await registerInstalledExtension(result.extension)
+      enableExtension(result.extension.id)
+      const applied = activateIconThemes(result.extension.id)
+      setStatus({
+        kind: 'ok',
+        text: `"${result.extension.name}" instalada.` +
+          (applied.length > 0 ? ` Aplicados: ${applied.join(' + ')}.` : '')
+      })
+      refresh()
+    } catch (error) {
+      setStatus({ kind: 'error', text: errorText(error) })
+    } finally {
+      setBusy(false)
+    }
+  }, [refresh])
+
   const showMenu = useCallback(
     (trigger: Element, x: number, y: number, entries: ContextMenuItem[]): void =>
       setMenu((prev) => (prev?.trigger === trigger ? null : { x, y, items: entries, trigger })),
@@ -383,6 +429,14 @@ export function ExtensionBrowser({ compact = false }: { compact?: boolean }): JS
               <span className={styles.controlLabel}>{t('appearance.sort.label')}</span>
               <span className={styles.controlValue}>{sortLabel}</span>
               <ProductIcon id="chevron-down" size={12} className={styles.controlChevron} aria-hidden="true" />
+            </button>
+            <button
+              type="button"
+              className={styles.resetBtn}
+              disabled={busy}
+              onClick={() => void handleInstall()}
+            >
+              {t('settings.instalar.sef')}
             </button>
           </div>
         </div>

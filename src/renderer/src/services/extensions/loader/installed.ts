@@ -143,20 +143,6 @@ export async function loadInstalledExtensions(): Promise<void> {
   const extApi = api?.extensions
   if (!api) return // Web/dev sin puente nativo: solo builtin.
 
-  // Primero re-traducir las VSIX del traductor viejo: el materializado en
-  // disco cambia ANTES de leerlo (así el boot registra la versión nueva).
-  try {
-    const re = await extApi.retranslateVsix()
-    if (re.updated.length > 0) {
-      console.log('[extensions] re-traducidas:', re.updated.join(', '))
-      if (re.skipped.length > 0) {
-        console.warn('[extensions] re-traducción omitida (sin .vsix original):', re.skipped.join(', '))
-      }
-    }
-  } catch (error) {
-    console.warn('[extensions] re-traducción falló (continuando con lo instalado):', error)
-  }
-
   const installed = await extApi.listInstalled()
   for (const entry of installed) {
     await safe(`extensión "${entry.id}"`, () => registerInstalledExtension(entry))

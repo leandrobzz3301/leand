@@ -26,7 +26,6 @@ export const EXTENSION_ID_RE = /^[a-z0-9][a-z0-9._-]*$/i
 
 export const EXTENSIONS_IPC = {
   installSef: 'extensions:install-sef',
-  installVsix: 'extensions:install-vsix',
   uninstall: 'extensions:uninstall',
   listInstalled: 'extensions:list-installed',
   extensionsDir: 'extensions:extensions-dir',
@@ -45,8 +44,6 @@ export const EXTENSIONS_IPC = {
    */
   readPackageFile: 'extensions:read-package-file',
   pickSef: 'extensions:pick-sef',
-  pickVsix: 'extensions:pick-vsix',
-  retranslateVsix: 'extensions:retranslate-vsix',
   /** Tokeniza con la gramática TextMate de una extensión (proceso main). */
   tokenize: 'extensions:tokenize',
   /**
@@ -324,31 +321,6 @@ export interface PickSefResponse {
   error?: string
 }
 
-// ── Install VSIX (vía traductor de compatibilidad) ─────────────────────────
-
-export interface InstallVsixRequest {
-  path: string
-}
-
-export interface VsixCompatSummary {
-  coverage: number
-  warning: string | null
-  translatedFileIcons: number
-  translatedThemes: number
-  translatedProductIcons: number
-  requiresNode: boolean
-}
-
-export type InstallVsixResponse =
-  | { success: true; extension: InstalledExtensionInfo; compat: VsixCompatSummary }
-  | { success: false; error: string }
-
-export interface PickVsixResponse {
-  success: boolean
-  path?: string
-  error?: string
-}
-
 // ── Lectura de archivos del PAQUETE instalado (loader) ────────────────────
 
 /** Ruta absoluta de un archivo dentro de `userData/extensions/<id>/…`. */
@@ -606,8 +578,6 @@ export interface ExtensionsApi {
   host: ExtensionHostApi
   /** Descomprime un `.sef` en userData/extensions/<id> y devuelve su info. */
   installSef: (path: string) => Promise<InstallSefResponse>
-  /** Convierte un `.vsix` vía compatibility y lo materializa como SEF. */
-  installVsix: (path: string) => Promise<InstallVsixResponse>
   /** Borra la carpeta instalada de una extensión. */
   uninstall: (id: string) => Promise<UninstallResponse>
   /** Lista las extensiones del usuario instaladas en userData. */
@@ -628,10 +598,6 @@ export interface ExtensionsApi {
   readPackageFile: (path: string) => Promise<ReadPackageFileResponse>
   /** Abre el diálogo nativo para elegir un archivo `.sef`. */
   pickSef: () => Promise<PickSefResponse>
-  /** Abre el diálogo nativo para elegir un archivo `.vsix`. */
-  pickVsix: () => Promise<PickVsixResponse>
-  /** Re-traduce las VSIX viejas con el traductor actual (requiere el original). */
-  retranslateVsix: () => Promise<{ success: boolean; updated: string[]; skipped: string[] }>
   /**
    * Tokeniza con la gramática TextMate que declara una extensión de lenguaje.
    *

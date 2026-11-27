@@ -38,7 +38,7 @@ function declaredPermissions(manifest: Record<string, unknown>): string[] {
  */
 export async function confirmExtensionInstall(
   manifest: Record<string, unknown>,
-  source: 'sef' | 'market' | 'vsix'
+  source: 'sef' | 'market'
 ): Promise<boolean> {
   if (!extensionRunsCode(manifest)) return true
 
