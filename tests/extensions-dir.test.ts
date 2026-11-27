@@ -53,7 +53,7 @@ describe('raíz de extensiones configurable', () => {
 
   it('la UI va arriba de la lista, sin hardcodear texto ni ruta', () => {
     const section = src(
-      'src/renderer/src/features/settings/sections/ExtensionsSection/ExtensionsSection.tsx'
+      'src/renderer/src/features/settings/sections/ExtensionTools.tsx'
     )
     expect(section.indexOf('styles.dirBox')).toBeLessThan(section.indexOf('styles.list'))
     expect(section).toContain("api.extensions.extensionsDir()")

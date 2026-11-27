@@ -129,25 +129,25 @@ describe('tienda como panel del layout', () => {
   })
 })
 
-describe('gestor local: sección de Ajustes, no panel', () => {
-  it('está en el nav de Ajustes como sección propia', async () => {
-    const { SETTINGS_SECTIONS } = await import('../src/renderer/src/features/settings/sections')
+describe('gestor local: tab de Apariencia, no sección propia', () => {
+  it('ya no está en el nav de Ajustes como sección independiente', async () => {
+    const { SETTINGS_SECTIONS, isSettingsSectionId } = await import(
+      '../src/renderer/src/features/settings/sections'
+    )
 
-    const section = SETTINGS_SECTIONS.find((entry) => entry.id === 'extensions')
-    expect(section).toBeDefined()
-    expect(section?.parent).toBeUndefined()
-    expect(typeof section?.component).toBe('function')
+    expect(SETTINGS_SECTIONS.some((entry) => entry.id === 'extensions')).toBe(false)
+    expect(isSettingsSectionId('extensions')).toBe(false)
   })
 
-  it('la tienda ya no es una sección de Ajustes', async () => {
+  it('el nav queda con Temas y Extensiones, Atajos y Sistema', async () => {
     const { SETTINGS_SECTIONS } = await import('../src/renderer/src/features/settings/sections')
 
     expect(SETTINGS_SECTIONS.map((entry) => entry.id)).toEqual([
       'appearance',
       'shortcuts',
-      'extensions',
       'system'
     ])
+    expect(SETTINGS_SECTIONS[0].label).toBe('Temas y Extensiones')
   })
 
   it('no quedan archivos del encabezado ni de las secciones de la tienda en Ajustes', () => {

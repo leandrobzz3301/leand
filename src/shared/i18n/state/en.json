@@ -2329,5 +2329,61 @@
       "approvedAt": "2026-10-20T18:14:46.375Z"
     }
   },
+  "settings.desactivar": {
+    "src": "7ef1cd2d3486b23d",
+    "area": "settings",
+    "machine": false,
+    "needsReview": false,
+    "at": "2026-11-26T06:00:00.000Z",
+    "approvedAt": "2026-11-26T06:00:00.000Z"
+  },
+  "settings.extensiones.buscar": {
+    "src": "dff4bcfa79fe838a",
+    "area": "settings",
+    "machine": false,
+    "needsReview": false,
+    "at": "2026-11-26T06:00:00.000Z",
+    "approvedAt": "2026-11-26T06:00:00.000Z"
+  },
+  "settings.extensiones.buscar.aria": {
+    "src": "fadf3f362f5ec15c",
+    "area": "settings",
+    "machine": false,
+    "needsReview": false,
+    "at": "2026-11-26T06:00:00.000Z",
+    "approvedAt": "2026-11-26T06:00:00.000Z"
+  },
+  "settings.nav.temas": {
+    "src": "4c55543349b35fe1",
+    "area": "settings",
+    "machine": false,
+    "needsReview": false,
+    "at": "2026-11-26T06:00:00.000Z",
+    "approvedAt": "2026-11-26T06:00:00.000Z"
+  },
+  "settings.nav.temasYExtensiones": {
+    "src": "7b90fba7badf23d3",
+    "area": "settings",
+    "machine": false,
+    "needsReview": false,
+    "at": "2026-11-26T07:00:00.000Z",
+    "approvedAt": "2026-11-26T07:00:00.000Z"
+  },
+  "settings.recargar.error": {
+    "src": "16f1a5c43de53ea2",
+    "area": "settings",
+    "machine": false,
+    "needsReview": false,
+    "at": "2026-11-26T06:00:00.000Z",
+    "approvedAt": "2026-11-26T06:00:00.000Z"
+  },
+  "settings.recargar.ok": {
+    "src": "5bfaba1c42d220dc",
+    "area": "settings",
+    "machine": false,
+    "needsReview": false,
+    "at": "2026-11-26T06:00:00.000Z",
+    "approvedAt": "2026-11-26T06:00:00.000Z"
+  },
   "version": 1
 }

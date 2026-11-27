@@ -13,6 +13,13 @@
   height: 100%;
 }
 
+/* La vista Extensiones comparte el layout de la sección Extensiones (altura
+   automática). Con height:100% el explorador se come el contenedor y las
+   herramientas de abajo quedan fuera del área visible, aunque estén en el DOM. */
+.sectionAuto {
+  height: auto;
+}
+
 .headerText h3 {
   margin: 0;
   font-size: var(--text-sm);

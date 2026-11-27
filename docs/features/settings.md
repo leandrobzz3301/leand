@@ -15,9 +15,8 @@ adding one entry —the shell does not change.
 
 | Id | Section | What it controls |
 |---|---|---|
-| `appearance` | Appearance | Theme catalogue (color/light-dark), font fallback, theme filters |
+| `appearance` | Temas y Extensiones | Two views: the theme catalogue (color/light-dark, font fallback, filters) and the extension manager (folder, install `.sef`/`.vsix`, enable/disable, icon themes) |
 | `shortcuts` | Shortcuts | Effective keybindings and keymap presets |
-| `extensions` | Extensions | Extensions folder (open / change / reset), local manager: install `.sef`/`.vsix`, enable/disable, icon themes |
 | `system` | System | Interface language (moved from Appearance) and hide-to-tray on close |
 
 The **Store** is not a Settings section: it is a built-in panel of the layout

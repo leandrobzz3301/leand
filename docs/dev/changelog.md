@@ -10,6 +10,18 @@ The version in `package.json` is still **0.1.5**; everything below is unreleased
 
 ## Settings and extensions
 
+### Temas y Extensiones replaces Appearance
+
+Appearance was renamed to **Temas y Extensiones** and is now the single place
+for both: the standalone Extensions entry was removed from the Settings nav.
+It opens with a segmented control with two views instead of a plain heading:
+**Temas** keeps the existing theme browser untouched, and **Extensiones**
+mounts a shared `ExtensionBrowser`.
+
+- The browser is a single component used by this tab: search, creator/source/sort filters and a card grid, following the same internal contract as the theme browser. No ids or labels are hardcoded; the two views come from a local registry and all strings come from the shared catalogs.
+- Each card shows the extension's contributions (panels, buttons, and so on) where a theme shows its color swatches. Enabling is done with the original `ToggleSwitch` from the Extensions section, not by clicking the card; the context menu offers the same actions.
+- The tools from the original Extensions section — folder picker/apply/reset, `.sef`/`.vsix` install buttons and the file/interface icon theme lists — were extracted into a shared `ExtensionTools` module and placed below the browser in both views. Inside Appearance the section drops its fixed `height: 100%` for the extensions view, so the browser resolves its flex basis the same way as in the standalone section and the tools are reachable instead of being pushed out of the visible area. The icon lists are read again when the tab mounts, so data registered during boot is visible even when the section is opened later.
+
 ### System section
 
 A fourth Settings section sits alongside Appearance, Shortcuts and Extensions.

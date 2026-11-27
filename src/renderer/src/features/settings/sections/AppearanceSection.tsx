@@ -13,7 +13,9 @@
 
 import { useCallback, useEffect, useRef, useState, type JSX, type MouseEvent } from 'react'
 import { ProductIcon } from '@services/productIcons/components'
-import { ContextMenu, type ContextMenuItem } from '@ui'
+import { ContextMenu, SegmentedTabs, type ContextMenuItem } from '@ui'
+import { ExtensionBrowser } from './ExtensionBrowser'
+import { ExtensionTools } from './ExtensionTools'
 import {
   listRegisteredThemes,
   getActiveThemeId,
@@ -30,6 +32,13 @@ import { useT } from '@core/i18n'
 import styles from './AppearanceSection.module.css'
 
 type ThemeSort = 'creator' | 'version' | 'name'
+
+/** Las dos caras de Apariencia. Ids y labels salen de acá, no del JSX. */
+const APPEARANCE_VIEWS = [
+  { id: 'themes', labelKey: 'settings.nav.temas' },
+  { id: 'extensions', labelKey: 'settings.nav.extensions' }
+] as const
+type AppearanceView = (typeof APPEARANCE_VIEWS)[number]['id']
 
 interface ThemeCardProps {
   theme: RegisteredThemeEntry
@@ -107,6 +116,7 @@ function ThemeCard({ theme, isActive, onActivate }: ThemeCardProps): JSX.Element
 
 export function AppearanceSection(): JSX.Element {
   const t = useT()
+  const [view, setView] = useState<AppearanceView>(APPEARANCE_VIEWS[0].id)
   // Menú contextual genérico del shell, sobre el registry global de @ui.
   // `trigger` identifica el botón que lo abrió: segundo clic en el mismo
   // alterna (cierra) en vez de reabrir.
@@ -342,11 +352,21 @@ export function AppearanceSection(): JSX.Element {
   }, [activeId, visibleThemes.length])
 
   return (
-    <div className={styles.section}>
-      <div className={styles.headerText}>
-        <h3>{t('settings.nav.appearance')}</h3>
-      </div>
+    <div className={[styles.section, view === 'extensions' ? styles.sectionAuto : null].filter(Boolean).join(' ')}>
+      <SegmentedTabs
+        items={APPEARANCE_VIEWS.map((entry) => ({ id: entry.id, label: t(entry.labelKey) }))}
+        activeId={view}
+        onChange={(id) => setView(id as AppearanceView)}
+        ariaLabel={t('settings.nav.temasYExtensiones')}
+      />
 
+      {view === 'extensions' ? (
+        <>
+          <ExtensionBrowser />
+          <ExtensionTools />
+        </>
+      ) : (
+        <>
       {allThemes.length === 0 ? (
         <p className={styles.empty}>{t('appearance.empty')}</p>
       ) : (
@@ -479,6 +499,8 @@ export function AppearanceSection(): JSX.Element {
           onClose={() => setMenu(null)}
         />
       ) : null}
+        </>
+      )}
     </div>
   )
 }

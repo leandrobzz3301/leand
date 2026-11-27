@@ -54,7 +54,9 @@ describe('sección Sistema de Ajustes', () => {
     expect(appearance).not.toContain('getLocalePreference')
     expect(appearance).not.toContain('setLocalePreference')
     expect(appearance).not.toContain('localePref')
-    expect(appearance).not.toContain('SegmentedTabs')
+    expect(appearance).not.toContain("t('appearance.language.label')")
+    expect(appearance).toContain('APPEARANCE_VIEWS')
+    expect(appearance).toContain('<SegmentedTabs')
 
     const system = src(
       'src/renderer/src/features/settings/sections/SystemSection/SystemSection.tsx'

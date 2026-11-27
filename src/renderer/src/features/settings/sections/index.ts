@@ -17,7 +17,6 @@
 import type { ComponentType } from 'react'
 import { t, type MessageKey } from '@core/i18n'
 import { AppearanceSection } from './AppearanceSection'
-import { ExtensionsSection } from './ExtensionsSection'
 import { ShortcutsSection } from './ShortcutsSection/ShortcutsSection'
 import { SystemSection } from './SystemSection'
 
@@ -53,16 +52,14 @@ function section<Id extends string, Parent extends string = Id>(
   }
 }
 
-const APPEARANCE_SECTION = section('appearance', 'settings.nav.appearance', 'grid', AppearanceSection)
-const SHORTCUTS_SECTION = section('shortcuts', 'settings.nav.shortcuts', 'keyboard', ShortcutsSection)
-
-/** Gestor local de extensiones: instalar, activar/desactivar y temas. */
-const EXTENSIONS_SECTION = section(
-  'extensions',
-  'settings.nav.extensions',
-  'extensions',
-  ExtensionsSection
+/** Temas y Extensiones viven juntos en una sola sección. */
+const APPEARANCE_SECTION = section(
+  'appearance',
+  'settings.nav.temasYExtensiones',
+  'grid',
+  AppearanceSection
 )
+const SHORTCUTS_SECTION = section('shortcuts', 'settings.nav.shortcuts', 'keyboard', ShortcutsSection)
 
 /** Preferencias del cascarón: idioma y bandeja al cerrar. */
 const SYSTEM_SECTION = section('system', 'settings.nav.system', 'settings', SystemSection)
@@ -70,7 +67,6 @@ const SYSTEM_SECTION = section('system', 'settings.nav.system', 'settings', Syst
 export const SETTINGS_SECTIONS = [
   APPEARANCE_SECTION,
   SHORTCUTS_SECTION,
-  EXTENSIONS_SECTION,
   SYSTEM_SECTION
 ] as const
 
