@@ -10,6 +10,16 @@ The version in `package.json` is still **0.1.5**; everything below is unreleased
 
 ## Settings and extensions
 
+### Uninstalling invalidates the extension's cached panels
+
+`ExtensionRegistry.unregister()` now emits a typed removal event with the panel
+ids owned by the extension. The layout listens once (from `bootLayout()`) and
+calls `forgetPanelModule()` only for those ids, clearing the resolved component,
+the in-flight import and the preload queue entry. Reinstalling an extension with
+the same panel id therefore imports the new bundle instead of reusing the old
+component. Built-in and unrelated panels are untouched; no product ids appear
+in the wiring.
+
 ### Vault rows expose an options menu
 
 Each vault in the titlebar history shows a `⋯` button on hover/focus and opens

@@ -4,8 +4,9 @@
 
 import { t } from '@core/i18n'
 import { MARKET_PANEL_ID } from '@features/market/panel'
-import { ExtensionRegistry } from '@services/extensions'
+import { ExtensionRegistry, subscribeToRemoval } from '@services/extensions'
 import {
+  forgetPanelModule,
   loadedPanel,
   preloadPanelEntry,
   preloadPanelsLazily
@@ -76,6 +77,18 @@ export function preloadAllPanels(): void {
  */
 export function subscribeToPanels(listener: () => void): () => void {
   return ExtensionRegistry.subscribe(listener)
+}
+
+/**
+ * El caché de módulos está keyado por `panelId`, no por extensión. Cuando una
+ * extensión se va, se invalidan SOLO los paneles que aportaba: así una
+ * reinstalación con el mismo id vuelve a importar el bundle nuevo en vez de
+ * reutilizar el componente anterior. Los builtin no se tocan.
+ */
+export function installPanelModuleCleanup(): () => void {
+  return subscribeToRemoval(({ panelIds }) => {
+    for (const panelId of panelIds) forgetPanelModule(panelId)
+  })
 }
 
 /** ¿El módulo de este panel ya está cargado (montaje instantáneo)? */

@@ -36,7 +36,8 @@ export {
   preloadPanel,
   preloadAllPanels,
   isPanelLoaded,
-  subscribeToPanels
+  subscribeToPanels,
+  installPanelModuleCleanup
 } from './registry'
 export { LayoutShortcuts } from './LayoutShortcuts'
 export type { PanelId, SlotId, PanelEntry } from './types'

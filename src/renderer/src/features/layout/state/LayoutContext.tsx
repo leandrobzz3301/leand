@@ -23,7 +23,7 @@ import {
   closeTabSmart
 } from '../actions'
 import { installLayoutDropResolver } from '../dropResolver'
-import { preloadAllPanels } from '../registry'
+import { installPanelModuleCleanup, preloadAllPanels } from '../registry'
 import type { PanelId, SlotId } from '../types'
 
 import { installDragHeaderDetection } from '@features/dnd'
@@ -62,6 +62,7 @@ export function bootLayout(): void {
   if (g.__boreal_layout_booted__) return
   bootLayoutStrips()
   installLayoutDropResolver()
+  installPanelModuleCleanup()
   installDragHeaderDetection()
   g.__boreal_layout_booted__ = true
 }

@@ -19,6 +19,12 @@ import type { RegisteredCenterTab, RegisteredExtension } from './manifest'
 
 type ContributionKind = 'panel' | 'activityBar' | 'centerTab'
 
+/** Contribuciones que se fueron al desregistrar una extensión. */
+export interface ExtensionRemoval {
+  extensionId: string
+  panelIds: PanelId[]
+}
+
 class ExtensionRegistryClass {
   private panels = new Map<PanelId, PanelEntry>()
   private activityButtons = new Map<string, ActivityBarButton>()
@@ -27,6 +33,7 @@ class ExtensionRegistryClass {
   /** Qué ids le pertenecen a cada extensión (para desinstalar limpio). */
   private ownedBy = new Map<string, { kind: ContributionKind; id: string }[]>()
   private listeners = new Set<() => void>()
+  private removalListeners = new Set<(event: ExtensionRemoval) => void>()
 
   // ── Suscripción ─────────────────────────────────────────────────────────
 
@@ -34,6 +41,18 @@ class ExtensionRegistryClass {
     this.listeners.add(listener)
     return () => {
       this.listeners.delete(listener)
+    }
+  }
+
+  /**
+   * `subscribe()` dice "algo cambió" (para re-resolver contribuciones); este
+   * evento dice QUÉ paneles se fueron, que es lo que necesita el caché de
+   * módulos para invalidarlos.
+   */
+  subscribeToRemoval(listener: (event: ExtensionRemoval) => void): () => void {
+    this.removalListeners.add(listener)
+    return () => {
+      this.removalListeners.delete(listener)
     }
   }
 
@@ -147,6 +166,10 @@ class ExtensionRegistryClass {
   /** Remueve todas las contribuciones (y el metadata) de una extensión. */
   unregister(extensionId: string): void {
     const owned = this.ownedBy.get(extensionId) ?? []
+    // Se capturan ANTES de borrar: el evento necesita los ids que se van.
+    const panelIds = owned
+      .filter((entry) => entry.kind === 'panel')
+      .map((entry) => entry.id as PanelId)
     for (const { kind, id } of owned) {
       switch (kind) {
         case 'panel':
@@ -162,8 +185,22 @@ class ExtensionRegistryClass {
     }
     this.ownedBy.delete(extensionId)
     this.extensions.delete(extensionId)
+    if (panelIds.length > 0) {
+      for (const listener of [...this.removalListeners]) {
+        try {
+          listener({ extensionId, panelIds })
+        } catch {
+          // Un suscriptor roto no tumba a los demás.
+        }
+      }
+    }
     this.emit()
   }
 }
 
 export const ExtensionRegistry = new ExtensionRegistryClass()
+
+/** Atajo público para los consumidores del evento. */
+export function subscribeToRemoval(listener: (event: ExtensionRemoval) => void): () => void {
+  return ExtensionRegistry.subscribeToRemoval(listener)
+}

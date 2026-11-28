@@ -14,7 +14,8 @@
  * su `manifest.json`; el loader las resuelve y las registra aquí.
  */
 
-export { ExtensionRegistry } from './registry'
+export { ExtensionRegistry, subscribeToRemoval } from './registry'
+export type { ExtensionRemoval } from './registry'
 export { bootExtensions } from './boot'
 export { loadBuiltinExtensions, registerBuiltinExtensionById } from './loader/builtin'
 export { loadInstalledExtensions, registerInstalledExtension } from './loader/installed'

@@ -66,6 +66,20 @@ export function loadedPanel(panelId: string): ComponentType | null {
 }
 
 /**
+ * Invalida un panel por id. Lo usa el ciclo de vida de extensiones: al
+ * desinstalar y reinstalar con el mismo id, el módulo viejo no debe seguir
+ * sirviéndose desde el caché. Limpia también la descarga en curso y la cola
+ * de precalentamiento para que nada vuelva a repoblarlo.
+ */
+export function forgetPanelModule(panelId: string): void {
+  loaded.delete(panelId)
+  inflight.delete(panelId)
+  for (let index = queue.length - 1; index >= 0; index -= 1) {
+    if (queue[index].id === panelId) queue.splice(index, 1)
+  }
+}
+
+/**
  * Cachea el componente resuelto. Un módulo que no exporta un componente es un
  * error EXPLÍCITO: sin esto el panel quedaba en el loader para siempre (el
  * estado quedaba en `undefined` y el `if (!Component)` nunca avanzaba).
@@ -102,6 +116,8 @@ export function loadPanelComponent(entry: PanelEntry): Promise<ComponentType> {
   const promise = entry
     .load()
     .then((component) => {
+      // Si el panel se olvidó mientras cargaba, su resultado ya no se cachea.
+      if (inflight.get(entry.id) !== promise) return component
       const resolved = remember(entry.id, component)
       inflight.delete(entry.id)
       return resolved
@@ -109,7 +125,7 @@ export function loadPanelComponent(entry: PanelEntry): Promise<ComponentType> {
     .catch((cause: unknown) => {
       // Un fallo NO se cachea: el próximo intento vuelve a probar (y el panel
       // muestra el error con su botón de reintentar, en vez de girar eterno).
-      inflight.delete(entry.id)
+      if (inflight.get(entry.id) === promise) inflight.delete(entry.id)
       throw cause instanceof Error ? cause : new Error(String(cause))
     })
   inflight.set(entry.id, promise)
