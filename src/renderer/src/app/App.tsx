@@ -9,10 +9,8 @@ import {
   LayoutProvider,
   PanelLayout,
   LayoutShortcuts,
-  LayoutCommandsBridge,
-  openPanelTab
+  LayoutCommandsBridge
 } from '@features/layout'
-import { MARKET_PANEL_ID } from '@features/market/panel'
 import { DragGhost, SplitOverlay } from '@features/dnd'
 import { StatusBar } from '@features/statusbar'
 import {
@@ -45,13 +43,6 @@ const APP_COMMANDS: Command[] = [
     run: () => {
       window.dispatchEvent(new CustomEvent('open-command-palette'))
     }
-  },
-  {
-    id: 'app.openExtensions',
-    get title() { return t('app.extensiones') },
-    category: 'Configuración',
-    // La tienda es un panel del layout: el comando lo abre, no un modal.
-    run: () => openPanelTab('left', MARKET_PANEL_ID)
   }
 ]
 

@@ -32,9 +32,9 @@ sef build . && sef pack . --key ./keys/sef-signing.key
 
 ### Signing
 
-The market verifies signed packages and pins the publisher key per extension
-id. Generate the key once and keep the private half out of the repo (CI secret
-or password manager):
+The installer verifies signed packages and pins the publisher key per extension
+id. Generate the key once and keep the private half out of the repo (password
+manager):
 
 ```sh
 sef keygen ./keys
@@ -45,7 +45,7 @@ sef verify ./my-extension.sef --pubkey ./keys/sef-signing.pub
 `pack` writes `signature.json` with the SHA-256 of the manifest and every file,
 plus an Ed25519 signature over that canonical payload. Without a key the package
 is still produced (warning) but it is treated as unsigned: local installs ask
-for consent, and **automatic updates refuse unsigned packages**.
+for consent. Signed packages verify the publisher key.
 
 The npm package is not published yet; the GitHub Release tarball above is the
 supported install. And since a `.sef` is just a ZIP, you can also assemble it by hand (see **By
@@ -142,6 +142,5 @@ improves, as long as the original `.vsix` is still on disk (path stored in
 ## Next steps
 
 - [SEF CLI](../reference/cli.md) — the commands and the rules.
-- [Extension store](store.md) — publish the `.sef` you just built.
 - [Your first extension](../getting-started/your-first-extension.md) — the full
   cycle.

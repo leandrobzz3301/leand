@@ -25,7 +25,6 @@ describe('raíz de extensiones configurable', () => {
     for (const file of [
       'src/main/ipc/extensions.ts',
       'src/main/ipc/extension-host.ts',
-      'src/main/market/service.ts',
       'src/main/extensions/permissions.ts',
       'src/main/extensions/tokenize.ts'
     ]) {

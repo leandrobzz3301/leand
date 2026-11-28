@@ -42,8 +42,7 @@ import {
   _resetButtonLayoutForTests
 } from '../src/renderer/src/features/activitybar/layout'
 
-// El shell trae UN botón propio: el gestor de extensiones (id `extensions`).
-// El resto lo aportan las extensiones (mockeadas arriba).
+// El shell no trae botones propios: todos los aportan las extensiones (mockeadas arriba).
 const ALL_BUTTONS = allActivityButtons()
 const byOrder = (a: { order?: number }, b: { order?: number }) => (a.order ?? 0) - (b.order ?? 0)
 const LEFT = ALL_BUTTONS.filter((b) => b.side === 'left').sort(byOrder).map((b) => b.id)

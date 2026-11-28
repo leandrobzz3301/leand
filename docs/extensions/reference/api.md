@@ -2,7 +2,7 @@
 title: "Shell API"
 group: extensions
 order: 235
-summary: "The API an extension gets: files, modals, dialogs, notifications, tooltips, commands, events and storage."
+summary: "The API an extension gets: files, modals, dialogs, tooltips, commands, radius and storage."
 ---
 # Shell API
 
@@ -34,12 +34,16 @@ A `.sef` panel can import `react`, `react-dom`, `react/jsx-runtime` and
 
 ```js
 window.leand.commands.register({ id: 'open', title: 'Open', run: () => {} })
-window.leand.events.emit('my:event', { value: 1 })
 window.leand.modals.show({ title: 'Hello', render: ({ close }) => <div>…</div> })
 await window.leand.dialogs.confirm({ title: 'Delete?', danger: true })
-window.leand.notifications.show({ message: 'Done' })
 window.leand.radius.set('round')
 ```
+
+That is the WHOLE global: `commands`, `radius`, `modals` and `dialogs`.
+`notifications` and `tooltips` belong to `ctx.api` (handlers / Extension Host),
+not to the panel global; `window.leand.events` does not exist. For an OS
+notification from a legacy panel, use the web Notifications API
+(`new Notification(title, { body })`) — Electron grants it by default.
 
 Ids are namespaced with your extension id, so two extensions cannot collide.
 

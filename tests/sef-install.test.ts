@@ -117,11 +117,11 @@ describe('installSefFromBuffer', () => {
   it('escribe extraFiles dentro de la misma instalación', async () => {
     const result = await installSefFromBuffer(
       sef({ 'manifest.json': JSON.stringify({ id: 'demo', name: 'Demo', version: '1' }) }),
-      { extraFiles: { '.market.json': '{"slug":"demo"}' } }
+      { extraFiles: { '.meta.json': '{"slug":"demo"}' } }
     )
     expect(result.success).toBe(true)
     await expect(
-      fs.readFile(path.join(userData, 'extensions', 'demo', '.market.json'), 'utf-8')
+      fs.readFile(path.join(userData, 'extensions', 'demo', '.meta.json'), 'utf-8')
     ).resolves.toContain('demo')
   })
 

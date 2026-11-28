@@ -49,12 +49,13 @@ sef pack . --key ./keys/sef-signing.key                # 3. validates, signs and
 sef validate .                                         # 4. (optional) validate without packing
 ```
 
-5. Install the `.sef` from the **Extensions** panel (**Install .sef**), or
-   [publish it to the store](guides/store.md) so anyone can install it.
+5. Install the `.sef` from **Settings → Temas y Extensiones → Extensiones**
+   (**Install `.sef`**). There is no store panel or publishing backend.
 
-> Signing is optional for local testing but the store/auto-update require it:
+> Signing is optional for local testing; the installer verifies the signature
+> when the package carries one:
 > `sef keygen ./keys` once, then keep `sef-signing.key` in a secret manager and
-> publish with `--key`. See [Signing](guides/packaging.md#signing).
+> build with `--key`. See [Signing](guides/packaging.md#signing).
 >
 > The `id` comes from the name: use **ASCII** (`"Mi Extensión"` becomes
 > `mi-extensi-n` and the accent is lost; `"My Extension"` becomes

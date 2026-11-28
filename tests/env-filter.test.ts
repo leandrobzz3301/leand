@@ -16,7 +16,7 @@ vi.mock('electron', () => ({
 const { childEnv } = await import('../src/main/env')
 
 describe('childEnv', () => {
-  it('filtra credenciales R2, tokens, service_role y hooks de ejecución', () => {
+  it('filtra credenciales, tokens, service_role y hooks de ejecución', () => {
     const env = childEnv({
       PATH: '/usr/bin',
       HOME: '/home/dev',

@@ -172,7 +172,7 @@ describe('installSefFromBuffer — firma y trust store', () => {
     if (!result.success) expect(result.error).toMatch(/clave del publisher/)
   })
 
-  it('rechaza sin firma cuando el origen la exige (auto-update/market)', async () => {
+  it('rechaza sin firma cuando el origen la exige', async () => {
     const unsigned = zipSync({
       'manifest.json': new TextEncoder().encode(
         JSON.stringify({ id: 'demo', name: 'Demo', version: '1.0.0', panels: [{ id: 'p' }] })

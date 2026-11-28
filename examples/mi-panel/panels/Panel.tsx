@@ -16,7 +16,6 @@ declare global {
           danger?: boolean
         }): Promise<boolean>
       }
-      notifications?: { show(spec: { message: string }): unknown }
       commands?: {
         register(spec: { id: string; title: string; run(): void }): unknown
       }
@@ -32,9 +31,6 @@ export default function Panel() {
       title: '¿Abrir el diálogo del shell?',
       message: 'El cascarón pinta el diálogo; la extensión decide cuándo pedirlo.',
       danger: false
-    })
-    shell?.notifications?.show?.({
-      message: ok ? 'Confirmado por la extensión' : 'Cancelado'
     })
   }
 

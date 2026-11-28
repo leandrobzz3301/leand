@@ -69,7 +69,7 @@ describe('runShutdown', () => {
 
     const promise = runShutdown(
       deps({
-        // `flushAllTokens` recorre las cuentas DENTRO de la misma llamada, en
+        // `flushTokens` hace el trabajo DENTRO de la misma llamada, en
         // serie. Lo que hay que comprobar es que la salida espere a la última.
         flushTokens: async () => {
           for (let i = 0; i < gates.length; i++) {

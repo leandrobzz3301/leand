@@ -11,7 +11,7 @@
  *
  * ```ts
  * app.on('before-quit', () => {
- *   void flushAllTokens()      // la promesa se pierde si Electron cierra ya
+ *   void flushTokens()         // la promesa se pierde si Electron cierra ya
  * })
  * ```
  *

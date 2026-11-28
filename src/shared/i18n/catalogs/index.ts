@@ -19,7 +19,6 @@ import extensionviewsEs from './es/extensionviews.json'
 import featuresEs from './es/features.json'
 import layoutEs from './es/layout.json'
 import mainEs from './es/main.json'
-import marketEs from './es/market.json'
 import modalsEs from './es/modals.json'
 import onboardingEs from './es/onboarding.json'
 import paletteEs from './es/palette.json'
@@ -37,7 +36,6 @@ import extensionviewsEn from './en/extensionviews.json'
 import featuresEn from './en/features.json'
 import layoutEn from './en/layout.json'
 import mainEn from './en/main.json'
-import marketEn from './en/market.json'
 import modalsEn from './en/modals.json'
 import onboardingEn from './en/onboarding.json'
 import paletteEn from './en/palette.json'
@@ -47,9 +45,9 @@ import statusbarEn from './en/statusbar.json'
 import titlebarEn from './en/titlebar.json'
 import vaultEn from './en/vault.json'
 
-export const esCatalog = { ...activitybarEs, ...appEs, ...appearanceEs, ...commonEs, ...coreEs, ...extensionviewsEs, ...featuresEs, ...layoutEs, ...mainEs, ...marketEs, ...modalsEs, ...onboardingEs, ...paletteEs, ...servicesEs, ...settingsEs, ...statusbarEs, ...titlebarEs, ...vaultEs }
+export const esCatalog = { ...activitybarEs, ...appEs, ...appearanceEs, ...commonEs, ...coreEs, ...extensionviewsEs, ...featuresEs, ...layoutEs, ...mainEs, ...modalsEs, ...onboardingEs, ...paletteEs, ...servicesEs, ...settingsEs, ...statusbarEs, ...titlebarEs, ...vaultEs }
 
-export const enCatalog = { ...activitybarEn, ...appEn, ...appearanceEn, ...commonEn, ...coreEn, ...extensionviewsEn, ...featuresEn, ...layoutEn, ...mainEn, ...marketEn, ...modalsEn, ...onboardingEn, ...paletteEn, ...servicesEn, ...settingsEn, ...statusbarEn, ...titlebarEn, ...vaultEn }
+export const enCatalog = { ...activitybarEn, ...appEn, ...appearanceEn, ...commonEn, ...coreEn, ...extensionviewsEn, ...featuresEn, ...layoutEn, ...mainEn, ...modalsEn, ...onboardingEn, ...paletteEn, ...servicesEn, ...settingsEn, ...statusbarEn, ...titlebarEn, ...vaultEn }
 
 export const catalogs = { es: esCatalog, en: enCatalog } as const
 

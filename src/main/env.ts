@@ -45,7 +45,7 @@ export function loadLocalEnv(): number {
   }
   // En un build ENTREGADO no se lee el `.env` del directorio de trabajo: un
   // archivo colocado junto al AppImage/`leand` podía inyectar
-  // `LEAND_API_BASE`, `LEAND_SUPABASE_URL`, `LD_PRELOAD`, etc. En dev sí
+  // `LEAND_API_BASE`, `LD_PRELOAD`, etc. En dev sí
   // (es la forma de configurar el repo).
   if (!app.isPackaged) candidates.push(join(process.cwd(), '.env'))
   for (const file of candidates) {
@@ -75,7 +75,7 @@ export function loadLocalEnv(): number {
  * (`LD_PRELOAD`, `NODE_OPTIONS`, `GIT_SSH_COMMAND`).
  */
 const SENSITIVE_CHILD_ENV =
-  /(^LEAND_R2_(ACCESS_KEY|SECRET_KEY)$|^LEAND_.*_(TOKEN|SECRET|KEY|PASSWORD)$|SERVICE_ROLE_KEY|^LD_PRELOAD$|^NODE_OPTIONS$|^GIT_SSH_COMMAND$)/i
+  /(^LEAND_.*_(TOKEN|SECRET|KEY|PASSWORD)$|SERVICE_ROLE_KEY$|^LD_PRELOAD$|^NODE_OPTIONS$|^GIT_SSH_COMMAND$)/i
 
 export function childEnv(source: NodeJS.ProcessEnv = process.env): Record<string, string> {
   const out: Record<string, string> = {}

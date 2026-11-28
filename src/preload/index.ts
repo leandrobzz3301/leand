@@ -12,8 +12,6 @@
  */
 
 import { contextBridge, ipcRenderer, type IpcRendererEvent } from 'electron'
-import { ACCOUNT_IPC, type AccountApi } from '@shared/account'
-import { MARKET_IPC, type MarketApi } from '@shared/market'
 import { I18N_IPC, SHELL_IPC, WINDOW_CONTROLS_IPC, type WindowApi } from '@shared/window-controls'
 import { SETTINGS_IPC, type SettingsApi } from '@shared/settings'
 import { VAULT_IPC } from '@shared/vault'
@@ -88,45 +86,6 @@ const api: WindowApi = {
     setHideOnClose: (value: boolean) =>
       ipcRenderer.invoke(SETTINGS_IPC.setHideOnClose, value) as Promise<void>
   } satisfies SettingsApi,
-  /** Cuenta Leand: la usa el panel de extensiones para Tienda / Mías. */
-  account: {
-    requestCode: (req: Parameters<AccountApi['requestCode']>[0]) =>
-      ipcRenderer.invoke(ACCOUNT_IPC.requestCode, req),
-    verifyCode: (req: Parameters<AccountApi['verifyCode']>[0]) =>
-      ipcRenderer.invoke(ACCOUNT_IPC.verifyCode, req),
-    current: (accountId: string) => ipcRenderer.invoke(ACCOUNT_IPC.current, accountId),
-    update: (accountId: string, req: Parameters<AccountApi['update']>[1]) =>
-      ipcRenderer.invoke(ACCOUNT_IPC.update, accountId, req),
-    acceptLegal: (req: Parameters<AccountApi['acceptLegal']>[0]) =>
-      ipcRenderer.invoke(ACCOUNT_IPC.acceptLegal, req),
-    listAccounts: () => ipcRenderer.invoke(ACCOUNT_IPC.listAccounts),
-    setDefault: (accountId: string) => ipcRenderer.invoke(ACCOUNT_IPC.setDefault, accountId),
-    removeAccount: (accountId: string) => ipcRenderer.invoke(ACCOUNT_IPC.removeAccount, accountId)
-  } satisfies AccountApi,
-  /** Tienda de extensiones: metadata + releases + instalación desde repo. */
-  market: {
-    search: (req: Parameters<MarketApi['search']>[0]) => ipcRenderer.invoke(MARKET_IPC.search, req),
-    categories: () => ipcRenderer.invoke(MARKET_IPC.categories),
-    get: (slug: string) => ipcRenderer.invoke(MARKET_IPC.get, slug),
-    mine: (accountId: string) => ipcRenderer.invoke(MARKET_IPC.mine, accountId),
-    upsert: (accountId: string, req: Parameters<MarketApi['upsert']>[1]) =>
-      ipcRenderer.invoke(MARKET_IPC.upsert, accountId, req),
-    remove: (accountId: string, slug: string) =>
-      ipcRenderer.invoke(MARKET_IPC.remove, accountId, slug),
-    rate: (accountId: string, req: Parameters<MarketApi['rate']>[1]) =>
-      ipcRenderer.invoke(MARKET_IPC.rate, accountId, req),
-    ratings: (accountId: string | null, slug: string) =>
-      ipcRenderer.invoke(MARKET_IPC.ratings, accountId, slug),
-    report: (accountId: string, req: Parameters<MarketApi['report']>[1]) =>
-      ipcRenderer.invoke(MARKET_IPC.report, accountId, req),
-    uploadImage: (accountId: string, image: Parameters<MarketApi['uploadImage']>[1]) =>
-      ipcRenderer.invoke(MARKET_IPC.uploadImage, accountId, image),
-    resolveRelease: (input: Parameters<MarketApi['resolveRelease']>[0]) =>
-      ipcRenderer.invoke(MARKET_IPC.resolveRelease, input),
-    install: (accountId: string | null, slug: string) =>
-      ipcRenderer.invoke(MARKET_IPC.install, accountId, slug),
-    refresh: (accountId: string) => ipcRenderer.invoke(MARKET_IPC.refresh, accountId)
-  } satisfies MarketApi,
   extensions: {
     installSef: (path: string) =>
       ipcRenderer.invoke(EXTENSIONS_IPC.installSef, { path }) as Promise<InstallSefResponse>,

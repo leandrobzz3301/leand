@@ -9,9 +9,7 @@
  * i18n, controles de ventana, extensiones y el estado del workspace del shell.
  * Así el contrato no puede desincronizarse entre procesos.
  */
-import type { AccountApi } from './account'
 import type { ExtensionsApi } from './extensions'
-import type { MarketApi } from './market'
 import type { SettingsApi } from './settings'
 
 export const WINDOW_CONTROLS_IPC = {
@@ -85,12 +83,6 @@ export interface WindowApi {
   windowControls: WindowControlsApi
   /** Extensiones SEF: instalar/listar/tokenize + Extension Host. */
   extensions: ExtensionsApi
-  /**
-   * Cuenta y tienda de extensiones: son parte del sistema de extensiones, no
-   * del IDE. El MarketPanel original necesita ambas para Tienda / Mías.
-   */
-  account: AccountApi
-  market: MarketApi
   /** Workspace del shell (roots para el jail de extensiones). */
   shell: ShellApi
   /** Estado persistido DENTRO del vault activo. */

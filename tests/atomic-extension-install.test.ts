@@ -94,9 +94,9 @@ describe('atomicInstall', () => {
       root,
       id: 'demo',
       files: [['manifest.json', '{}']],
-      extraFiles: { '.market.json': '{"slug":"demo"}' }
+      extraFiles: { '.meta.json': '{"slug":"demo"}' }
     })
-    expect(await text(path.join(root, 'demo', '.market.json'))).toContain('demo')
+    expect(await text(path.join(root, 'demo', '.meta.json'))).toContain('demo')
   })
 
   it('rechaza ids inválidos', async () => {

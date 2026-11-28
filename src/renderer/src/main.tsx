@@ -19,10 +19,6 @@ import {
   registerPaletteCommand,
   type LeandRuntimeApi
 } from '@services/extensions/runtime/bridge'
-import type {
-  ExtensionNotificationsApi,
-  ExtensionTooltipApi
-} from '@services/extensions/extensionApi'
 import { setVaultRoots } from '@services/extensions/vaultRoots'
 import { bootExtensions } from '@services/extensions/boot'
 import {
@@ -51,19 +47,14 @@ prepareContributionStyles()
 //
 // `modals` y `dialogs` ya están en `LeandRuntimeApi` (tipos del bridge) y los
 // instala `installRuntimeUiApi()` desde `bootExtensions()`: NO se duplican acá.
-// Se declaran explícitamente para que los paneles vean la superficie completa;
-// `events`, `notifications` y `tooltips` son opcionales porque el mismo boot
-// termina de completarlos.
+// El global SOLO expone lo que realmente se instala: commands, radius, modals y
+// dialogs. Notificaciones y tooltips son `ctx.api` de los handlers, no global.
 declare global {
   interface Window {
     leand?: LeandRuntimeApi & {
       radius: { set: typeof setRadiusOverride; reset: typeof clearRadiusOverride }
       modals?: NonNullable<LeandRuntimeApi['modals']>
       dialogs?: NonNullable<LeandRuntimeApi['dialogs']>
-      /** Eventos publicados por un panel (`window.leand.events.emit`). */
-      events?: { emit: (name: string, detail?: unknown) => void }
-      notifications?: ExtensionNotificationsApi
-      tooltips?: ExtensionTooltipApi
     }
   }
 }

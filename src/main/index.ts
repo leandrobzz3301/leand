@@ -15,9 +15,6 @@ import { app, BrowserWindow, Menu, ipcMain, shell } from 'electron'
 import { I18N_IPC, SHELL_IPC } from '@shared/window-controls'
 import { setLocale } from '@shared/i18n'
 import { registerWindowControlsIpc } from './ipc/window-controls'
-import { registerAccountIpc } from './account'
-import { registerMarketIpc } from './ipc/market'
-import { flushAllTokens } from './supabaseClient'
 import { registerExtensionsIpc } from './ipc/extensions'
 import { registerExtensionFsIpc, setPermissionWorkspaceRoots } from './extensions/permissions'
 import { registerVaultIpc } from './ipc/vault'
@@ -101,8 +98,6 @@ if (!gotTheLock) {
 
     registerWindowControlsIpc()
     registerSettingsIpc(showMainWindow, quitApp)
-    registerAccountIpc()
-    registerMarketIpc()
     registerExtensionsIpc()
     registerExtensionFsIpc()
     registerVaultIpc()
@@ -142,10 +137,10 @@ if (!gotTheLock) {
   app.on('before-quit', () => markQuitting())
 
   // Cierre ordenado: se espera a que los extension hosts terminen antes de
-  // dejar morir el proceso. El shell no tiene tokens ni search servers, pero
-  // `runShutdown` espera esos hooks: se declaran explícitamente como no-op.
+  // dejar morir el proceso. No hay tokens ni search servers: los hooks se
+  // declaran explícitamente como no-op.
   installShutdownHandler(app, {
-    flushTokens: flushAllTokens,
+    flushTokens: async () => {},
     shutdownHosts: shutdownExtensionHosts,
     stopSearchServers: () => undefined
   })

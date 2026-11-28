@@ -39,7 +39,7 @@
 
 /** Acción nativa que implementa el renderer (con los args del comando). */
 export type BuiltinHandlerKey =
-  /** Abre Ajustes; con `@ext:pub.nombre` entra a la sección de extensiones. */
+  /** Abre Ajustes; con `@ext:pub.nombre` entra a Temas y Extensiones. */
   | 'settings.open'
   /** Recarga la ventana del IDE (equivalente a `reloadWindow`). */
   | 'window.reload'
@@ -97,7 +97,7 @@ export const BUILTIN_VSCODE_COMMANDS: BuiltinCommandEntry[] = [
     label: 'Abrir ajustes',
     handler: 'settings.open',
     palette: true,
-    note: 'un arg `@ext:pub.nombre` entra directo a la sección de extensiones'
+    note: 'un arg `@ext:pub.nombre` entra a Temas y Extensiones'
   },
   {
     id: 'workbench.action.openWalkthrough',

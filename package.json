@@ -38,7 +38,6 @@
     "@hugeicons/core-free-icons": "^4.3.5",
     "@hugeicons/react": "^1.1.10",
     "@proicons/react": "^4.13.7",
-    "@supabase/supabase-js": "^2.116.0",
     "fflate": "^0.8.3",
     "motion": "^13.4.1",
     "prism-react-renderer": "^2.4.1",

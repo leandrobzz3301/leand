@@ -19,33 +19,21 @@ adding one entry —the shell does not change.
 | `shortcuts` | Shortcuts | Effective keybindings and keymap presets |
 | `system` | System | Interface language (moved from Appearance) and hide-to-tray on close |
 
-The **Store** is not a Settings section: it is a built-in panel of the layout
-(id `extensions`, declared in `features/layout/registry.tsx`), with its
-ActivityBar button, tab and commands. Its own toolbar switches between
-**Store**, **Installed** and **My extensions**; installing and publishing work
-exactly as before, see [Extension store](../extensions/guides/store.md).
-Settings keeps only the local extension manager, so there is one
-implementation of each surface and no duplicated entry.
+Toda la gestión de extensiones —instalar `.sef`, activar/desactivar y temas de
+iconos— vive en **Temas y Extensiones** (Ajustes). No hay panel de Extensiones,
+botón en la ActivityBar ni backend de tienda: se extirparon el panel, su botón,
+su comando y el market/account, sin dejar entradas duplicadas.
 
 ## How it opens
 
-The app opens Settings through the feature's trigger, using the ids exported by
-the registry (never literals at the call site):
-
 ```ts
-import { MARKET_PANEL_ID } from '@features/market/panel'
-import { openPanelTab } from '@features/layout'
 import { openSettingsModal } from '@features/settings'
 
-openPanelTab('left', MARKET_PANEL_ID) // the Extensions panel
 openSettingsModal()                    // Settings, default section
 ```
 
 The VS Code command `workbench.action.openSettings` maps to Settings; a query
-containing `@ext:` opens the **Extensions panel** instead (that is how an extension's
-notification button lands on the right place). Imported
-`workbench.view.extensions` keybindings resolve to `app.openExtensions`, so they
-land there too.
+containing `@ext:` opens the **Temas y Extensiones** section.
 
 ## Persistence
 

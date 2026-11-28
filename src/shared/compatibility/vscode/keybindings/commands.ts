@@ -34,7 +34,6 @@ export const VSCODE_KEYBINDING_COMMANDS: Readonly<Record<string, string>> = {
   // Paneles / vistas
   'workbench.view.explorer': 'layout.toggleExplorer',
   'workbench.view.search': 'layout.toggleSearch',
-  'workbench.view.extensions': 'app.openExtensions',
   'workbench.actions.view.problems': 'layout.toggleProblems',
   'workbench.view.scm': 'git.panel',
   'workbench.action.chat.open': 'layout.toggleChat'

@@ -2,8 +2,6 @@
 // SPDX-License-Identifier: Apache-2.0
 // Licencia completa en LICENSE (Apache License 2.0).
 
-import { t } from '@core/i18n'
-import { MARKET_PANEL_ID } from '@features/market/panel'
 import { ExtensionRegistry, subscribeToRemoval } from '@services/extensions'
 import {
   forgetPanelModule,
@@ -20,18 +18,11 @@ import type { PanelEntry, PanelId } from './types'
  * (ActivityBar, comandos, tabs, precarga) trabaja con el id y los resuelve
  * acá; ningún consumidor conoce el componente ni repite el id.
  */
-const BUILTIN_PANELS: PanelEntry[] = [
-  {
-    id: MARKET_PANEL_ID,
-    get title() {
-      return t('layout.panel.extensions')
-    },
-    load: () =>
-      import('./panels/ExtensionsPanel/ExtensionsPanel').then(
-        (module) => module.ExtensionsPanel
-      )
-  }
-]
+/**
+ * El cascarón no aporta paneles propios: los que se ven vienen de extensiones.
+ * La tienda se quitó del layout; la gestión de extensiones vive en Ajustes.
+ */
+const BUILTIN_PANELS: PanelEntry[] = []
 
 const builtinPanels = new Map<PanelId, PanelEntry>(
   BUILTIN_PANELS.map((entry) => [entry.id, entry])

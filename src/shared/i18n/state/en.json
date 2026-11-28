@@ -1856,14 +1856,6 @@
       "at": "2026-09-25T17:31:24.680Z",
       "approvedAt": "2026-09-25T17:32:07.888Z"
     },
-    "settings.nav.market": {
-      "src": "49c081725b0b36b1",
-      "area": "settings",
-      "machine": false,
-      "needsReview": false,
-      "at": "2026-11-22T14:40:00.000Z",
-      "approvedAt": "2026-11-22T14:40:00.000Z"
-    },
     "settings.nav.system": {
       "src": "f150afd3c5994d18",
       "area": "settings",
@@ -1871,22 +1863,6 @@
       "needsReview": false,
       "at": "2026-11-24T18:30:00.000Z",
       "approvedAt": "2026-11-24T18:30:00.000Z"
-    },
-    "market.instaladas.local": {
-      "src": "88e664914e7d0a74",
-      "area": "market",
-      "machine": false,
-      "needsReview": false,
-      "at": "2026-11-22T15:00:00.000Z",
-      "approvedAt": "2026-11-22T15:00:00.000Z"
-    },
-    "market.instaladas.local.cerrar": {
-      "src": "92b0cf530f2729be",
-      "area": "market",
-      "machine": false,
-      "needsReview": false,
-      "at": "2026-11-22T15:00:00.000Z",
-      "approvedAt": "2026-11-22T15:00:00.000Z"
     },
     "settings.no.hay.extensiones.cargadas": {
       "src": "8e4416616a1eee88",

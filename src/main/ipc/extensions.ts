@@ -160,11 +160,10 @@ async function readSourceSidecar(dir: string): Promise<{ source?: ExtensionSourc
 }
 
 /**
- * Instala un `.sef` ya en memoria (lo usan el IPC y la tienda).
+ * Instala un `.sef` ya en memoria.
  *
- * `expectedId` vincula el paquete al slug del catálogo: sin esto, una
- * extensión podía declarar el id de otra, borrarla y quedarse con su lugar (y
- * con su `.market.json`, que el auto-update mantiene apuntando al atacante).
+ * `expectedId` vincula el paquete al id que el llamador espera: sin esto, una
+ * extensión podía declarar el id de otra, borrarla y quedarse con su lugar.
  */
 export async function installSefFromBuffer(
   buffer: Uint8Array,
@@ -172,9 +171,9 @@ export async function installSefFromBuffer(
     expectedId?: string
     /** Consentimiento del usuario (diálogo); los tests lo omiten. */
     confirm?: (manifest: Record<string, unknown>) => Promise<boolean>
-    /** El market/auto-update exige firma; la instalación local la tolera. */
+    /** Exige firma Ed25519; la instalación local la tolera. */
     requireSignature?: boolean
-    /** Sidecars que deben entrar en la misma unidad atómica (`.market.json`). */
+    /** Sidecars que deben entrar en la misma unidad atómica. */
     extraFiles?: Record<string, string | Uint8Array>
   } = {}
 ): Promise<InstallSefResponse> {
@@ -182,7 +181,7 @@ export async function installSefFromBuffer(
     const parsed = parseSef(buffer)
 
     // 1) Firma: si existe, TIENE que verificar. Si no existe y el origen la
-    //    exige (market/auto-update), no se instala.
+    //    exige, no se instala.
     const signature = verifySefFiles(Object.fromEntries(parsed.files))
     if (signature.signed && !signature.ok) {
       return { success: false, error: `Firma inválida: ${signature.reason ?? 'desconocida'}` }
@@ -190,7 +189,7 @@ export async function installSefFromBuffer(
     if (!signature.signed && options.requireSignature) {
       return {
         success: false,
-        error: 'El paquete no está firmado. El market exige firma Ed25519 para instalar/actualizar.'
+        error: 'El paquete no está firmado; se exige firma Ed25519 para instalarlo.'
       }
     }
     let publisherTrust: 'match' | 'new' | undefined

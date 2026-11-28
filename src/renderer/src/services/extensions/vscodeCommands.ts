@@ -19,7 +19,6 @@ import { commandRegistry, runCommand } from '@services/commands'
 import { closeTabSmart, openPanelTab } from '@features/layout'
 import { tabsStore } from '@features/tabs'
 import { getOrderedButtons } from '@features/activitybar'
-import { MARKET_PANEL_ID } from '@features/market/panel'
 import { openSettingsModal } from '@features/settings'
 import { parseViewPanelId } from '@features/extensionviews/ids'
 import {
@@ -80,12 +79,9 @@ function closeActivePanel(): boolean {
 const HANDLERS: Record<BuiltinHandlerKey, (args: unknown[]) => void | Promise<void>> = {
   'settings.open': (args) => {
     // El shell escucha este evento; el cascarón no importa ajustes IDE.
+    // Los enlaces `@ext:` también caen en Ajustes: la tienda no es un panel.
     const query = typeof args[0] === 'string' ? args[0] : ''
-    if (query.includes('@ext:')) {
-      openPanelTab('left', MARKET_PANEL_ID)
-      return
-    }
-    openSettingsModal()
+    openSettingsModal(query.includes('@ext:') ? 'appearance' : undefined)
   },
 
   'window.reload': () => {

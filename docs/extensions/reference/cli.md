@@ -35,8 +35,8 @@ sef --version                 # CLI version
 
 Signing adds `signature.json` (SHA-256 of the manifest and every file, plus an
 Ed25519 signature over a canonical payload). `--key`/`SEF_SIGNING_KEY` signs
-during `pack`; without it the package is unsigned and the market/auto-update
-will treat it as such.
+during `pack`; without it the package is unsigned and the installer accepts it
+without a verified publisher.
 
 ```sh
 sef keygen ./keys
