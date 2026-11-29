@@ -7,6 +7,21 @@ export type { TabsEvent } from './store'
 export { panelTab, tabPersistsByDefault } from './store'
 export { TabStrip, MAX_STRIP_ACTIONS, type StripAction } from './TabStrip'
 export {
+  TAB_WIDTH_MIN,
+  TAB_WIDTH_MAX,
+  TAB_WIDTH_DEFAULT,
+  clamp as clampTabWidth,
+  isTabWidthFixed,
+  getTabWidth,
+  setTabWidthFixed,
+  setTabWidth,
+  toggleTabWidthFixed,
+  isTabLabelCentered,
+  setTabLabelCentered,
+  subscribeToTabWidth,
+  _resetTabWidthForTests
+} from './tabSize'
+export {
   isTabsDocked,
   setTabsDocked,
   toggleTabsDocked,

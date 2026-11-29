@@ -249,3 +249,46 @@
   gap: 2px;
   padding-left: 2px;
 }
+
+/* Ancho fijo opcional (Ajustes → Experimental → Tabs del mismo tamaño).
+   El valor lo inyecta TabStrip como --tab-fixed-w en el contenedor .tabs.
+   Sin la preferencia, estas reglas no aplican y la tab mide su contenido. */
+.tabsFixed {
+  justify-content: flex-start;
+}
+
+.tabFixed {
+  width: var(--tab-fixed-w, 140px);
+  justify-content: flex-start;
+  gap: 5px;
+  padding: 0 8px;
+}
+
+.tabFixed > .label {
+  flex: 1;
+  min-width: 0;
+}
+
+.tabFixed > .close {
+  margin-left: auto;
+  margin-right: -4px;
+}
+
+/* Centrado opcional del texto dentro de la tab de ancho fijo. La X va en
+   posición absoluta para NO desplazar el grupo icono+texto del centro. */
+.tabFixedCenter {
+  justify-content: center;
+  padding: 0 20px;
+}
+
+.tabFixedCenter > .label {
+  flex: 0 1 auto;
+  text-align: center;
+}
+
+.tabFixedCenter > .close {
+  position: absolute;
+  right: 4px;
+  margin-left: 0;
+  margin-right: 0;
+}

@@ -65,7 +65,7 @@ function cardClass(className: string, slot: SlotId): string {
  */
 function SlotSection({ slot, className, style, sectionRef }: SlotSectionProps): JSX.Element {
   return (
-    <section ref={sectionRef} className={className} style={style}>
+    <section ref={sectionRef} className={className} style={style} data-pane="">
       <SplitView slot={slot as 'left' | 'center' | 'right' | 'bottom'} />
     </section>
   )
@@ -214,7 +214,7 @@ export function PanelLayout(): JSX.Element {
   const hasAny = hasLeft || hasRight || hasCenter || hasBottom
   if (!hasAny) {
     return (
-      <div className={styles.layout}>
+      <div className={styles.layout} data-chrome-layout="">
         <p className={styles.empty} role="status" aria-live="polite">
           {t('layout.no.hay.panel.activo')}
         </p>
@@ -225,7 +225,7 @@ export function PanelLayout(): JSX.Element {
   const hasCenterColumn = hasCenter || hasBottom
 
   return (
-    <div className={styles.layout}>
+    <div className={styles.layout} data-chrome-layout="">
       {hasLeft ? (
         <SlotSection
           slot="left"

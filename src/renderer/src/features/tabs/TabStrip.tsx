@@ -11,6 +11,7 @@ import {
   useRef,
   useState,
   type ComponentType,
+  type CSSProperties,
   type JSX,
   type MouseEvent as ReactMouseEvent,
   type ReactNode
@@ -18,6 +19,12 @@ import {
 import { useDndState, useDropZone } from '@features/dnd'
 import { ContextMenu, type ContextMenuItem } from '@ui'
 import { tabsStore } from './store'
+import {
+  getTabWidth,
+  isTabLabelCentered,
+  isTabWidthFixed,
+  subscribeToTabWidth
+} from './tabSize'
 import {
   extractHeaderMenuItems,
   getTabHeader,
@@ -115,7 +122,17 @@ function TabItem({
     }
   }, [index])
 
-  const classes = [styles.tab, active ? styles.tabActive : null, dragging ? styles.tabDragging : null]
+  // Con ancho fijo, cada tab lee la custom property del contenedor (ver .tabs).
+  const tabFixedWidth = isTabWidthFixed() ? getTabWidth() : 0
+  const tabCenter = tabFixedWidth > 0 && isTabLabelCentered()
+
+  const classes = [
+    styles.tab,
+    active ? styles.tabActive : null,
+    dragging ? styles.tabDragging : null,
+    tabFixedWidth ? styles.tabFixed : null,
+    tabCenter ? styles.tabFixedCenter : null
+  ]
     .filter(Boolean)
     .join(' ')
 
@@ -205,7 +222,12 @@ export function TabStrip({ stripId, iconFor, onActivate, onClose, onAddTab, addT
 
   useEffect(() => tabsStore.subscribe(() => setVersion((value) => value + 1)), [])
   useEffect(() => subscribeTabHeaders(() => setVersion((value) => value + 1)), [])
+  // Ancho fijo opcional: repintar al activarlo/cambiar el valor desde Ajustes.
+  useEffect(() => subscribeToTabWidth(() => setVersion((value) => value + 1)), [])
   void version
+
+  // Se calcula en cada render (barato) para que el cambio se refleje al instante.
+  const fixedWidth = isTabWidthFixed() ? getTabWidth() : 0
 
   const strip = tabsStore.getStrip(stripId)
   const tabs = strip?.tabs ?? []
@@ -321,7 +343,8 @@ export function TabStrip({ stripId, iconFor, onActivate, onClose, onAddTab, addT
     <div className={styles.strip}>
       <div
         ref={setTabsNode}
-        className={styles.tabs}
+        className={[styles.tabs, fixedWidth ? styles.tabsFixed : null].filter(Boolean).join(' ')}
+        style={fixedWidth ? ({ '--tab-fixed-w': `${fixedWidth}px` } as CSSProperties) : undefined}
         role="tablist"
         aria-label={t('features.tabs.abiertas')}
       >

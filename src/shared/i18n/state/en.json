@@ -2719,6 +2719,142 @@
       "needsReview": false,
       "at": "2026-11-29T01:31:23.669525Z",
       "approvedAt": "2026-11-29T01:31:23.669525Z"
+    },
+    "settings.nav.experimental": {
+      "src": "3dc9f569422dcfda",
+      "area": "settings",
+      "machine": false,
+      "needsReview": false,
+      "at": "2026-11-29T02:14:59.848112Z",
+      "approvedAt": "2026-11-29T02:14:59.848112Z"
+    },
+    "settings.experimental": {
+      "src": "3dc9f569422dcfda",
+      "area": "settings",
+      "machine": false,
+      "needsReview": false,
+      "at": "2026-11-29T02:14:59.848112Z",
+      "approvedAt": "2026-11-29T02:14:59.848112Z"
+    },
+    "settings.experimental.descripcion": {
+      "src": "c77e83b174b795d2",
+      "area": "settings",
+      "machine": false,
+      "needsReview": false,
+      "at": "2026-11-29T02:14:59.848112Z",
+      "approvedAt": "2026-11-29T02:14:59.848112Z"
+    },
+    "settings.chrome.compacto": {
+      "src": "a192eb9e9c8a0236",
+      "area": "settings",
+      "machine": false,
+      "needsReview": false,
+      "at": "2026-11-29T02:14:59.848112Z",
+      "approvedAt": "2026-11-29T02:14:59.848112Z"
+    },
+    "settings.chrome.compacto.hint": {
+      "src": "448bb9117c709854",
+      "area": "settings",
+      "machine": false,
+      "needsReview": false,
+      "at": "2026-11-29T02:14:59.848112Z",
+      "approvedAt": "2026-11-29T02:14:59.848112Z"
+    },
+    "settings.chrome.bordes.extra": {
+      "src": "1da983bcb97c5436",
+      "area": "settings",
+      "machine": false,
+      "needsReview": false,
+      "at": "2026-11-29T02:14:59.848112Z",
+      "approvedAt": "2026-11-29T02:14:59.848112Z"
+    },
+    "settings.chrome.bordes.extra.hint": {
+      "src": "bc59fe1ae2f2dd98",
+      "area": "settings",
+      "machine": false,
+      "needsReview": false,
+      "at": "2026-11-29T02:14:59.848112Z",
+      "approvedAt": "2026-11-29T02:14:59.848112Z"
+    },
+    "settings.activitybar.desactivar": {
+      "src": "a59ac8a25b1e295a",
+      "area": "settings",
+      "machine": false,
+      "needsReview": false,
+      "at": "2026-11-29T02:14:59.848112Z",
+      "approvedAt": "2026-11-29T02:14:59.848112Z"
+    },
+    "settings.activitybar.desactivar.hint": {
+      "src": "f2c221d629003888",
+      "area": "settings",
+      "machine": false,
+      "needsReview": false,
+      "at": "2026-11-29T02:14:59.848112Z",
+      "approvedAt": "2026-11-29T02:14:59.848112Z"
+    },
+    "settings.activitybar.none": {
+      "src": "265a0222634a7a2e",
+      "area": "settings",
+      "machine": false,
+      "needsReview": false,
+      "at": "2026-11-29T02:14:59.848112Z",
+      "approvedAt": "2026-11-29T02:14:59.848112Z"
+    },
+    "settings.activitybar.left": {
+      "src": "4c3c1258fbbf7a2d",
+      "area": "settings",
+      "machine": false,
+      "needsReview": false,
+      "at": "2026-11-29T02:14:59.848112Z",
+      "approvedAt": "2026-11-29T02:14:59.848112Z"
+    },
+    "settings.activitybar.right": {
+      "src": "81964b7683994548",
+      "area": "settings",
+      "machine": false,
+      "needsReview": false,
+      "at": "2026-11-29T02:14:59.848112Z",
+      "approvedAt": "2026-11-29T02:14:59.848112Z"
+    },
+    "settings.tabs.mismo.tamano": {
+      "src": "40bc753b10a6bb1c",
+      "area": "settings",
+      "machine": false,
+      "needsReview": false,
+      "at": "2026-11-29T02:14:59.848112Z",
+      "approvedAt": "2026-11-29T02:14:59.848112Z"
+    },
+    "settings.tabs.mismo.tamano.hint": {
+      "src": "9872cbce7b65023f",
+      "area": "settings",
+      "machine": false,
+      "needsReview": false,
+      "at": "2026-11-29T02:14:59.848112Z",
+      "approvedAt": "2026-11-29T02:14:59.848112Z"
+    },
+    "settings.tabs.mismo.tamano.ancho": {
+      "src": "3d681117c69b49b6",
+      "area": "settings",
+      "machine": false,
+      "needsReview": false,
+      "at": "2026-11-29T02:14:59.848112Z",
+      "approvedAt": "2026-11-29T02:14:59.848112Z"
+    },
+    "settings.tabs.centrar.texto": {
+      "src": "58391bc63f72355f",
+      "area": "settings",
+      "machine": false,
+      "needsReview": false,
+      "at": "2026-11-29T02:14:59.848112Z",
+      "approvedAt": "2026-11-29T02:14:59.848112Z"
+    },
+    "settings.tabs.centrar.texto.hint": {
+      "src": "3857097eb4e34add",
+      "area": "settings",
+      "machine": false,
+      "needsReview": false,
+      "at": "2026-11-29T02:14:59.848112Z",
+      "approvedAt": "2026-11-29T02:14:59.848112Z"
     }
   },
   "version": 1

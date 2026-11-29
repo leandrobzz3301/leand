@@ -107,7 +107,7 @@ function SplitNode({
     // (los bordes de ambos lados flanquean el handle). La raíz leaf (slot
     // SIN partir) queda lisa: la tarjeta exterior ya da el borde.
     return (
-      <div className={nested ? styles.leaf : styles.leafRoot}>
+      <div className={nested ? styles.leaf : styles.leafRoot} data-split-leaf="">
         {/* Una hoja DENTRO de un split SIEMPRE muestra el strip de tabs,
             como los grupos de VS Code: el lado partido muestra la tab
             (dos paneles de extensión), NO un PanelFrame con título — el
@@ -128,7 +128,7 @@ function SplitNode({
     if (second) second.style.flex = `${1 - ratio} 1 0%`
   }
   return (
-    <div className={styles.split} data-dir={node.dir}>
+    <div className={styles.split} data-dir={node.dir} data-split-leaf="">
       <div ref={firstRef} className={styles.side} style={{ flex: `${node.ratio} 1 0%` }}>
         <SplitNode node={node.children[0]} slot={slot} nested onAddTab={onAddTab} actions={actions} hideStrip={hideStrip} />
       </div>

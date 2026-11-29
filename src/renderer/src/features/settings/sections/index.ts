@@ -18,6 +18,7 @@ import type { ComponentType } from 'react'
 import { t, type MessageKey } from '@core/i18n'
 import { AppearanceSection } from './AppearanceSection'
 import { InfoSection } from './InfoSection/InfoSection'
+import { ExperimentalSection } from './ExperimentalSection/ExperimentalSection'
 import { ShortcutsSection } from './ShortcutsSection/ShortcutsSection'
 import { SystemSection } from './SystemSection'
 
@@ -65,6 +66,9 @@ const SHORTCUTS_SECTION = section('shortcuts', 'settings.nav.shortcuts', 'keyboa
 /** Versión, actualizaciones y desinstalación del propio shell. */
 const INFO_SECTION = section('info', 'settings.nav.info', 'info', InfoSection)
 
+/** Preferencias experimentales del chrome (sin nada del IDE). */
+const EXPERIMENTAL_SECTION = section('experimental', 'settings.nav.experimental', 'chart', ExperimentalSection)
+
 /** Preferencias del cascarón: idioma y bandeja al cerrar. */
 const SYSTEM_SECTION = section('system', 'settings.nav.system', 'settings', SystemSection)
 
@@ -72,7 +76,8 @@ export const SETTINGS_SECTIONS = [
   APPEARANCE_SECTION,
   SHORTCUTS_SECTION,
   SYSTEM_SECTION,
-  INFO_SECTION
+  INFO_SECTION,
+  EXPERIMENTAL_SECTION
 ] as const
 
 /** Ids derivados del registry: cambiar una sección no obliga a tocar nada más. */

@@ -29,6 +29,10 @@ import {
 } from '@services/vault'
 import { bootEvents, registerEventCommands } from '@services/events'
 import { initZoomGuard } from './core/zoomGuard'
+import { installCompactChrome } from '@services/compactChrome'
+
+// Refleja la preferencia persistida de modo compacto ANTES del primer paint.
+installCompactChrome()
 
 // Módulos de estilo global (tokens) — se importan aquí, una sola vez.
 // Los colores NO viven en CSS: vienen de los theme.json del sistema

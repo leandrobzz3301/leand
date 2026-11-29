@@ -63,6 +63,85 @@ body {
   padding: var(--space-2) 0;
 }
 
+/* ── Modo compacto (experimental) ─────────────────────────────────────────
+   Default intacto: estas reglas SOLO aplican cuando el servicio de preferencia
+   pone `data-compact-chrome` en <html>. Quita el inset y las tarjetas flotantes
+   y deja UNA línea de 1px entre paneles con el color del tema. Las esquinas
+   redondeadas son de la VENTANA (Electron), no de estos elementos. */
+html[data-compact-chrome] .app-workspace,
+html[data-compact-chrome] [data-chrome-layout] {
+  padding: 0;
+}
+
+/* Color de borde canónico de los paneles: el MISMO que usa el header de cada
+   panel. Las líneas del modo compacto y los bordes extra usan este token. */
+:root {
+  --panel-header-border: color-mix(in srgb, var(--color-border) 35%, transparent);
+}
+
+/* `html[...]` (especificidad 0-1-1) gana al borde del CSS module de cada panel
+   y evita la línea doble: los paneles NO dibujan borde, la raya la pone el
+   handle. */
+html[data-compact-chrome] [data-panel-chrome],
+html[data-compact-chrome] [data-pane],
+html[data-compact-chrome] [data-split-leaf] {
+  border: none !important;
+  border-radius: 0 !important;
+}
+
+/* El handle ES la raya: 1px del MISMO color que los bordes extra. El área de
+   agarre se amplía con ::after, transparente, que NO dibuja nada. */
+html[data-compact-chrome] [data-chrome-handle] {
+  width: 1px !important;
+  margin: 0 !important;
+  background: var(--panel-header-border, var(--color-border)) !important;
+}
+html[data-compact-chrome] [data-chrome-handle]::before {
+  content: none !important;
+}
+html[data-compact-chrome] [data-chrome-handle]::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -3px;
+  right: -3px;
+  z-index: 1;
+}
+html[data-compact-chrome] [data-chrome-handle][data-direction='horizontal'] {
+  width: auto !important;
+  height: 1px !important;
+  margin: 0 !important;
+}
+html[data-compact-chrome] [data-chrome-handle][data-direction='horizontal']::after {
+  top: -3px;
+  bottom: -3px;
+  left: 0;
+  right: 0;
+}
+
+/* Activity bars: sin radio hacia los paneles, la línea corre continua. */
+html[data-compact-chrome] nav[data-side] {
+  border-radius: 0;
+}
+
+/* ── Bordes extra (sólo dentro del modo compacto) ────────────────────────── */
+html[data-compact-chrome][data-extra-borders] [data-chrome-bar='titlebar'] {
+  border-bottom: 1px solid var(--panel-header-border, var(--color-border));
+}
+
+html[data-compact-chrome][data-extra-borders] [data-chrome-bar='statusbar'] {
+  border-top: 1px solid var(--panel-header-border, var(--color-border));
+}
+
+html[data-compact-chrome][data-extra-borders] [data-chrome-bar='activitybar'][data-side='left'] {
+  border-right: 1px solid var(--panel-header-border, var(--color-border));
+}
+
+html[data-compact-chrome][data-extra-borders] [data-chrome-bar='activitybar'][data-side='right'] {
+  border-left: 1px solid var(--panel-header-border, var(--color-border));
+}
+
 /* ── Scrollbar universal ──────────────────────────────────────────────────
    Réplica del scrollbar de Innerta (ScrollbarRenderer.cpp) con DOS reglas
    globales que se aplican solas a CUALQUIER contenedor con scroll (ningún

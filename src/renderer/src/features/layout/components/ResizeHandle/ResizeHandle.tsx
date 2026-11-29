@@ -287,6 +287,7 @@ export function ResizeHandle({
       data-direction={direction}
       data-square={square || undefined}
       className={styles.handle}
+      data-chrome-handle=""
       onPointerDown={handlePointerDown}
       onPointerMove={handlePointerMove}
       onPointerUp={finishDrag}
@@ -425,6 +426,7 @@ export function CornerResizeHandle({
       data-dragging={dragging || undefined}
       data-corner={corner}
       className={styles.corner}
+      data-chrome-handle=""
       onPointerDown={handlePointerDown}
       onPointerMove={handlePointerMove}
       onPointerUp={finishDrag}

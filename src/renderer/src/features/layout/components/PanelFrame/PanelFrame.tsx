@@ -141,7 +141,7 @@ function PanelFrameInner({
     : null
 
   return (
-    <div className={styles.frame}>
+    <div className={styles.frame} data-panel-chrome="">
       <header
         className={styles.header}
         title={dragPayload ? `Arrastrar ${dragPayload.label ?? title ?? ''}` : undefined}

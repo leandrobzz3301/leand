@@ -63,7 +63,7 @@ export function StatusBar({ onOpenSettings }: StatusBarProps): JSX.Element {
   }
 
   return (
-    <footer className={styles.bar} aria-label={t('statusbar.barra.de.estado')}>
+    <footer className={styles.bar} data-chrome-bar="statusbar" aria-label={t('statusbar.barra.de.estado')}>
       <div className={styles.group}>
         {/* Items que las extensiones crean con `window.createStatusBarItem`. */}
         <ExtensionItems alignment="left" />

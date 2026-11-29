@@ -18,6 +18,10 @@
 import { useEffect, useMemo, useState, type JSX } from 'react'
 import { preloadPanel, useLayout } from '@features/layout'
 import { ExtensionRegistry } from '@services/extensions'
+import {
+  getDisabledActivitySide,
+  subscribeToActivityBarSettings
+} from '@services/activityBarSettings'
 import { sanitizeSvgIcon } from '@services/extensions/svgIcon'
 import {
   getExtensionContextKey,
@@ -35,9 +39,10 @@ import styles from './ActivityBar.module.css'
 
 import { t } from '@core/i18n'
 
-export function ActivityBar({ side }: { side: ActivityBarSide }): JSX.Element {
+export function ActivityBar({ side }: { side: ActivityBarSide }): JSX.Element | null {
   const { slots, toggleSlotPanel } = useLayout()
   const [version, setVersion] = useState(0)
+  const [disabledSide, setDisabledSide] = useState(getDisabledActivitySide)
   // Fantasma que sigue al cursor durante el drag (null = sin drag).
   const [ghost, setGhost] = useState<{ id: string; x: number; y: number } | null>(null)
 
@@ -51,6 +56,17 @@ export function ActivityBar({ side }: { side: ActivityBarSide }): JSX.Element {
   // Y cuando una extensión cambia una clave de contexto: los botones con
   // `when` (vistas que se esconden según el estado) aparecen o se van.
   useEffect(() => subscribeToExtensionContextKeys(() => setVersion((v) => v + 1)), [])
+  useEffect(
+    () =>
+      subscribeToActivityBarSettings(() => {
+        setDisabledSide(getDisabledActivitySide())
+      }),
+    []
+  )
+
+  // Una barra desactivada no se renderiza: sus botones pasan a la otra.
+  const merged = disabledSide !== 'none' && disabledSide !== side
+  const otherSide: ActivityBarSide = side === 'left' ? 'right' : 'left'
 
   // El estado "tabs acopladas" publica su clave de contexto con el hostBridge.
   // Se conecta ACÁ (la barra ya depende del hostBridge) y no en el store, para
@@ -62,13 +78,12 @@ export function ActivityBar({ side }: { side: ActivityBarSide }): JSX.Element {
     bindTabsDockedContext((key, value) => setExtensionContextKey(key, value))
   }, [])
 
-  const buttons = useMemo<ActivityBarButton[]>(
-    () =>
-      getOrderedButtons(side).filter((button) =>
-        evaluateWhen(button.when, getExtensionContextKey)
-      ),
-    [side, version]
-  )
+  const buttons = useMemo<ActivityBarButton[]>(() => {
+    if (disabledSide === side) return []
+    const own = getOrderedButtons(side)
+    const list = merged ? [...own, ...getOrderedButtons(otherSide)] : own
+    return list.filter((button) => evaluateWhen(button.when, getExtensionContextKey))
+  }, [side, otherSide, merged, disabledSide, version])
 
   /** Arranca el drag del botón (el controlador compartido mueve el layout). */
   function onButtonPointerDown(event: React.PointerEvent, id: string): void {
@@ -79,10 +94,13 @@ export function ActivityBar({ side }: { side: ActivityBarSide }): JSX.Element {
     })
   }
 
+  if (disabledSide === side) return null
+
   return (
     <nav
       className={styles.bar}
       data-side={side}
+      data-chrome-bar="activitybar"
       aria-label={side === 'left' ? t('activitybar.barra.lateral.izquierda') : t('activitybar.barra.lateral.derecha')}
     >
       {buttons.map((button) => {
