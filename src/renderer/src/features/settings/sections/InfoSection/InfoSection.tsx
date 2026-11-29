@@ -91,7 +91,7 @@ export function InfoSection(): JSX.Element {
         <p>{t('settings.acerca.descripcion')}</p>
       </div>
       <p><strong>{t('settings.leand.shell')}</strong></p>
-      <p>{t('settings.creado.por.leand')}</p>
+      <p>{t('settings.creado.por.scrakk.team')}</p>
       <p className={styles.version}>
         v{updates.currentVersion} {t('settings.build')} {typeof __BUILD_ID__ === 'string' ? __BUILD_ID__ : 'dev'}
       </p>

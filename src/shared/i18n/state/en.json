@@ -2480,14 +2480,6 @@
       "at": "2026-11-29T01:31:23.669525Z",
       "approvedAt": "2026-11-29T01:31:23.669525Z"
     },
-    "settings.creado.por.leand": {
-      "src": "7bd86f6de8c93702",
-      "area": "settings",
-      "machine": false,
-      "needsReview": false,
-      "at": "2026-11-29T01:31:23.669525Z",
-      "approvedAt": "2026-11-29T01:31:23.669525Z"
-    },
     "settings.descargando.porcentaje": {
       "src": "c8202f509d621363",
       "area": "settings",
@@ -2903,6 +2895,62 @@
       "needsReview": false,
       "at": "2026-11-29T05:26:53.696889Z",
       "approvedAt": "2026-11-29T05:26:53.696889Z"
+    },
+    "settings.creado.por.scrakk.team": {
+      "src": "0decea795661dfc5",
+      "area": "settings",
+      "machine": false,
+      "needsReview": false,
+      "at": "2026-11-29T06:10:04.445322Z",
+      "approvedAt": "2026-11-29T06:10:04.445322Z"
+    },
+    "settings.nav.legal": {
+      "src": "4787eaf7c938045f",
+      "area": "settings",
+      "machine": false,
+      "needsReview": false,
+      "at": "2026-11-29T06:10:04.445322Z",
+      "approvedAt": "2026-11-29T06:10:04.445322Z"
+    },
+    "settings.legal.descripcion": {
+      "src": "b6b3d742928ab7a4",
+      "area": "settings",
+      "machine": false,
+      "needsReview": false,
+      "at": "2026-11-29T06:10:04.445322Z",
+      "approvedAt": "2026-11-29T06:10:04.445322Z"
+    },
+    "settings.legal.version": {
+      "src": "bc5655d2bf2fc148",
+      "area": "settings",
+      "machine": false,
+      "needsReview": false,
+      "at": "2026-11-29T06:10:04.445322Z",
+      "approvedAt": "2026-11-29T06:10:04.445322Z"
+    },
+    "settings.legal.terminos": {
+      "src": "206f4cc40d6744b3",
+      "area": "settings",
+      "machine": false,
+      "needsReview": false,
+      "at": "2026-11-29T06:10:04.445322Z",
+      "approvedAt": "2026-11-29T06:10:04.445322Z"
+    },
+    "settings.legal.privacidad": {
+      "src": "298dfe180a7fba91",
+      "area": "settings",
+      "machine": false,
+      "needsReview": false,
+      "at": "2026-11-29T06:10:04.445322Z",
+      "approvedAt": "2026-11-29T06:10:04.445322Z"
+    },
+    "settings.legal.licencia": {
+      "src": "4ce42e8559d1ee2e",
+      "area": "settings",
+      "machine": false,
+      "needsReview": false,
+      "at": "2026-11-29T06:10:04.445322Z",
+      "approvedAt": "2026-11-29T06:10:04.445322Z"
     }
   },
   "version": 1

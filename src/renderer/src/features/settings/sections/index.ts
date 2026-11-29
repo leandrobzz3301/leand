@@ -18,6 +18,7 @@ import type { ComponentType } from 'react'
 import { t, type MessageKey } from '@core/i18n'
 import { AppearanceSection } from './AppearanceSection'
 import { InfoSection } from './InfoSection/InfoSection'
+import { LegalSection } from './LegalSection/LegalSection'
 import { ExperimentalSection } from './ExperimentalSection/ExperimentalSection'
 import { ShortcutsSection } from './ShortcutsSection/ShortcutsSection'
 import { SystemSection } from './SystemSection'
@@ -66,6 +67,9 @@ const SHORTCUTS_SECTION = section('shortcuts', 'settings.nav.shortcuts', 'keyboa
 /** Versión, actualizaciones y desinstalación del propio shell. */
 const INFO_SECTION = section('info', 'settings.nav.info', 'info', InfoSection)
 
+/** Términos, privacidad y licencia: enlaces a la web de Leand. */
+const LEGAL_SECTION = section('legal', 'settings.nav.legal', 'file', LegalSection)
+
 /** Preferencias experimentales del chrome (sin nada del IDE). */
 const EXPERIMENTAL_SECTION = section('experimental', 'settings.nav.experimental', 'chart', ExperimentalSection)
 
@@ -77,7 +81,8 @@ export const SETTINGS_SECTIONS = [
   APPEARANCE_SECTION,
   SHORTCUTS_SECTION,
   EXPERIMENTAL_SECTION,
-  INFO_SECTION
+  INFO_SECTION,
+  LEGAL_SECTION
 ] as const
 
 /** Ids derivados del registry: cambiar una sección no obliga a tocar nada más. */
