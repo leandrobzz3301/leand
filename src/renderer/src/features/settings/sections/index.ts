@@ -73,11 +73,11 @@ const EXPERIMENTAL_SECTION = section('experimental', 'settings.nav.experimental'
 const SYSTEM_SECTION = section('system', 'settings.nav.system', 'settings', SystemSection)
 
 export const SETTINGS_SECTIONS = [
+  SYSTEM_SECTION,
   APPEARANCE_SECTION,
   SHORTCUTS_SECTION,
-  SYSTEM_SECTION,
-  INFO_SECTION,
-  EXPERIMENTAL_SECTION
+  EXPERIMENTAL_SECTION,
+  INFO_SECTION
 ] as const
 
 /** Ids derivados del registry: cambiar una sección no obliga a tocar nada más. */

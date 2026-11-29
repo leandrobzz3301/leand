@@ -31,8 +31,8 @@ describe('sección Sistema de Ajustes', () => {
     )
     expect(SETTINGS_SECTIONS.map((entry) => entry.id)).toContain('system')
     expect(isSettingsSectionId('system')).toBe(true)
-    // La sección por defecto sigue siendo Apariencia (no se inserts antes).
-    expect(SETTINGS_SECTIONS[0].id).toBe('appearance')
+    // Sistema va arriba del todo y es la sección por defecto.
+    expect(SETTINGS_SECTIONS[0].id).toBe('system')
   })
 
   it('sigue el patrón modular de las otras secciones', () => {
