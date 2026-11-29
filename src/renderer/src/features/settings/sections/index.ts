@@ -17,6 +17,7 @@
 import type { ComponentType } from 'react'
 import { t, type MessageKey } from '@core/i18n'
 import { AppearanceSection } from './AppearanceSection'
+import { InfoSection } from './InfoSection/InfoSection'
 import { ShortcutsSection } from './ShortcutsSection/ShortcutsSection'
 import { SystemSection } from './SystemSection'
 
@@ -61,13 +62,17 @@ const APPEARANCE_SECTION = section(
 )
 const SHORTCUTS_SECTION = section('shortcuts', 'settings.nav.shortcuts', 'keyboard', ShortcutsSection)
 
+/** Versión, actualizaciones y desinstalación del propio shell. */
+const INFO_SECTION = section('info', 'settings.nav.info', 'info', InfoSection)
+
 /** Preferencias del cascarón: idioma y bandeja al cerrar. */
 const SYSTEM_SECTION = section('system', 'settings.nav.system', 'settings', SystemSection)
 
 export const SETTINGS_SECTIONS = [
   APPEARANCE_SECTION,
   SHORTCUTS_SECTION,
-  SYSTEM_SECTION
+  SYSTEM_SECTION,
+  INFO_SECTION
 ] as const
 
 /** Ids derivados del registry: cambiar una sección no obliga a tocar nada más. */

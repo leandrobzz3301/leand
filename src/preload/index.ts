@@ -13,6 +13,14 @@
 
 import { contextBridge, ipcRenderer, type IpcRendererEvent } from 'electron'
 import { I18N_IPC, SHELL_IPC, WINDOW_CONTROLS_IPC, type WindowApi } from '@shared/window-controls'
+import { APP_IPC } from '@shared/app'
+import {
+  UPDATES_IPC,
+  type CheckLatestRequest,
+  type ReleaseInfo,
+  type UpdateCheckResponse,
+  type UpdaterState
+} from '@shared/updates'
 import { SETTINGS_IPC, type SettingsApi } from '@shared/settings'
 import { VAULT_IPC } from '@shared/vault'
 import {
@@ -169,6 +177,29 @@ const api: WindowApi = {
       setTelemetryEnabled: (enabled: boolean) =>
         ipcRenderer.send(EXTENSION_HOST_IPC.telemetry, { enabled })
     }
+  }
+,
+  updates: {
+    getLatest: () => ipcRenderer.invoke(UPDATES_IPC.getLatest) as Promise<UpdateCheckResponse>,
+    checkLatest: (repo?: string) =>
+      ipcRenderer.invoke(UPDATES_IPC.checkLatest, { repo } satisfies CheckLatestRequest) as Promise<UpdateCheckResponse>,
+    updaterState: () => ipcRenderer.invoke(UPDATES_IPC.updaterStateGet) as Promise<UpdaterState>,
+    updaterCheck: () => ipcRenderer.invoke(UPDATES_IPC.updaterCheck) as Promise<UpdaterState>,
+    updaterDownload: () => ipcRenderer.invoke(UPDATES_IPC.updaterDownload) as Promise<UpdaterState>,
+    updaterInstall: () => ipcRenderer.invoke(UPDATES_IPC.updaterInstall) as Promise<void>,
+    onRelease: (listener: (release: ReleaseInfo) => void) => {
+      const handler = (_event: IpcRendererEvent, release: ReleaseInfo): void => listener(release)
+      ipcRenderer.on(UPDATES_IPC.onRelease, handler)
+      return () => ipcRenderer.removeListener(UPDATES_IPC.onRelease, handler)
+    },
+    onUpdaterState: (listener: (state: UpdaterState) => void) => {
+      const handler = (_event: IpcRendererEvent, state: UpdaterState): void => listener(state)
+      ipcRenderer.on(UPDATES_IPC.onUpdaterState, handler)
+      return () => ipcRenderer.removeListener(UPDATES_IPC.onUpdaterState, handler)
+    }
+  },
+  app: {
+    uninstall: () => ipcRenderer.invoke(APP_IPC.uninstall)
   }
 }
 

@@ -18,6 +18,8 @@ import { registerWindowControlsIpc } from './ipc/window-controls'
 import { registerExtensionsIpc } from './ipc/extensions'
 import { registerExtensionFsIpc, setPermissionWorkspaceRoots } from './extensions/permissions'
 import { registerVaultIpc } from './ipc/vault'
+import { registerUpdatesIpc } from './app-updates'
+import { registerUninstallIpc } from './uninstall'
 import {
   registerExtensionHostIpc,
   registerExtensionScheme,
@@ -102,6 +104,8 @@ if (!gotTheLock) {
     registerExtensionFsIpc()
     registerVaultIpc()
     registerExtensionHostIpc()
+    registerUpdatesIpc()
+    registerUninstallIpc()
 
     // Links externos (target=_blank) se abren en el navegador del sistema,
     // nunca en una ventana nueva de Electron.

@@ -9,7 +9,9 @@
  * i18n, controles de ventana, extensiones y el estado del workspace del shell.
  * Así el contrato no puede desincronizarse entre procesos.
  */
+import type { AppApi } from './app'
 import type { ExtensionsApi } from './extensions'
+import type { UpdatesApi } from './updates'
 import type { SettingsApi } from './settings'
 
 export const WINDOW_CONTROLS_IPC = {
@@ -83,6 +85,10 @@ export interface WindowApi {
   windowControls: WindowControlsApi
   /** Extensiones SEF: instalar/listar/tokenize + Extension Host. */
   extensions: ExtensionsApi
+  /** Actualizaciones del shell vía GitHub Releases + electron-updater. */
+  updates: UpdatesApi
+  /** Ciclo de vida de la app: desinstalar del sistema. */
+  app: AppApi
   /** Workspace del shell (roots para el jail de extensiones). */
   shell: ShellApi
   /** Estado persistido DENTRO del vault activo. */

@@ -17,6 +17,14 @@ appId: art.leand.shell
 productName: Leand Shell
 copyright: Copyright © Leand
 
+# Provider del updater: electron-builder escribe `app-update.yml` apuntando
+# a este repo público. El workflow publica con `--publish never`; el binario
+# descarga desde GitHub Releases.
+publish:
+  provider: github
+  owner: leandrobzz3301
+  repo: leand
+
 directories:
   output: release
   buildResources: build-resources

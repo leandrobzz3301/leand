@@ -2431,6 +2431,294 @@
       "needsReview": false,
       "at": "2026-11-29T00:34:45.963577Z",
       "approvedAt": "2026-11-29T00:34:45.963577Z"
+    },
+    "settings.acerca.descripcion": {
+      "src": "f2eb9f17e2a9703a",
+      "area": "settings",
+      "machine": false,
+      "needsReview": false,
+      "at": "2026-11-29T01:50:50.490767Z",
+      "approvedAt": "2026-11-29T01:50:50.490767Z"
+    },
+    "settings.al.dia": {
+      "src": "ad9ea0c9a977ad85",
+      "area": "settings",
+      "machine": false,
+      "needsReview": false,
+      "at": "2026-11-29T01:31:23.669525Z",
+      "approvedAt": "2026-11-29T01:31:23.669525Z"
+    },
+    "settings.build": {
+      "src": "92f2d633f250eeaf",
+      "area": "settings",
+      "machine": false,
+      "needsReview": false,
+      "at": "2026-11-29T01:31:23.669525Z",
+      "approvedAt": "2026-11-29T01:31:23.669525Z"
+    },
+    "settings.buscando": {
+      "src": "82d69149e2c13287",
+      "area": "settings",
+      "machine": false,
+      "needsReview": false,
+      "at": "2026-11-29T01:31:23.669525Z",
+      "approvedAt": "2026-11-29T01:31:23.669525Z"
+    },
+    "settings.buscar.actualizaciones": {
+      "src": "c3551f01ed5565df",
+      "area": "settings",
+      "machine": false,
+      "needsReview": false,
+      "at": "2026-11-29T01:31:23.669525Z",
+      "approvedAt": "2026-11-29T01:31:23.669525Z"
+    },
+    "settings.cancelar": {
+      "src": "bb9dbb406dcbd524",
+      "area": "settings",
+      "machine": false,
+      "needsReview": false,
+      "at": "2026-11-29T01:31:23.669525Z",
+      "approvedAt": "2026-11-29T01:31:23.669525Z"
+    },
+    "settings.creado.por.leand": {
+      "src": "7bd86f6de8c93702",
+      "area": "settings",
+      "machine": false,
+      "needsReview": false,
+      "at": "2026-11-29T01:31:23.669525Z",
+      "approvedAt": "2026-11-29T01:31:23.669525Z"
+    },
+    "settings.descargando.porcentaje": {
+      "src": "c8202f509d621363",
+      "area": "settings",
+      "machine": false,
+      "needsReview": false,
+      "at": "2026-11-29T01:31:23.669525Z",
+      "approvedAt": "2026-11-29T01:31:23.669525Z"
+    },
+    "settings.descargar.v": {
+      "src": "bc4dc1e7223e4ea5",
+      "area": "settings",
+      "machine": false,
+      "needsReview": false,
+      "at": "2026-11-29T01:31:23.669525Z",
+      "approvedAt": "2026-11-29T01:31:23.669525Z"
+    },
+    "settings.desinstalar.confirmar.detalle": {
+      "src": "843fdb892cdd99f6",
+      "area": "settings",
+      "machine": false,
+      "needsReview": false,
+      "at": "2026-11-29T01:31:23.669525Z",
+      "approvedAt": "2026-11-29T01:31:23.669525Z"
+    },
+    "settings.desinstalar.confirmar.titulo": {
+      "src": "0e72291ace9470d1",
+      "area": "settings",
+      "machine": false,
+      "needsReview": false,
+      "at": "2026-11-29T01:31:23.669525Z",
+      "approvedAt": "2026-11-29T01:31:23.669525Z"
+    },
+    "settings.esta.instalacion.no.se.actualiza": {
+      "src": "e6e9d70f37f8fbc0",
+      "area": "settings",
+      "machine": false,
+      "needsReview": false,
+      "at": "2026-11-29T01:31:23.669525Z",
+      "approvedAt": "2026-11-29T01:31:23.669525Z"
+    },
+    "settings.estas.al.dia": {
+      "src": "ee39750419bc9bc0",
+      "area": "settings",
+      "machine": false,
+      "needsReview": false,
+      "at": "2026-11-29T01:31:23.669525Z",
+      "approvedAt": "2026-11-29T01:31:23.669525Z"
+    },
+    "settings.leand.shell": {
+      "src": "ff8d4c539bd73e48",
+      "area": "settings",
+      "machine": false,
+      "needsReview": false,
+      "at": "2026-11-29T01:31:23.669525Z",
+      "approvedAt": "2026-11-29T01:31:23.669525Z"
+    },
+    "settings.lista.para.instalar": {
+      "src": "b6318380374b2c94",
+      "area": "settings",
+      "machine": false,
+      "needsReview": false,
+      "at": "2026-11-29T01:31:23.669525Z",
+      "approvedAt": "2026-11-29T01:31:23.669525Z"
+    },
+    "settings.nav.info": {
+      "src": "26ff89f034fe8a10",
+      "area": "settings",
+      "machine": false,
+      "needsReview": false,
+      "at": "2026-11-29T01:31:23.669525Z",
+      "approvedAt": "2026-11-29T01:31:23.669525Z"
+    },
+    "settings.no.se.pudo.comprobar": {
+      "src": "c0191bccec2220c4",
+      "area": "settings",
+      "machine": false,
+      "needsReview": false,
+      "at": "2026-11-29T01:31:23.669525Z",
+      "approvedAt": "2026-11-29T01:31:23.669525Z"
+    },
+    "settings.nueva.version": {
+      "src": "0d3a1c75251872dc",
+      "area": "settings",
+      "machine": false,
+      "needsReview": false,
+      "at": "2026-11-29T01:31:23.669525Z",
+      "approvedAt": "2026-11-29T01:31:23.669525Z"
+    },
+    "settings.reiniciar.y.actualizar": {
+      "src": "62ac2749f08b0b18",
+      "area": "settings",
+      "machine": false,
+      "needsReview": false,
+      "at": "2026-11-29T01:31:23.669525Z",
+      "approvedAt": "2026-11-29T01:31:23.669525Z"
+    },
+    "settings.ver.mas": {
+      "src": "6044f32c7a20e32e",
+      "area": "settings",
+      "machine": false,
+      "needsReview": false,
+      "at": "2026-11-29T01:31:23.669525Z",
+      "approvedAt": "2026-11-29T01:31:23.669525Z"
+    },
+    "settings.ver.release.v": {
+      "src": "488255fa851511da",
+      "area": "settings",
+      "machine": false,
+      "needsReview": false,
+      "at": "2026-11-29T01:31:23.669525Z",
+      "approvedAt": "2026-11-29T01:31:23.669525Z"
+    },
+    "services.actualizacion.disponible": {
+      "src": "81e17ebcc17b0f55",
+      "area": "services",
+      "machine": false,
+      "needsReview": false,
+      "at": "2026-11-29T01:31:23.669525Z",
+      "approvedAt": "2026-11-29T01:31:23.669525Z"
+    },
+    "services.actualizacion.lista": {
+      "src": "302285b0d0f63b43",
+      "area": "services",
+      "machine": false,
+      "needsReview": false,
+      "at": "2026-11-29T01:31:23.669525Z",
+      "approvedAt": "2026-11-29T01:31:23.669525Z"
+    },
+    "services.actualizar": {
+      "src": "fe5f6628c7b56bf1",
+      "area": "services",
+      "machine": false,
+      "needsReview": false,
+      "at": "2026-11-29T01:31:23.669525Z",
+      "approvedAt": "2026-11-29T01:31:23.669525Z"
+    },
+    "services.esta.instalacion.no.se.actualiza": {
+      "src": "e6e9d70f37f8fbc0",
+      "area": "services",
+      "machine": false,
+      "needsReview": false,
+      "at": "2026-11-29T01:31:23.669525Z",
+      "approvedAt": "2026-11-29T01:31:23.669525Z"
+    },
+    "services.no.se.pudo.descargar": {
+      "src": "473d27a4aecfdb40",
+      "area": "services",
+      "machine": false,
+      "needsReview": false,
+      "at": "2026-11-29T01:31:23.669525Z",
+      "approvedAt": "2026-11-29T01:31:23.669525Z"
+    },
+    "services.reinicia.para.aplicarla": {
+      "src": "ece4eec56be0880e",
+      "area": "services",
+      "machine": false,
+      "needsReview": false,
+      "at": "2026-11-29T01:31:23.669525Z",
+      "approvedAt": "2026-11-29T01:31:23.669525Z"
+    },
+    "services.reiniciar.y.actualizar": {
+      "src": "62ac2749f08b0b18",
+      "area": "services",
+      "machine": false,
+      "needsReview": false,
+      "at": "2026-11-29T01:31:23.669525Z",
+      "approvedAt": "2026-11-29T01:31:23.669525Z"
+    },
+    "services.ver.release": {
+      "src": "402ea9f014294517",
+      "area": "services",
+      "machine": false,
+      "needsReview": false,
+      "at": "2026-11-29T01:31:23.669525Z",
+      "approvedAt": "2026-11-29T01:31:23.669525Z"
+    },
+    "main.desinstalar.ejecuta.manual": {
+      "src": "dce8a186917114ec",
+      "area": "main",
+      "machine": false,
+      "needsReview": false,
+      "at": "2026-11-29T01:31:23.669525Z",
+      "approvedAt": "2026-11-29T01:31:23.669525Z"
+    },
+    "main.desinstalar.no.disponible": {
+      "src": "95c63d4a35234f24",
+      "area": "main",
+      "machine": false,
+      "needsReview": false,
+      "at": "2026-11-29T01:31:23.669525Z",
+      "approvedAt": "2026-11-29T01:31:23.669525Z"
+    },
+    "main.desinstalar.sin.desinstalador": {
+      "src": "91c3c225f1662a1a",
+      "area": "main",
+      "machine": false,
+      "needsReview": false,
+      "at": "2026-11-29T01:31:23.669525Z",
+      "approvedAt": "2026-11-29T01:31:23.669525Z"
+    },
+    "main.la.app.corre.desde.el": {
+      "src": "d8d53daef887590a",
+      "area": "main",
+      "machine": false,
+      "needsReview": false,
+      "at": "2026-11-29T01:31:23.669525Z",
+      "approvedAt": "2026-11-29T01:31:23.669525Z"
+    },
+    "main.release.sin.tag": {
+      "src": "f27cc41e77f3da15",
+      "area": "main",
+      "machine": false,
+      "needsReview": false,
+      "at": "2026-11-29T01:31:23.669525Z",
+      "approvedAt": "2026-11-29T01:31:23.669525Z"
+    },
+    "main.sin.release": {
+      "src": "d41c869ae59ce950",
+      "area": "main",
+      "machine": false,
+      "needsReview": false,
+      "at": "2026-11-29T01:31:23.669525Z",
+      "approvedAt": "2026-11-29T01:31:23.669525Z"
+    },
+    "main.solo.el.appimage.se.actualiza": {
+      "src": "1d9fe7a77c915aae",
+      "area": "main",
+      "machine": false,
+      "needsReview": false,
+      "at": "2026-11-29T01:31:23.669525Z",
+      "approvedAt": "2026-11-29T01:31:23.669525Z"
     }
   },
   "version": 1

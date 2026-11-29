@@ -23,6 +23,7 @@ import { ActivityBar } from '@features/activitybar'
 import { Titlebar } from '@features/titlebar'
 import { VaultGate, VaultGuard } from '@features/vault/VaultGate'
 import { CommandPalette } from '@features/palette/CommandPalette'
+import { UpdatesBridge } from '@features/updates'
 import { OnboardingProvider, OnboardingWizard } from '@features/onboarding'
 import { commandRegistry, type Command } from '@services/commands'
 import { restorePersistedKeymap } from '@services/keybindings'
@@ -115,6 +116,7 @@ export function App() {
           initialSection={settingsSection}
         />
         <CommandPalette />
+        <UpdatesBridge />
         <OnboardingWizard />
       </AppShell>
     </OnboardingProvider>

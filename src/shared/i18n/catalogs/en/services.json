@@ -1,5 +1,9 @@
 {
+  "services.actualizacion.disponible": "Update available",
+  "services.actualizacion.lista": "Update ready",
+  "services.actualizar": "Update",
   "services.error.desconocido": "Unknown error",
+  "services.esta.instalacion.no.se.actualiza": "This installation does not update itself.",
   "services.event.activar": "Activate",
   "services.event.activo": "Event active",
   "services.event.aviso": "An event is available",
@@ -16,6 +20,10 @@
   "services.event.testing.reloj.real": "Event clock: use the real one",
   "services.extension": "Extension",
   "services.no.hay.ningun.panel.abierto": "No open panels to close",
+  "services.no.se.pudo.descargar": "Unable to download",
+  "services.reinicia.para.aplicarla": "Restart to apply it",
+  "services.reiniciar.y.actualizar": "Restart and update",
+  "services.ver.release": "View release",
   "services.vs.code": "VS Code",
   "services.workbench.view.extension.necesita.el": "`workbench.view.extension` requires the container ID"
 }

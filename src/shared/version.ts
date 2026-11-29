@@ -5,7 +5,7 @@
 /**
  * Versionado — utilidades compartidas (main + renderer).
  *
- * El IDE compara su versión contra GitHub Releases del repo del proyecto;
+ * El shell compara su versión contra GitHub Releases del repo del proyecto;
  * las extensiones comparan su manifest.engine contra la versión del app.
  * Semver-lite sin dependencias: major.minor.patch con sufijos ignorados.
  */
@@ -48,7 +48,6 @@ export function isNewerVersion(candidate: string, current: string): boolean {
 /**
  * ¿`version` satisface la constraint de engine?
  * Soporta: '>=X.Y.Z', '>X.Y.Z', 'X.Y.Z' y rangos '>=A || >=B' (OR).
- * El formato del manifest es el mismo que ya usa leand-cli.
  */
 export function satisfiesEngine(version: string, constraint: string | undefined): boolean {
   if (!constraint) return true
@@ -60,10 +59,7 @@ export function satisfiesEngine(version: string, constraint: string | undefined)
     .some((part) => satisfiesPart(v, part.trim()))
 }
 
-function satisfiesPart(
-  v: ParsedVersion,
-  part: string
-): boolean {
+function satisfiesPart(v: ParsedVersion, part: string): boolean {
   const ge = /^>=/.test(part)
   const gt = !ge && /^>/.test(part)
   const target = parseVersion(part.replace(/^>=?/, ''))

@@ -1,4 +1,7 @@
 {
+  "main.desinstalar.ejecuta.manual": "Para desinstalar hace falta permiso de administrador. Ejecuta: sudo dpkg -r leand-shell",
+  "main.desinstalar.no.disponible": "No se puede desinstalar desde la app: esta instalación es de desarrollo o de un formato no soportado.",
+  "main.desinstalar.sin.desinstalador": "No encontré el desinstalador de Leand Shell en el sistema.",
   "main.el.archivo.es.demasiado.grande": "El archivo es demasiado grande.",
   "main.el.sef.esta.vacio": "El .sef está vacío",
   "main.el.sef.no.contiene.manifest": "El .sef no contiene manifest.json",
@@ -9,6 +12,10 @@
   "main.ext.consentimiento.titulo": "Esta extensión ejecuta código",
   "main.ext.sin.permisos": "(sin permisos declarados)",
   "main.instalar.extension": "Instalar extensión",
+  "main.la.app.corre.desde.el": "La app corre desde el código fuente, no se auto-actualiza.",
   "main.leand.extension.sef": "Leand Extension (SEF)",
-  "main.no.hay.ventana.para.atender": "no hay ventana para atender la petición"
+  "main.no.hay.ventana.para.atender": "no hay ventana para atender la petición",
+  "main.release.sin.tag": "release sin tag",
+  "main.sin.release": "sin release",
+  "main.solo.el.appimage.se.actualiza": "Sólo el AppImage se actualiza solo (esta instalación no lo es)."
 }

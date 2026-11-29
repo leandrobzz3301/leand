@@ -1,4 +1,7 @@
 {
+  "main.desinstalar.ejecuta.manual": "Uninstalling needs administrator rights. Run: sudo dpkg -r leand-shell",
+  "main.desinstalar.no.disponible": "Can't uninstall from the app: this is a development build or an unsupported format.",
+  "main.desinstalar.sin.desinstalador": "I couldn't find the Leand Shell uninstaller on the system.",
   "main.el.archivo.es.demasiado.grande": "The file is too large.",
   "main.el.sef.esta.vacio": "The .sef file is empty",
   "main.el.sef.no.contiene.manifest": "The .sef file does not contain a manifest.json file.",
@@ -9,6 +12,10 @@
   "main.ext.consentimiento.titulo": "This extension runs code",
   "main.ext.sin.permisos": "(no declared permissions)",
   "main.instalar.extension": "Install extension",
+  "main.la.app.corre.desde.el": "The app runs from the source code; it does not update automatically.",
   "main.leand.extension.sef": "Leand Extension (SEF)",
-  "main.no.hay.ventana.para.atender": "No window to handle request"
+  "main.no.hay.ventana.para.atender": "No window to handle request",
+  "main.release.sin.tag": "release without a tag",
+  "main.sin.release": "No release",
+  "main.solo.el.appimage.se.actualiza": "Only the AppImage updates automatically (this installation does not)."
 }
