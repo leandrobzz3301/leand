@@ -16,7 +16,9 @@ import {
   activateTheme,
   getActiveThemeId,
   listThemes,
-  subscribeToThemes
+  subscribeToThemes,
+  DEFAULT_THEME_ID,
+  DEFAULT_LIGHT_THEME_ID
 } from '@services/extensions/types/themes/logic'
 
 import { t } from '@core/i18n'
@@ -29,10 +31,6 @@ interface ThemeContextValue {
 }
 
 const ThemeContext = createContext<ThemeContextValue | null>(null)
-
-/** Temas builtin entre los que alterna el toggle claro/oscuro. */
-const DARK_THEME_ID = 'leand-night'
-const LIGHT_THEME_ID = 'leand-day'
 
 /** Tipo ('dark'|'light') del tema activo según el registro de extensiones. */
 function getActiveType(): Theme {
@@ -55,11 +53,11 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   useEffect(() => subscribeToThemes(() => setThemeState(getActiveType())), [])
 
   const setTheme = useCallback((next: Theme): void => {
-    activateTheme(next === 'light' ? LIGHT_THEME_ID : DARK_THEME_ID)
+    activateTheme(next === 'light' ? DEFAULT_LIGHT_THEME_ID : DEFAULT_THEME_ID)
   }, [])
 
   const toggleTheme = useCallback((): void => {
-    activateTheme(getActiveType() === 'light' ? DARK_THEME_ID : LIGHT_THEME_ID)
+    activateTheme(getActiveType() === 'light' ? DEFAULT_THEME_ID : DEFAULT_LIGHT_THEME_ID)
   }, [])
 
   const value = useMemo(
@@ -82,7 +80,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
         title: 'core.tema.oscuro',
         category: 'Apariencia',
         run: () => {
-          activateTheme(DARK_THEME_ID)
+          activateTheme(DEFAULT_THEME_ID)
         }
       }),
       commandRegistry.register({
@@ -90,7 +88,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
         title: 'core.tema.claro',
         category: 'Apariencia',
         run: () => {
-          activateTheme(LIGHT_THEME_ID)
+          activateTheme(DEFAULT_LIGHT_THEME_ID)
         }
       })
     ]

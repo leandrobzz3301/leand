@@ -3,8 +3,8 @@
   "name": "Leand Night",
   "version": "0.1.0",
   "author": "Leand Studio",
-  "description": "Tema oscuro por defecto: negro puro + naranja suave. Se aplica vía el sistema de extensiones (sin CSS base hardcodeado).",
-  "engine": ">=1.0.0",
+  "description": "Tema Leand Night — builtin (contribution themes).",
+  "engine": ">=0.1.0",
   "contributes": {
     "themes": [
       {

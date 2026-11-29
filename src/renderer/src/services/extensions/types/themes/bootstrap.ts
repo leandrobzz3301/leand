@@ -19,11 +19,11 @@ import { webStorage } from '@services/vault/storage'
 import { normalizeThemeDefinition } from './schema'
 import { builtinAnsiDefinition, mergeAnsiFile } from './ansiJson'
 import { loadStoredActive } from './store'
-import { registerTheme, activateTheme, getActiveThemeId, DEFAULT_THEME_ID } from './logic'
+import { registerTheme, activateTheme, getActiveThemeId, DEFAULT_THEME_ID, DEFAULT_LIGHT_THEME_ID } from './logic'
 
 /** Key antigua del ThemeProvider core (pre-sistema de extensiones). */
 const LEGACY_KEY = 'leand-studio-theme'
-const LEGACY_LIGHT_ID = 'leand-day'
+const LEGACY_LIGHT_ID = DEFAULT_LIGHT_THEME_ID
 
 /** JSONs builtin embebidos por Vite. Convención: builtin/themes/<ext-id>/theme.json */
 const builtinThemeFiles = import.meta.glob<{ default: unknown }>(
