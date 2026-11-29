@@ -72,12 +72,12 @@ Features register their actions with the registry:
 import { commandRegistry } from '@services/commands'
 
 const dispose = commandRegistry.register({
-  id: 'layout.toggleChat',        // namespaced id
-  title: 'Toggle chat',
+  id: 'geoda.openPendientes',    // namespaced id
+  title: 'Open Pendientes',
   category: 'Layout',
-  icon: 'chat',
+  icon: 'grid',
   keybinding: 'mod+k',
-  run: () => toggleChat()
+  run: () => openPanelTab('center', 'geoda-pendientes')
 })
 ```
 

@@ -28,11 +28,8 @@ import {
   migrateLegacyStorage
 } from '@services/vault'
 import { bootEvents, registerEventCommands } from '@services/events'
-import { initZoomGuard } from './core/zoomGuard'
 import { installCompactChrome } from '@services/compactChrome'
-
-// Refleja la preferencia persistida de modo compacto ANTES del primer paint.
-installCompactChrome()
+import { initZoomGuard } from './core/zoomGuard'
 
 // Módulos de estilo global (tokens) — se importan aquí, una sola vez.
 // Los colores NO viven en CSS: vienen de los theme.json del sistema
@@ -80,6 +77,10 @@ async function bootstrap(): Promise<void> {
   if (active) installVaultWebStorage()
   await hydrateVaultStorage()
   if (active) await migrateLegacyStorage()
+
+  // Preferencias visuales del cascarón: se leen del vault ya hidratado, antes
+  // del primer paint (mismo punto que tema e idioma).
+  installCompactChrome()
 
   // El layout se hidrata AHORA, con state.json ya disponible. Antes se hacía
   // al importar el módulo y caía en "todos los slots abiertos". La decisión

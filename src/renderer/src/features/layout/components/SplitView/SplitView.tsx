@@ -13,6 +13,7 @@ import {
 } from '@features/tabs'
 import { ProductIcon } from '@services/productIcons/components'
 import { openPanelTab } from '../../actions'
+import { showsSingleTabStrip, subscribeToTabStripSettings } from '@services/tabStripSettings'
 import { SlotBody } from '../PanelLayout/SlotBody'
 import { ResizeHandle } from '../ResizeHandle/ResizeHandle'
 import { flushLayoutPersist } from '../../state/LayoutContext'
@@ -40,6 +41,7 @@ export function SplitView({ slot, onAddTab, actions }: { slot: SlotId; onAddTab?
   useEffect(() => splitTreeStore.subscribe(() => setVersion((v) => v + 1)), [])
   // El modo "tabs acopladas" cambia qué se renderiza (strip vs solo contenido).
   useEffect(() => subscribeToTabsDocked(() => setVersion((v) => v + 1)), [])
+  useEffect(() => subscribeToTabStripSettings(() => setVersion((v) => v + 1)), [])
   void version
 
   const root = splitTreeStore.getRoot(slot)
@@ -116,7 +118,7 @@ function SplitNode({
             también (sus tabs SON terminales y llevan su propio "+").
             Solo la raíz leaf de los slots laterales usa el frame único
             clásico con 1 tab. */}
-        <SlotBody stripId={node.stripId} alwaysStrip={nested || slot === 'center' || slot === 'bottom'} onAddTab={slot === 'bottom' ? onAddTab : undefined} actions={slot === 'center' || slot === 'bottom' ? actions : undefined} hideStrip={hideStrip} />
+        <SlotBody stripId={node.stripId} alwaysStrip={nested || showsSingleTabStrip(slot)} onAddTab={slot === 'bottom' ? onAddTab : undefined} actions={slot === 'center' || slot === 'bottom' ? actions : undefined} hideStrip={hideStrip} />
       </div>
     )
   }

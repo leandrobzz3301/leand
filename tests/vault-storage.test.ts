@@ -90,9 +90,10 @@ describe('storage del vault', () => {
     expect(Object.keys(window.localStorage)).toEqual(['b'])
   })
 
-  it('migra una sola vez el estado legacy sin tocar el registro de vaults', async () => {
+  it('migra el estado legacy sin flag ni residuos, sin tocar el registro de vaults', async () => {
     native.set('geoda-pendientes:doc:tasks/a.json', '[{"text":"ya existía"}]')
     native.set('leand:vault-root', '/home/yo/proyecto')
+    native.set('leand:vault-storage-migrated', '1')
 
     const storage = await import('../src/renderer/src/services/vault/storage')
     storage.installVaultWebStorage()
@@ -101,9 +102,10 @@ describe('storage del vault', () => {
     expect(saved.get('geoda-pendientes:doc:tasks/a.json')).toBe('[{"text":"ya existía"}]')
     expect(native.get('geoda-pendientes:doc:tasks/a.json')).toBeUndefined()
     expect(native.get('leand:vault-root')).toBe('/home/yo/proyecto')
-    expect(native.get('leand:vault-storage-migrated')).toBe('1')
+    // El marker viejo desaparece: no queda deuda de la transición.
+    expect(native.get('leand:vault-storage-migrated')).toBeUndefined()
 
-    // Segunda llamada: no re-migra.
+    // Segunda llamada: no re-migra (idempotente por ausencia de claves).
     saved.clear()
     await storage.migrateLegacyStorage()
     expect(saved.size).toBe(0)

@@ -111,7 +111,6 @@ my-extension/
 ├── themes/<id>.json                         # data by convention
 ├── icons/<id>.json
 ├── productIcons/<id>.json
-├── lsp/
 └── dist/modules.js                          # compiled bundle
 ```
 

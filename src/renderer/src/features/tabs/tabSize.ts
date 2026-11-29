@@ -6,53 +6,26 @@
  * Ancho fijo OPCIONAL para las tabs (todos los strips: centro, laterales,
  * inferior). Desactivado por defecto: cada tab mide su contenido como siempre.
  *
- * Store PURO (sin importar React ni servicios), igual que `dock.ts`: lo consume
- * el `TabStrip` y el panel de Ajustes. Persiste en localStorage y notifica a
- * los suscriptores para que las barras se repinten al cambiar el valor.
+ * Store PURO (sin importar React), igual que `dock.ts`: lo consume el
+ * `TabStrip` y el panel de Ajustes. Lee y escribe bajo demanda con
+ * `lsGet`/`lsSet`, el mismo storage del vault que usa el resto del cascarón,
+ * y notifica a los suscriptores para que las barras se repinten al instante.
  */
 
-const ENABLED_KEY = 'leand:tabs-fixed-width'
-const WIDTH_KEY = 'leand:tabs-fixed-width-px'
-const CENTER_KEY = 'leand:tabs-center-label'
+import { lsGet, lsRemove, lsSet } from '@services/storage'
+
+const ENABLED_KEY = 'tabs-fixed-width'
+const WIDTH_KEY = 'tabs-fixed-width-px'
+const CENTER_KEY = 'tabs-center-label'
 
 /** Rango del ancho configurable (px). */
 export const TAB_WIDTH_MIN = 80
 export const TAB_WIDTH_MAX = 320
 export const TAB_WIDTH_DEFAULT = 140
 
-function readEnabled(): boolean {
-  try {
-    return localStorage.getItem(ENABLED_KEY) === '1'
-  } catch {
-    return false
-  }
-}
-
-function readWidth(): number {
-  try {
-    const raw = Number.parseInt(localStorage.getItem(WIDTH_KEY) ?? '', 10)
-    if (Number.isFinite(raw)) return clamp(raw)
-  } catch {
-    // Sin storage: valor por defecto.
-  }
-  return TAB_WIDTH_DEFAULT
-}
-
 export function clamp(width: number): number {
   return Math.min(TAB_WIDTH_MAX, Math.max(TAB_WIDTH_MIN, Math.round(width)))
 }
-
-function readCentered(): boolean {
-  try {
-    return localStorage.getItem(CENTER_KEY) === '1'
-  } catch {
-    return false
-  }
-}
-
-let enabled = readEnabled()
-let width = readWidth()
-let centered = readCentered()
 
 const listeners = new Set<() => void>()
 
@@ -68,57 +41,48 @@ function emit(): void {
 
 /** ¿Las tabs usan ancho fijo? */
 export function isTabWidthFixed(): boolean {
-  return enabled
+  return lsGet<unknown>(ENABLED_KEY) === true
 }
 
 /** Ancho fijo configurado (px), esté o no activo. */
 export function getTabWidth(): number {
-  return width
+  try {
+    const raw = Number.parseInt(String(lsGet<unknown>(WIDTH_KEY) ?? ''), 10)
+    if (Number.isFinite(raw)) return clamp(raw)
+  } catch {
+    // Sin storage: valor por defecto.
+  }
+  return TAB_WIDTH_DEFAULT
 }
 
 /** Activa/desactiva el modo. Persiste y notifica (idempotente). */
 export function setTabWidthFixed(next: boolean): void {
-  if (enabled === next) return
-  enabled = next
-  try {
-    localStorage.setItem(ENABLED_KEY, next ? '1' : '0')
-  } catch {
-    // Sin storage: solo memoria esta sesión.
-  }
+  if (isTabWidthFixed() === next) return
+  lsSet(ENABLED_KEY, next)
   emit()
 }
 
 /** Fija el ancho (acotado al rango). Persiste y notifica. */
 export function setTabWidth(next: number): void {
   const clamped = clamp(next)
-  if (width === clamped) return
-  width = clamped
-  try {
-    localStorage.setItem(WIDTH_KEY, String(clamped))
-  } catch {
-    // Sin storage: solo memoria esta sesión.
-  }
+  if (getTabWidth() === clamped) return
+  lsSet(WIDTH_KEY, clamped)
   emit()
 }
 
 export function toggleTabWidthFixed(): void {
-  setTabWidthFixed(!enabled)
+  setTabWidthFixed(!isTabWidthFixed())
 }
 
 /** ¿Centrar el texto de la tab cuando hay ancho fijo? */
 export function isTabLabelCentered(): boolean {
-  return centered
+  return lsGet<unknown>(CENTER_KEY) === true
 }
 
 /** Activa/desactiva el centrado del texto (sólo tiene efecto con ancho fijo). */
 export function setTabLabelCentered(next: boolean): void {
-  if (centered === next) return
-  centered = next
-  try {
-    localStorage.setItem(CENTER_KEY, next ? '1' : '0')
-  } catch {
-    // Sin storage: solo memoria esta sesión.
-  }
+  if (isTabLabelCentered() === next) return
+  lsSet(CENTER_KEY, next)
   emit()
 }
 
@@ -129,10 +93,10 @@ export function subscribeToTabWidth(listener: () => void): () => void {
   }
 }
 
-/** Solo tests: resetea el store sin tocar localStorage real. */
+/** Solo tests: resetea las claves sin tocar otros storage. */
 export function _resetTabWidthForTests(): void {
-  enabled = false
-  width = TAB_WIDTH_DEFAULT
-  centered = false
+  lsRemove(ENABLED_KEY)
+  lsRemove(WIDTH_KEY)
+  lsRemove(CENTER_KEY)
   listeners.clear()
 }

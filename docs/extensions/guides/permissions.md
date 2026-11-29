@@ -23,7 +23,6 @@ its manifest, and **even then** the filesystem is jailed. Enforcement runs in th
 | `fs.all` | The whole disk (dangerous; requested explicitly) |
 | `shell.exec` | Run commands on your machine (dangerous) |
 | `network.fetch` | Outgoing HTTP requests |
-| `lsp.use` | Query the LSP runtime |
 
 A permission outside the catalogue makes `sef validate` fail.
 
@@ -94,8 +93,6 @@ semantics by hand; keep the two in sync if either changes.
   sign malware.
 - The absence of `permissions` means **no** disk access through the mediated API
   (deny).
-- `lsp.use` is gated at the point of **using** `ctx.api.lsp`: without the
-  permission, it throws `PermissionError` on the first call.
 
 ## Next steps
 

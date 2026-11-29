@@ -86,6 +86,8 @@
   "settings.tabs.mismo.tamano": "Same-size tabs",
   "settings.tabs.mismo.tamano.ancho": "Tab width in pixels",
   "settings.tabs.mismo.tamano.hint": "Give every tab a fixed width, regardless of the name length.",
+  "settings.tabs.strip.hint": "Click a panel in the diagram to turn its tab strip on or off when there is only one tab.",
+  "settings.tabs.strip.titulo": "Show tab strip when there is only one tab.",
   "settings.ver.mas": "Learn more",
   "settings.ver.release.v": "View release v",
   "settings.volver.arriba": "Back to top"

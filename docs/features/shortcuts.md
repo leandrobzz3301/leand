@@ -20,12 +20,12 @@ Each feature registers its actions:
 import { commandRegistry } from '@services/commands'
 
 const dispose = commandRegistry.register({
-  id: 'layout.toggleChat',        // namespaced id
-  title: 'Toggle chat',
+  id: 'geoda.openPendientes',    // namespaced id
+  title: 'Open Pendientes',
   category: 'Layout',
-  icon: 'chat',
+  icon: 'grid',
   keybinding: 'mod+k',            // optional: registers a real shortcut
-  run: () => toggleChat()
+  run: () => openPanelTab('center', 'geoda-pendientes')
 })
 ```
 
@@ -41,7 +41,7 @@ const dispose = commandRegistry.register({
 import { shortcuts } from '@services/shortcuts'
 
 shortcuts.register({
-  id: 'chat.send',
+  id: 'geoda.newPending',
   combo: 'mod+enter',
   description: 'Send',
   preventDefault: true,

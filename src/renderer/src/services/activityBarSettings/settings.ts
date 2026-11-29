@@ -4,13 +4,14 @@
 
 /**
  * Store de la preferencia experimental de la Activity Bar: desactivar una de
- * las dos barras. Patrón del repo: clave propia + getter/setter/subscribe con
- * normalización.
+ * las dos barras. Misma familia que el resto del shell: se lee y se escribe
+ * bajo demanda con `lsGet`/`lsSet`, sobre el storage del vault activo.
  */
 
+import { lsGet, lsRemove, lsSet } from '@services/storage'
 import type { DisabledActivitySide } from './types'
 
-const DISABLED_KEY = 'leand:activitybar-disabled-side'
+const KEY = 'activitybar-disabled-side'
 
 type Listener = () => void
 const listeners = new Set<Listener>()
@@ -18,17 +19,6 @@ const listeners = new Set<Listener>()
 export function normalizeDisabledSide(raw: unknown): DisabledActivitySide {
   return raw === 'left' || raw === 'right' ? raw : 'none'
 }
-
-function read(): DisabledActivitySide {
-  try {
-    const raw = localStorage.getItem(DISABLED_KEY)
-    return raw === null ? 'none' : normalizeDisabledSide(raw)
-  } catch {
-    return 'none'
-  }
-}
-
-let disabledSide = read()
 
 function emit(): void {
   for (const listener of [...listeners]) {
@@ -41,17 +31,14 @@ function emit(): void {
 }
 
 export function getDisabledActivitySide(): DisabledActivitySide {
-  return disabledSide
+  return normalizeDisabledSide(lsGet<unknown>(KEY))
 }
 
 /** Sólo una barra puede estar desactivada: el valor es un enum, no una lista. */
 export function setDisabledActivitySide(next: DisabledActivitySide): void {
   const value = normalizeDisabledSide(next)
-  if (disabledSide === value) return
-  disabledSide = value
-  try {
-    localStorage.setItem(DISABLED_KEY, value)
-  } catch { /* sin storage: solo memoria */ }
+  if (getDisabledActivitySide() === value) return
+  lsSet(KEY, value)
   emit()
 }
 
@@ -64,6 +51,6 @@ export function subscribeToActivityBarSettings(listener: Listener): () => void {
 
 /** Solo tests. */
 export function _resetActivityBarSettingsForTests(): void {
-  disabledSide = 'none'
+  lsRemove(KEY)
   listeners.clear()
 }

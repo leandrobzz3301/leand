@@ -2,15 +2,14 @@
 title: "Status bar"
 group: features
 order: 160
-summary: "The bottom bar: built-in chips (Problems, Git, LSP, cursor, encoding), the layout toggles, and the extension status-bar items mixed in."
+summary: "The bottom bar: layout toggles, notifications and the status-bar items contributed by extensions."
 ---
 # Status bar
 
 The **status bar** is the strip pinned to the bottom of the window. It is not a
 panel: the app shell mounts it once (`features/statusbar/StatusBar.tsx`) and it
-cannot be moved or closed. It reports the active document, source-control and
-language-server state, opens the [Problems](problems.md) panel, and hosts the
-status-bar items that extensions create with `window.createStatusBarItem`.
+cannot be moved or closed. It hosts the status-bar items that extensions
+create with `window.createStatusBarItem`.
 
 The component receives one prop, `onOpenSettings`, used by the Settings gear.
 
@@ -18,52 +17,14 @@ The component receives one prop, `onOpenSettings`, used by the Settings gear.
 
 Three regions:
 
-- **Left group**: `LspChip`, `ProblemsChip`, `GitChip`, a separator,
-  `CursorPosition`, `EncodingChip`, then `ExtensionItems alignment="left"`.
+- **Left group**: `ExtensionItems alignment="left"`.
 - **Centre**: the floating `SearchBar` command-palette trigger. It is absolutely
   positioned so the left chips do not push it off centre.
 - **Right group**: `ExtensionItems alignment="right"`, `LayoutToggles`, a
   separator, the notifications bell, and the Settings gear.
 
-## The Problems chip
-
-`ProblemsChip` reads `countProblems()` from `@services/lsp/diagnosticsStore`
-and re-renders on `subscribeToDiagnostics`. The same store feeds the Problems
-panel, so the chip and the panel cannot disagree.
-
-`ProblemCounts` has `errors`, `warnings`, `infos` and `total`; `countProblems`
-buckets every diagnostic by severity (`1` error, `2` warning, everything else
-info). When both errors and warnings are zero the chip renders in its `clean`
-state but still shows `0 · 0`, which is a deliberate "nothing to report".
-
-Clicking it toggles the panel, exactly like VS Code:
-
-```ts
-// features/statusbar/components/ProblemsChip/ProblemsChip.tsx
-onClick={() => toggleSlotPanel('bottom', 'problems')}
-```
-
-The tooltip is built as `N errores · N advertencias · N de información`, e.g.
-`3 errores · 1 advertencia · 2 de información`.
-
-## Other built-in chips
-
-- **LSP** (`LspChip`): aggregates `lspStatus()` with `aggregateServerState` and
-  refreshes on `onLspServerEvent`. The dot colour follows the aggregate state
-  (`idle`, `ready`, `starting`, `retrying`, `failed`). Click opens
-  `openSettingsModal('servers')`.
-- **Git** (`GitChip`): hidden when there is no active repo. It triggers
-  `detectRepos(root)` (root read from `leand-studio:root-path`) and subscribes
-  to `subscribeToGit`. A green dot means clean, amber means staged/unstaged/
-  untracked changes; `↑n`/`↓n` show ahead/behind. Click toggles the Git panel.
-- **Cursor** (`CursorPosition`): subscribes to `subscribeToEditorCursor` and
-  `subscribeToEditorFiles`. It is hidden when no file is open, and adds `1` to
-  the 0-based bus coordinates. Shows `Ln —, Col —` when there is no cursor.
-- **Encoding** (`EncodingChip`): reads `getDocumentEncoding(activePath)` and
-  labels built-ins (`UTF-8`, `UTF-8 BOM`, `UTF-16 LE`, …) plus `· CRLF` when the
-  line ending is CRLF. Click opens a picker via `pickOption` to reopen the file
-  with another encoding; the choice is applied with `setDetected` +
-  `reloadFileContent`.
+No product chips are built into the shell. Chips are contributed by extensions
+through `window.createStatusBarItem`.
 
 ## Layout toggles
 
@@ -77,9 +38,8 @@ function toggleSlot(slot: SlotId): void {
 }
 ```
 
-`DEFAULT_PANELS` is `{ left: 'explorer', center: 'welcome', right: 'chat',
-bottom: 'innerta-terminal' }`. State comes from the real layout store
-(`isSlotOpen`), so an open-but-empty slot still reads as active. See
+State comes from the real layout store (`isSlotOpen`), so an open-but-empty
+slot still reads as active. See
 [Layout & panels](layout.md).
 
 ## Left and right actions
@@ -138,6 +98,5 @@ immediately.
 ## Next steps
 
 - [Layout & panels](layout.md) — slots, strips and the panel system.
-- [Problems](problems.md) — the panel the Problems chip opens.
 - [Notifications](notifications.md) — the bell and the notification centre.
 - [Tool dock](tool-dock.md) — the floating dock used inside panels.

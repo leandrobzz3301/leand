@@ -2,7 +2,7 @@
 title: "Notifications"
 group: features
 order: 180
-summary: "The notification centre: notify() with severities, default timeouts, up to three actions, the draining line, history, and the LSP/extension sources."
+summary: "The notification centre: notify() with severities, default timeouts, up to three actions, the draining line, history, and the extension sources."
 ---
 # Notifications
 
@@ -91,20 +91,12 @@ Helper exports: `listNotifications`, `notificationHistory`,
 
 ## What raises notifications
 
-- **LSP** (`features/lsp/LspNotificationsBridge.tsx`): a server entering
-  `failed` raises an `error` in the bottom-right corner with a 12 s timeout and
-  two actions (`Ver servidores`, `Reiniciar`). Repeated identical
-  `serverName:error` pairs are deduped until the server reaches `ready`.
-  `notifyInstallResult` raises a 5 s `success` or an `error` with a
-  `Ver servidores` action.
 - **Extension host** (`services/extensions/hostBridge.ts`): the `notify` invoke
   path turns `vscode.window.show*Message` into `notify()`. Action labels are
   trimmed, capped at three, and force a persistent card; `onClose` resolves the
   extension's promise with no `actionIndex`.
-- **The app itself** uses the same API for everyday feedback — source control
-  success/errors (`services/git/store.ts`), update checks
-  (`services/updates`), editor screenshots, the file close guard, definition
-  lookups, and social file sharing.
+- **The app itself** uses the same API for everyday feedback — update checks
+  (`services/updates`) and install results.
 
 ## Limits
 
@@ -119,7 +111,6 @@ Helper exports: `listNotifications`, `notificationHistory`,
 
 ## Next steps
 
-- [Status bar](status-bar.md) — the bell button and Problems/Git/LSP chips.
-- [Problems](problems.md) — diagnostics that often trigger error cards.
+- [Status bar](status-bar.md) — the bell button and extension chips.
 - [Extensions](../extensions/README.md) — where host notifications come from.
 - [Layout & panels](layout.md) — where the host is mounted.

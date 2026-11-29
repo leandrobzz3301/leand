@@ -46,18 +46,17 @@ dev).
 
 ## The application menu
 
-`MenuBar` (`features/titlebar/components/MenuBar/MenuBar.tsx`) renders four
-dropdown menus plus a Terminal button. Menus are built in code from i18n keys
-(`menu.file`, `menu.edit`, `menu.view`, `menu.help`) and opened with the shared
-`ContextMenu` portal, anchored under the button.
+`MenuBar` (`features/titlebar/components/MenuBar/MenuBar.tsx`) renders a single
+hamburger button opened with the shared `ContextMenu` portal, anchored under the
+button.
 
-| Menu | Items |
+| Item | Action |
 |---|---|
-| File | Open File (`Ctrl+O`), Open Folder (`Ctrl+Shift+O`), Close File (`Ctrl+W`), Close Window (`Alt+F4`) |
-| Edit | Undo (`Ctrl+Z`), Redo (`Ctrl+Y`), Cut (`Ctrl+X`), Copy (`Ctrl+C`), Paste (`Ctrl+V`), Select All (`Ctrl+A`) |
-| View | Light/Dark mode toggle, Chat panel, Chat history, Explorer panel |
-| Help | About (opens `LEAND_WEBSITE`) |
-| — | Terminal (button, opens the `innerta-terminal` panel) |
+| Settings | Opens Ajustes (`onOpenSettings`) |
+| Close Window (`Alt+F4`) | `api.windowControls.close()` |
+
+No product menu exists: commands live in the command palette and the activity
+bars.
 
 ### How menu actions run
 
@@ -66,14 +65,9 @@ menu is a thin UI over feature APIs, not a command-registry front end:
 
 - File → `openFilesViaDialog()`, `openFolderViaDialog()`, `requestCloseFile()`,
   `api.windowControls.close()`.
-- Edit → `performEditorEdit(action)` when focus was not in a text field, else
-  `document.execCommand(...)` (the `DOM_COMMAND` fallback). The focus is sampled
-  on `pointerdown` capture so opening the menu does not steal Copy/Paste from a
-  focused chat/search input.
-- View → `toggleTheme()`, `toggleSlotPanel('right', 'chat')`,
-  `openPanelTab('right', 'chat')` + `toggleHistoryView()` (+
-  `setSkillsViewOpen(false)`), `toggleSlotPanel('left', 'explorer')`.
-- Terminal → `toggleSlotPanel('bottom', 'innerta-terminal')`.
+The shell has no product menus. Window controls and generic commands are the
+only native actions; extensions contribute their own entries through the
+command registry.
 
 Commands registered in `@services/commands` are reachable from the
 [command palette](command-palette.md) and from VS Code compatibility, not from
@@ -90,8 +84,8 @@ Hovering another title while a menu is open switches to it.
 
 The centre is `WidgetContainer`, fed by `TITLEBAR_WIDGET_REGISTRY`
 (`features/titlebar/widgets/registry.ts`). An entry is `{ id, title, order,
-component }` where `component` is a `React.lazy` import. The only built-in
-widget today is `workspaces` (`order: 10`). See [Workspaces](workspaces.md).
+component }` where `component` is a `React.lazy` import. The shell ships no
+built-in widget: widgets are contributed by extensions.
 
 `WidgetContainer` mounts each widget inside a `PanelErrorBoundary` and a
 `Suspense` fallback, so a crashing widget shows only its own fallback. The
@@ -100,18 +94,16 @@ outside the drag region.
 
 ## Limits
 
-- Only File / Edit / View / Help plus Terminal exist; extensions cannot add menu
-  items through this UI.
+- The menu has only Settings and Close Window; extensions cannot add items
+  through this UI.
 - Menu items do not dispatch command ids, so an action that is only registered
   as a command will not appear here automatically.
 - The window buttons belong to the OS overlay; there is no custom React control
   to style beyond `color`/`symbolColor`.
-- No title text or breadcrumb is rendered in the titlebar; the active file is
-  shown by [breadcrumbs](breadcrumbs.md) above the editor.
+- No product title text is rendered in the titlebar.
 
 ## Next steps
 
 - [Command palette](command-palette.md) — where registered commands are run.
 - [Layout & panels](layout.md) — what the View menu toggles.
-- [Workspaces](workspaces.md) — the titlebar widget.
 - [Shortcuts & commands](shortcuts.md) — keybindings and the registry.

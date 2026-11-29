@@ -54,4 +54,4 @@ export {
   tabIconFor,
   tabLabelFor
 } from './actions'
-export { SLOT_IDS } from './persistence'
+export { SLOT_IDS, SLOT_LABEL_KEYS } from './slots'

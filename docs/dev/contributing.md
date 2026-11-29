@@ -62,12 +62,11 @@ type error.
 
 ```bash
 npm test                              # whole suite
-npx vitest run tests/chat-loop.test.ts # one file
+npx vitest run tests/settings-system.test.ts # one file
 ```
 
 The suite uses Vitest with per-area files under `tests/` and helpers in
-`tests/helpers/` (including a mock LSP server, `helpers/mock-lsp-server.mjs`).
-The LSP suite is documented in [LSP system tests](../lsp/testing.md).
+`tests/helpers/`.
 
 ## Translations (i18n)
 
@@ -96,8 +95,7 @@ Translation uses DeepL by default (set `DEEPL_API_KEY` in `.env`; copy from
 ## Docs
 
 Docs are Markdown with front-matter (`title`, `group`, `order`, `summary`).
-Groups: `start`, `chat`, `editor`, `features`, `extensions`, `lsp`, `dev`,
-`changelog`.
+Groups: `start`, `features`, `extensions`, `dev`, `changelog`.
 
 ```bash
 npm run docs:check   # front-matter present + every relative .md link resolves
@@ -113,7 +111,7 @@ on tags and on docs changes to `master`.
 
 Observed in `git log`: a **short, lowercase, one-line** subject, usually a
 Conventional Commit prefix with a scope — `feat(layout):`, `fix(sef):`,
-`docs(changelog):`, `refactor(editor):`, `perf(startup):`, `test(i18n):`,
+`docs(changelog):`, `refactor(layout):`, `perf(startup):`, `test(i18n):`,
 `chore(plans):` — and bare version numbers for release commits (`0.1.3`).
 `VERSIONING.md` states: "Commit de laburo: 1 línea libre, corta, minúscula."
 
@@ -125,7 +123,7 @@ npm run up               # bump + commit + tag vX.Y.Z + push
 npm run up -- --no-push  # do everything except push
 ```
 
-Pushing the tag triggers the release workflow (see [Updates](../updates.md)).
+Pushing the tag triggers the release workflow.
 
 ## CI
 
@@ -138,7 +136,7 @@ requests, in two jobs:
   warning) and **build**.
 - **`windows` (`windows-latest`)** — the same install, **typecheck** and the full
   suite. Windows is a shipped target and much of the suite touches the real
-  filesystem (atomic installs, accounts, LSP child processes), so a win32-only
+  filesystem (atomic installs, extension host processes), so a win32-only
   failure no longer passes review.
 
 The release workflow additionally `npm rebuild node-pty`, runs the suite on both
@@ -152,8 +150,8 @@ blocking with `--check --strict`.
 - In CI the i18n check is a **warning**, not a failure; only a release is
   strict.
 - **CI runs the suite on both Linux and Windows.** A few suites skip themselves
-  when the host lacks a tool or artifact — `terminal-font-stack` without
-  `fc-match`, `tree-sitter-tokenizer` without the built parser — and
+  when the host lacks a tool or artifact — `tree-sitter-tokenizer` without the
+  built parser — and
   `binaries.test.ts` is POSIX-only (`it.skipIf(win32)`). The files declare their
   own skip conditions, so a green run is not automatically full coverage.
 - The docs build imports `react-dom/server`, so building the docs bundle needs
@@ -162,7 +160,5 @@ blocking with `--check --strict`.
 
 ## Next steps
 
-- [Install](../getting-started/install.md) — releases and building from source.
 - [Project structure](../getting-started/project-structure.md) — where code lives.
 - [SEF CLI](../extensions/reference/cli.md) — `sef create/build/pack/validate`.
-- [LSP system tests](../lsp/testing.md) — the mock server and coverage.

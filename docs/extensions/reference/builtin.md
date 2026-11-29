@@ -65,16 +65,14 @@ The paths are **relative to the package folder**
 - Disabling a builtin skips it on boot; `registerBuiltinExtensionById(id)`
   re-registers it live (that is what the Settings toggle does).
 - To **hide** it from Settings without disabling it, set `"hidden": true` in the
-  manifest (that is how the languages pack, `langs/manifest.json`, ships).
+  manifest.
 
 ## Builtins that already exist
 
 | Builtin | Type | Adds |
 |---|---|---|
-| `innerta-terminal` | panels | the native terminal panel |
 | `material-icon-theme` | fileIcons | the default file icon theme |
-| `themes/*` | themes | ~100 color themes (a few carry extra chrome: `opencode-ai` sets `radius: "rect"`, `vscode-dark-modern` and `discord` set reduced/bigger corners, and many set their own UI `fonts`) |
-| `langs` (outside `builtin/`, in `langs/`) | languages | the tree-sitter grammar pack (exposed as one more extension, with `hidden`) |
+| `themes/*` | themes | the color themes shipped with the shell (some set radius and UI fonts) |
 
 ## Builtin vs. `.sef`
 
@@ -90,4 +88,4 @@ The paths are **relative to the package folder**
 
 - [Packaging](../guides/packaging.md) — for the ones that do get installed.
 - [Contributes](contributes.md) — the kinds it can contribute.
-- [Extension API](api.md) — what a handler receives (`fs`, `lsp`, `tooltips`, `notifications`, `radius`).
+- [Extension API](api.md) — what a handler receives (`fs`, `tooltips`, `notifications`, `radius`).

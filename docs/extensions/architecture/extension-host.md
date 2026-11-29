@@ -93,26 +93,13 @@ how to do:
   (`runVSCodeCommand`) and, if nobody has them, through the real IDE registry.
 - `editor/open` — opens a file in the editor.
 
-And it reflects the host events: `context/key` (`when` keys), `status/item`,
-`diagnostics/change` (to the same store as the LSP), `decorations/set`
-(underlines), `panel/open|update|close`, and `exit` (cleans items, panels,
-diagnostics and decorations for that extension).
+And it reflects host events: `context/key` (`when` keys), `status/item`,
+`diagnostics/change` and `decorations/set` (VS Code compatibility signals),
+`panel/open|update|close`, and `exit`.
 
-## Editor documents
-
-`documents.ts` (renderer) synchronizes the editor with the host: `open`, `change`
-(full text, with a 120 ms debounce), `save`, `close`, `active` + selection. It is
-the source of `workspace.textDocuments`. The main keeps a snapshot and seeds it
-into any host that starts later, so an extension sees the documents from
-`activate`.
-
-## Language providers
-
-A language server can live in two places: in the `LspManager` (system server,
-config in `.leand/lsp.json`) or **inside the host** (the extension started it
-with `vscode-languageclient`, or provides the provider without a server).
-`providerBridge.ts` is the bridge: the LSP IPC asks there and **adds** the hosts'
-answers, without the `LspManager` knowing they exist.
+The shell has no editor or language-server runtime. Those APIs are compatibility
+shims: an extension that needs a document model or language tooling implements
+it inside its own host and renders it in its own panel.
 
 ## Storage and state
 

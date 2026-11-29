@@ -159,32 +159,39 @@ export async function hydrateVaultStorage(): Promise<void> {
   emit()
 }
 
-/** Flag de registro: la migración legacy se hace una sola vez por perfil. */
-const MIGRATION_FLAG = 'leand:vault-storage-migrated'
-
 /**
  * Pasa al vault el estado que las versiones anteriores dejaron en localStorage
  * (documentos de Geoda · Pendientes/Notas/Rutina, tema, layout, …). El registro
  * de vaults NO se toca: es lo único que sigue viviendo en la Web Storage nativa.
+ *
+ * Idempotente SIN flag: una vez copiadas, no quedan claves legacy. El marker
+ * viejo se elimina acá para no dejar basura de la transición en el perfil.
  */
 export async function migrateLegacyStorage(): Promise<void> {
   if (!bridge) return
   const native = getNativeStorage()
-  if (!native || native.getItem(MIGRATION_FLAG) === '1') return
+  if (!native) return
 
   const keys: string[] = []
   for (let i = 0; i < native.length; i += 1) {
     const key = native.key(i)
     if (key) keys.push(key)
   }
+  let moved = 0
   for (const key of keys) {
-    if (key.startsWith('leand:vault') || key === MIGRATION_FLAG) continue
+    if (key === 'leand:vault-storage-migrated') {
+      native.removeItem(key)
+      continue
+    }
+    if (key.startsWith('leand:vault')) continue
     const value = native.getItem(key)
-    if (value !== null) webStorage.setItem(key, value)
+    if (value !== null) {
+      webStorage.setItem(key, value)
+      moved += 1
+    }
     native.removeItem(key)
   }
-  native.setItem(MIGRATION_FLAG, '1')
-  await flushVaultStorage()
+  if (moved > 0) await flushVaultStorage()
 }
 
 /** Espera a que todas las escrituras pendientes lleguen al disco. */

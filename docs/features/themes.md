@@ -10,7 +10,7 @@ Appearance is **three independent systems**, each with its own registry and acti
 selection:
 
 1. **Color themes** — the app's colors (`--color-*` tokens).
-2. **File icons** — the icons in the explorer and tabs.
+2. **File icons** — the icons in tabs and panels.
 3. **Product/UI icons** — the icons in buttons, tabs and chevrons.
 
 ## Color themes
@@ -48,7 +48,7 @@ setActiveFileIconTheme('material-icon-theme')
 ```
 
 - The default is **Material Icon Theme** (MIT), shipped as a builtin.
-- Consumers: the **explorer** (declarative hook) and **tabs/layout** (imperative
+- Consumers: **tabs/layout** (imperative
   `getFileIconUrl`); both follow the active theme.
 - Theme JSON uses **data-URI** icon definitions; see
   [Icons](../extensions/guides/icons.md).
@@ -80,8 +80,6 @@ and re-applied on startup; changing one re-renders the consumers through their
 
 - No per-scope color overrides at runtime (that is what the theme JSON is for).
 - Product-icon themes only support **font** glyphs (no SVG per id).
-- Themes do not carry `fontStyle` for syntax scopes to the engine yet (see
-  [Languages](../editor/languages.md) limits).
 
 ## Next steps
 

@@ -56,4 +56,3 @@ be quit.
 
 - [Panels & features](README.md) — the other areas.
 - [Extensions](../extensions/README.md) — the Extensions section in depth.
-- [Modes and permissions](../chat/permissions.md) — the Permissions section in depth.

@@ -15,11 +15,10 @@ at `./out/main/index.js`.
 
 | Path | What lives there |
 |---|---|
-| `src/main` | Electron main process: FS, LSP, extensions, LLM, updates |
+| `src/main` | Electron main process: shell IPC, filesystem jail, extensions, vault, updates |
 | `src/preload` | `contextBridge` surface exposed to the renderer |
 | `src/renderer` | UI (React) and the bridges into the engine |
 | `src/shared` | Contracts and pure logic shared by main and renderer |
-| `langs/` | Language pack: one folder per language + `index.json`, `manifest.json` |
 | `tools/` | CLIs: docs, i18n, SEF, grammar, bump, perf, pack audit |
 | `tests/` | Vitest suite |
 | `docs/` | Documentation and changelog (`docs/backend/*.sql` is not published) |
@@ -36,7 +35,7 @@ three tsconfigs (see below).
 ### `src/main`
 
 The Node/Electron side. Grouped by domain: `ipc/` (the handlers behind
-`services/api`), `lsp/`, `extensions/` (including `host/` and `treeSitter/`),
+`services/api`), `extensions/` (including `host/` and `treeSitter/`),
 `llm/`, `models-dev/`, `search/`, `account/`, `social/`, `web/`, `windows/`,
 `encodings/`, `fonts/`, `images/`, `perf/`, `leand/`. Entry point:
 `src/main/index.ts`. Auto-update lives in `app-updates.ts` and
@@ -69,7 +68,7 @@ This is the layering the code follows:
   panel, modal or widget. They may import services, `core`, `components` and
   `@shared`.
 - **`services/*`** — framework-agnostic **state and integration**. Singletons
-  and stores with no JSX (LSP client state, extension registry, command
+  and stores with no JSX (extension registry, command
   registry, storage, providers). They exist so non-React subsystems (commands,
   extensions, the agent) can read/write state. Example: providers expose both a
   React context (`state/`) and a plain module (`features/providers/settings.ts`)
@@ -77,7 +76,7 @@ This is the layering the code follows:
 - **`core/*`** — primitives used across features and services: theme provider
   and tokens, i18n runtime, perf marks, feedback, the page-zoom guard.
 - **`src/shared/*`** — **contracts** compiled into both processes: `fs.ts`,
-  `lsp.ts`, `git.ts`, `permissions.ts`, `llm.ts`, `terminal.ts`, `updates.ts`,
+  `permissions.ts`, `updates.ts`,
   `i18n/`, `syntax/`, `compatibility/`, `extensionHost/protocol.ts`. No React and
   no Electron imports here.
 
@@ -115,7 +114,7 @@ The node config only defines `@shared/*`.
 
 ## Next steps
 
-- [Install](install.md) — run from a release or from source.
+- [Install](../README.md) — run from a release or from source.
 - [Contributing](../dev/contributing.md) — scripts, tests, i18n and docs.
 - [How it works](../extensions/architecture/overview.md) — boot and the
   extension registry.

@@ -90,7 +90,7 @@ sef pack ./my-extension --key ./keys/sef-signing.key
 
 - **Validates first**; if there are errors, it does not pack.
 - Zips the manifest + `dist/` + the data folders (`themes/`, `icons/`,
-  `productIcons/`, `lsp/`, `events/`) into `<packageRoot>.sef` (the `.sef` lands
+  `productIcons/`, `events/`) into `<packageRoot>.sef` (the `.sef` lands
   **next to** the package folder).
 
 ## `validate`
@@ -107,7 +107,7 @@ Rules it checks (mirroring the core's):
 - `engine` (if present) is a string.
 - `runtime` (if present) is `{ entry: string }`.
 - `permissions` (if present) belong to the catalogue: `fs.read`, `fs.write`,
-  `fs.all`, `shell.exec`, `network.fetch`, `lsp.use`.
+  `fs.all`, `shell.exec`, `network.fetch`.
 - `contributes` exists and **every key is a known kind**.
 - Every referenced **code** path exists in the source package.
 - Themes/icons without `path` have their conventional file (`themes/<id>.json`,
@@ -125,7 +125,6 @@ my-extension/
 ├── icons/<id>.json
 ├── productIcons/<id>.json
 ├── events/<id>.json         # event scenes (contributes.events → path)
-├── lsp/                     # language server data (optional)
 └── dist/
     └── modules.js           # compiled bundle (the entry)
 ```

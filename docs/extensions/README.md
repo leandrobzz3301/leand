@@ -20,15 +20,14 @@ There are **two sources** for the same contract:
 
 Leand's own installable extensions — the first-party catalogue, as opposed to
 anyone's — live in
-[`Leand-Team/extensions`](https://github.com/Leand-Team/extensions); see
-[Official extensions](guides/official-extensions.md).
+[`Leand-Team/extensions`](https://github.com/Leand-Team/extensions).
 
 And **two kinds** depending on whether it runs code:
 
 | | **Declarative SEF** | **SEF with code** |
 |---|---|---|
 | Where the UI comes from | the package bundle (React) | the **Extension Host**: the extension runs in its own process and serves content over IPC |
-| Contribution kinds | `panels`, `activityBar`, `centerTabs`, `themes`, `fileIcons`, `productIcons`, `languages`, `lspServers`, `encodings`, `fileHandlers`, `notifications`, `events`, `tools`, `skills`, `keybindings` | `views` (+ `runtime` in the manifest) |
+| Contribution kinds | `panels`, `activityBar`, `centerTabs`, `themes`, `fileIcons`, `productIcons`, `tokens`, `notifications`, `overlays`, `events`, `keybindings` | `views` (+ `runtime` in the manifest) |
 | Needs Node? | no | yes |
 
 The declarative kind **does not run your code**. The kind with code **does**, so
@@ -72,11 +71,8 @@ manifest.json                     ← the source of truth (declarative)
 contributes:
   panels / activityBar / centerTabs   → React UI from the package itself
   views (+ runtime)                   → UI served by the Extension Host (code)
-  themes / fileIcons / productIcons   → themes (data JSON)
-  languages / lspServers              → language support and language servers
-  events                              → timed visual/audio experiences
-  tools / skills                      → AI (tools and workflows)
-  fileHandlers / encodings            → file formats and text encodings
+  themes / fileIcons / productIcons / tokens → themes and design tokens (data)
+  notifications / overlays / events   → UI surfaces and timed experiences
         │
         ▼
   loader/resolve.ts  ──►  ExtensionTypeRegistry  ──►  ExtensionRegistry

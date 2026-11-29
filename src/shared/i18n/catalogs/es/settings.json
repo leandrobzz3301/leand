@@ -86,6 +86,8 @@
   "settings.tabs.mismo.tamano": "Tabs del mismo tamaño",
   "settings.tabs.mismo.tamano.ancho": "Ancho de las tabs en píxeles",
   "settings.tabs.mismo.tamano.hint": "Da a todas las tabs un ancho fijo, sin importar el largo del nombre.",
+  "settings.tabs.strip.hint": "Tocá un panel del dibujo para activar o desactivar su barra de tabs cuando solo hay una tab.",
+  "settings.tabs.strip.titulo": "Mostrar la barra de tabs cuando hay una sola tab.",
   "settings.ver.mas": "Ver más",
   "settings.ver.release.v": "Ver release v",
   "settings.volver.arriba": "Volver arriba"

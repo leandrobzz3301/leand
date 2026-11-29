@@ -25,6 +25,13 @@ import {
   subscribeToCompactChrome
 } from '@services/compactChrome'
 import {
+  setSingleTabStrip,
+  showsSingleTabStrip,
+  STRIP_SLOTS,
+  subscribeToTabStripSettings,
+  type StripSlot
+} from '@services/tabStripSettings'
+import {
   clampTabWidth,
   getTabWidth,
   isTabLabelCentered,
@@ -37,6 +44,7 @@ import {
   TAB_WIDTH_MIN
 } from '@features/tabs'
 import { t } from '@core/i18n'
+import { LayoutMini } from './components/LayoutMini'
 import styles from './ExperimentalSection.module.css'
 
 export function ExperimentalSection(): JSX.Element {
@@ -48,6 +56,11 @@ export function ExperimentalSection(): JSX.Element {
   const [centerLabel, setCenterLabel] = useState<boolean>(() => isTabLabelCentered())
   // El slider conserva el ancho configurado: la manija muestra el valor real.
   const [sliderValue, setSliderValue] = useState<number>(() => getTabWidth())
+  const [singleStrips, setSingleStrips] = useState<Record<StripSlot, boolean>>(() =>
+    Object.fromEntries(
+      STRIP_SLOTS.map((slot) => [slot, showsSingleTabStrip(slot)])
+    ) as Record<StripSlot, boolean>
+  )
   const [menu, setMenu] = useState<{
     x: number
     y: number
@@ -68,6 +81,18 @@ export function ExperimentalSection(): JSX.Element {
     () =>
       subscribeToActivityBarSettings(() => {
         setDisabledSide(getDisabledActivitySide())
+      }),
+    []
+  )
+
+  useEffect(
+    () =>
+      subscribeToTabStripSettings(() => {
+        setSingleStrips(
+          Object.fromEntries(
+            STRIP_SLOTS.map((slot) => [slot, showsSingleTabStrip(slot)])
+          ) as Record<StripSlot, boolean>
+        )
       }),
     []
   )
@@ -214,6 +239,20 @@ export function ExperimentalSection(): JSX.Element {
             setCenterLabel(next)
           }}
           label={t('settings.tabs.centrar.texto')}
+        />
+      </div>
+
+      <div className={styles.row}>
+        <div className={styles.rowText}>
+          <span className={styles.rowTitle}>{t('settings.tabs.strip.titulo')}</span>
+          <span className={styles.rowHint}>{t('settings.tabs.strip.hint')}</span>
+        </div>
+        <LayoutMini
+          values={singleStrips}
+          onToggle={(slot, next) => {
+            setSingleTabStrip(slot, next)
+            setSingleStrips((current) => ({ ...current, [slot]: next }))
+          }}
         />
       </div>
 

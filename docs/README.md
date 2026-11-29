@@ -16,23 +16,23 @@ and the list of changes.
 | Doc | What it covers |
 |---|---|
 | [Shell contract](shell/contract.md) | What the shell offers and what it deliberately does not |
-| [Your first extension](../extensions/getting-started/your-first-extension.md) | Build a `.sef` that contributes a panel |
-| [Panels](../extensions/guides/panels.md) | `contributes.panels` |
-| [Activity bar](../extensions/guides/activity-bar.md) | `contributes.activityBar` |
-| [Views](../extensions/guides/views.md) | Webviews and trees |
-| [Events](../extensions/guides/events.md) | The generic event bus |
-| [Permissions](../extensions/guides/permissions.md) | Deny-by-default jail |
+| [Your first extension](extensions/getting-started/your-first-extension.md) | Build a `.sef` that contributes a panel |
+| [Panels](extensions/guides/panels.md) | `contributes.panels` |
+| [Activity bar](extensions/guides/activity-bar.md) | `contributes.activityBar` |
+| [Views](extensions/guides/views.md) | Webviews and trees |
+| [Events](extensions/guides/events.md) | The generic event bus |
+| [Permissions](extensions/guides/permissions.md) | Deny-by-default jail |
 
 ## Reference
 
 | Doc | What it covers |
 |---|---|
-| [Manifest](../extensions/reference/manifest.md) | SEF manifest fields |
-| [Contributions](../extensions/reference/contributes.md) | All supported `contributes` kinds |
-| [API](../extensions/reference/api.md) | `ctx.api` — the shell primitives |
-| [Builtin extensions](../extensions/reference/builtin.md) | Bundled themes and icons |
-| [CLI](../extensions/reference/cli.md) | `sef create/build/pack/validate` |
-| [Extension Host](../extensions/architecture/extension-host.md) | Process model and RPC |
+| [Manifest](extensions/reference/manifest.md) | SEF manifest fields |
+| [Contributions](extensions/reference/contributes.md) | All supported `contributes` kinds |
+| [API](extensions/reference/api.md) | `ctx.api` — the shell primitives |
+| [Builtin extensions](extensions/reference/builtin.md) | Bundled themes and icons |
+| [CLI](extensions/reference/cli.md) | `sef create/build/pack/validate` |
+| [Extension Host](extensions/architecture/extension-host.md) | Process model and RPC |
 
 ## Development
 
@@ -48,8 +48,8 @@ and the list of changes.
 
 | Doc | What it covers |
 |---|---|
-| [Layout](../features/layout.md) | Slots, splits, tabs and panels |
-| [Notifications](../features/notifications.md) | Global notification registry |
-| [Themes](../features/themes.md) | Theme contributions |
-| [Shortcuts](../features/shortcuts.md) | Keybindings |
-| [ToolDock](../features/tool-dock.md) | Host-scoped dock items |
+| [Layout](features/layout.md) | Slots, splits, tabs and panels |
+| [Notifications](features/notifications.md) | Global notification registry |
+| [Themes](features/themes.md) | Theme contributions |
+| [Shortcuts](features/shortcuts.md) | Keybindings |
+| [ToolDock](features/tool-dock.md) | Host-scoped dock items |

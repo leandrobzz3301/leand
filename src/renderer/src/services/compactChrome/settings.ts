@@ -7,48 +7,22 @@
  * sola línea de 1px como VS Code, en TODO el chrome a la vez (paneles,
  * titlebar, statusbar y activity bars). El layout por defecto NO se toca.
  *
- * El estado se publica como `data-compact-chrome` en <html> para que el CSS
- * global pueda aplicar los overrides sin tocar los class names de CSS modules.
+ * Igual que el resto de preferencias del cascarón, el estado se lee y se
+ * escribe bajo demanda con `lsGet`/`lsSet`: el backing es el vault activo, no
+ * un localStorage propio. El estado se publica en <html> con
+ * `data-compact-chrome` / `data-extra-borders` para que el CSS global aplique
+ * los overrides sin tocar los class names de CSS modules.
  */
 
-const KEY = 'leand:compact-chrome'
+import { lsGet, lsRemove, lsSet } from '@services/storage'
+
+const KEY = 'compact-chrome'
+const EXTRA_KEY = 'compact-extra-borders'
 const ATTR = 'data-compact-chrome'
-/** "Bordes extra": línea visible hacia activity bars, titlebar y statusbar. */
-const EXTRA_KEY = 'leand:compact-extra-borders'
 const EXTRA_ATTR = 'data-extra-borders'
 
 type Listener = () => void
 const listeners = new Set<Listener>()
-
-function read(): boolean {
-  try {
-    return localStorage.getItem(KEY) === '1'
-  } catch {
-    return false
-  }
-}
-
-let enabled = read()
-let extraBorders = readExtra()
-
-function readExtra(): boolean {
-  try {
-    return localStorage.getItem(EXTRA_KEY) === '1'
-  } catch {
-    return false
-  }
-}
-
-function applyAttribute(): void {
-  if (typeof document === 'undefined') return
-  const html = document.documentElement
-  if (enabled) html.setAttribute(ATTR, '')
-  else html.removeAttribute(ATTR)
-  // El CSS exige AMBOS atributos: los bordes extra sólo tienen efecto en modo
-  // compacto, pero se guardan aparte para no perder la preferencia.
-  if (extraBorders) html.setAttribute(EXTRA_ATTR, '')
-  else html.removeAttribute(EXTRA_ATTR)
-}
 
 function emit(): void {
   for (const listener of [...listeners]) {
@@ -61,31 +35,36 @@ function emit(): void {
 }
 
 export function isCompactChromeEnabled(): boolean {
-  return enabled
+  return lsGet<unknown>(KEY) === true
 }
 
 export function setCompactChromeEnabled(next: boolean): void {
-  if (enabled === next) return
-  enabled = next
-  try {
-    localStorage.setItem(KEY, next ? '1' : '0')
-  } catch { /* sin storage: solo memoria */ }
+  if (isCompactChromeEnabled() === next) return
+  lsSet(KEY, next)
   applyAttribute()
   emit()
 }
 
 export function isExtraBordersEnabled(): boolean {
-  return extraBorders
+  return lsGet<unknown>(EXTRA_KEY) === true
 }
 
 export function setExtraBordersEnabled(next: boolean): void {
-  if (extraBorders === next) return
-  extraBorders = next
-  try {
-    localStorage.setItem(EXTRA_KEY, next ? '1' : '0')
-  } catch { /* sin storage: solo memoria */ }
+  if (isExtraBordersEnabled() === next) return
+  lsSet(EXTRA_KEY, next)
   applyAttribute()
   emit()
+}
+
+function applyAttribute(): void {
+  if (typeof document === 'undefined') return
+  const html = document.documentElement
+  // El CSS exige AMBOS atributos: los bordes extra sólo tienen efecto en modo
+  // compacto, pero se guardan aparte para no perder la preferencia.
+  if (isCompactChromeEnabled()) html.setAttribute(ATTR, '')
+  else html.removeAttribute(ATTR)
+  if (isExtraBordersEnabled()) html.setAttribute(EXTRA_ATTR, '')
+  else html.removeAttribute(EXTRA_ATTR)
 }
 
 export function subscribeToCompactChrome(listener: Listener): () => void {
@@ -95,7 +74,7 @@ export function subscribeToCompactChrome(listener: Listener): () => void {
   }
 }
 
-/** Se llama una vez al arrancar para reflejar la preferencia persistida. */
+/** Se llama después de hidratar el vault, antes del primer paint. */
 export function installCompactChrome(): () => void {
   applyAttribute()
   return () => {
@@ -108,8 +87,8 @@ export function installCompactChrome(): () => void {
 
 /** Solo tests. */
 export function _resetCompactChromeForTests(): void {
-  enabled = false
-  extraBorders = false
+  lsRemove(KEY)
+  lsRemove(EXTRA_KEY)
   listeners.clear()
   if (typeof document !== 'undefined') {
     document.documentElement.removeAttribute(ATTR)

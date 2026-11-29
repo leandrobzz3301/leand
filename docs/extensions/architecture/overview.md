@@ -50,7 +50,7 @@ manifest → registerManifest
 
 `ctx` (`ExtensionTypeContext`) gives the handler: `extensionId`, `isBuiltin`,
 `extensionPath` (on-disk root, only for `.sef`), `resolver` (components/icons),
-`readFile` (package data) and `api` (the `ExtensionApi`: fs, lsp, tooltips,
+`readFile` (package data) and `api` (the `ExtensionApi`: fs, tooltips,
 notifications).
 
 Adding a new kind = create `types/<kind>/{schema,api,logic,store}.ts` + **one
@@ -73,12 +73,11 @@ services/extensions/
 ├── enabled.ts               # per-extension on/off (persisted)
 ├── hostBridge.ts            # renderer ↔ Extension Host bridge (what the UI serves)
 ├── documents.ts             # textDocuments: editor files → host
-├── extensionApi.ts          # ctx.api of the handlers (fs, lsp, tooltips, notifications)
+├── extensionApi.ts          # ctx.api of the handlers (fs, tooltips, notifications)
 ├── statusBar.ts             # extension status-bar items
 ├── webviewPanels.ts         # webview panels as center tabs
 ├── when.ts                  # `when` clause evaluator
 ├── vscodeCommands.ts        # VS Code builtin commands (UI side)
-├── dynamicSyntax.ts         # per-file dynamic syntax (outline/folds/…)
 ├── extensionDirs.ts         # on-disk directory of each .sef
 ├── loader/
 │   ├── resolve.ts           # manifest → contributions (GENERIC)

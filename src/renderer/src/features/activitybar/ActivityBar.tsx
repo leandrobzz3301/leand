@@ -105,7 +105,11 @@ export function ActivityBar({ side }: { side: ActivityBarSide }): JSX.Element | 
     >
       {buttons.map((button) => {
         // El panel sigue al botón: si se mudó de barra, abre en ese slot.
-        const active = slots[side] === button.panelId
+        // El slot lo decide `target` del botón (el manifest de la extensión).
+        // Si una barra está desactivada y sus botones se mudaron, manda la
+        // barra visible, igual que en el upstream.
+        const targetSlot = merged ? side : button.target
+        const active = slots[targetSlot] === button.panelId
         const isGhost = ghost?.id === button.id
         const badge = getActivityBadge(button.id)
         return (
@@ -130,7 +134,7 @@ export function ActivityBar({ side }: { side: ActivityBarSide }): JSX.Element | 
             onClick={() => {
               // El click que dispara el pointerup del drag no abre el panel.
               if (consumeDragClick(button.id)) return
-              toggleSlotPanel(side, button.panelId)
+              toggleSlotPanel(targetSlot, button.panelId)
             }}
           >
             {typeof button.icon === 'string' ? (

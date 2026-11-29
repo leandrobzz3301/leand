@@ -2855,6 +2855,54 @@
       "needsReview": false,
       "at": "2026-11-29T02:14:59.848112Z",
       "approvedAt": "2026-11-29T02:14:59.848112Z"
+    },
+    "settings.tabs.strip.titulo": {
+      "src": "a32a474f7bc7258e",
+      "area": "settings",
+      "machine": false,
+      "needsReview": false,
+      "at": "2026-11-29T05:34:18.992365Z",
+      "approvedAt": "2026-11-29T05:34:18.992365Z"
+    },
+    "settings.tabs.strip.hint": {
+      "src": "b167159e5ea11b89",
+      "area": "settings",
+      "machine": false,
+      "needsReview": false,
+      "at": "2026-11-29T05:33:48.055898Z",
+      "approvedAt": "2026-11-29T05:33:48.055898Z"
+    },
+    "layout.slot.left": {
+      "src": "ac2403e6c126e005",
+      "area": "layout",
+      "machine": false,
+      "needsReview": false,
+      "at": "2026-11-29T05:26:53.696889Z",
+      "approvedAt": "2026-11-29T05:26:53.696889Z"
+    },
+    "layout.slot.center": {
+      "src": "fed34f0449c27518",
+      "area": "layout",
+      "machine": false,
+      "needsReview": false,
+      "at": "2026-11-29T05:26:53.696889Z",
+      "approvedAt": "2026-11-29T05:26:53.696889Z"
+    },
+    "layout.slot.right": {
+      "src": "046c11f37819f580",
+      "area": "layout",
+      "machine": false,
+      "needsReview": false,
+      "at": "2026-11-29T05:26:53.696889Z",
+      "approvedAt": "2026-11-29T05:26:53.696889Z"
+    },
+    "layout.slot.bottom": {
+      "src": "27e84664bc3a7f08",
+      "area": "layout",
+      "machine": false,
+      "needsReview": false,
+      "at": "2026-11-29T05:26:53.696889Z",
+      "approvedAt": "2026-11-29T05:26:53.696889Z"
     }
   },
   "version": 1

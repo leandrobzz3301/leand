@@ -6,7 +6,7 @@ summary: "File icon themes (fileIcons) and UI icon themes (productIcons): the ma
 ---
 # Icons
 
-Leand has **two** independent icon themes: **file** icons (explorer, tabs) and
+Leand has **two** independent icon themes: **file** icons (tabs and panels) and
 **UI** icons (buttons, chevrons — the builtin pack is ProIcons). Each one is a
 separate contribution.
 
@@ -41,7 +41,6 @@ The theme JSON (the **SEF fileIcons** format, not 1:1 VS Code):
   "folderExpanded": "folder-open",
   "rootFolder": "folder",
   "rootFolderExpanded": "folder-open",
-  "hidesExplorerArrows": false
 }
 ```
 

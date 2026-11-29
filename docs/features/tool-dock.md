@@ -15,13 +15,13 @@ hosts it appears in.
 ```tsx
 import { ToolDock, ToolDockHostProvider } from '@features/tooldock'
 
-<ToolDockHostProvider hostId="explorer">
+<ToolDockHostProvider hostId="my-host">
   <ToolDock />
 </ToolDockHostProvider>
 ```
 
-The Explorer is the only built-in host today
-(`features/explorer/ExplorerPanel.tsx`, `hostId="explorer"`).
+A host id is chosen by the panel that mounts the dock. The shell ships no
+built-in host: each extension decides whether its panel hosts a dock.
 
 ## Registering an item
 
@@ -45,22 +45,6 @@ matches, so registering an item never leaks it into every panel.
 `getToolDockItemsForHost(ctx)` filters by `hosts` and sorts by `order`
 (ascending), falling back to `id` for ties. `unregisterToolDockItem(id)` removes
 an item; `subscribeToToolDockItems` drives re-renders.
-
-## Built-in items
-
-`features/tooldock/items/index.ts` registers three panels, each scoped to the
-`explorer` host:
-
-| Id | Title | Icon | Order |
-|---|---|---|---|
-| `outline` | Esquema | `code` | 10 |
-| `timeline` | Línea de tiempo | `history` | 20 |
-| `bookmarks` | Marcadores | `bookmark` | 30 |
-
-`OutlinePanel` resolves symbols from the active file's parser tree first, then
-falls back to `services/symbolExtractor`, and clicking a symbol moves the cursor
-in that editor. The other panels are covered by [Outline](outline.md),
-[File timeline](file-timeline.md) and [Bookmarks](bookmarks.md).
 
 ## What the dock renders
 
@@ -94,29 +78,22 @@ The panel is rendered through a `createPortal` to `document.body`, anchored abov
 the pill, so no `overflow: hidden` in the host can clip it. Its width is clamped
 to `240–360px` based on the host panel width, and its height is that host's saved
 value (default `280`, minimum `120`). A drag handle at the top resizes it live;
-the new height is persisted per host as
-`leand-studio:tooldock:<hostId>:height`. The panel uses `PanelFrame`, so it gets
-the normal panel header and close button.
+the new height is persisted per host as `leand:tooldock:<hostId>:height`. The
+panel uses `PanelFrame`, so it gets the normal panel header and close button.
 
 Each host keeps its own state through `ToolDockHostProvider`: the active panel
-id, panel height, a 150 ms closing animation, and a `currentFile` derived from
-the editor bus (`activePath` + its tab). Items that need the active file receive
-it as `currentFile` and re-render only when the active path changes.
+id, panel height and a 150 ms closing animation.
 
 ## Limits
 
 - The provider is per host and in-memory; only the panel height is persisted, not
   which panel was open.
-- Only the Explorer mounts the dock today; making another panel a host means
-  wrapping it in `ToolDockHostProvider` and rendering `<ToolDock />`.
+- A panel becomes a host by wrapping its content in `ToolDockHostProvider` and
+  rendering `<ToolDock />`.
 - A docked activity button opens the panel it declares in the activity bar; it
   is the same target, not a dock-specific panel.
-- Extensions have no tool-dock contribution point yet; items are registered from
-  app code.
 
 ## Next steps
 
-- [Explorer](explorer.md) — the host panel.
-- [Outline](outline.md), [Bookmarks](bookmarks.md), [File timeline](file-timeline.md) — the built-in items.
 - [Layout & panels](layout.md) — slots, strips and the panel system.
 - [Status bar](status-bar.md) — the other place activity lives.

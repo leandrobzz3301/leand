@@ -43,7 +43,7 @@ declared, and every one reports its kind in the header badge.
 
 | # | Id | Label | Kind | Badge | What it does |
 |---|---|---|---|---|---|
-| 1 | `welcome` | Welcome | `fake` | Preview | Highlights editor / terminal / extensions / layout (demo data) |
+| 1 | `welcome` | Welcome | `fake` | Preview | Highlights panels / extensions / vault / layout (demo data) |
 | 2 | `theme` | Appearance | `real` | Apply now | Lists real themes and calls `activateTheme(id)` |
 | 3 | `privacy` | Privacy | `real` | Apply now | Persists the usage-data preference |
 | 4 | `keymap` | Shortcuts | `fake` | Preview | Shows Leand / VS Code / JetBrains / Vim profiles |

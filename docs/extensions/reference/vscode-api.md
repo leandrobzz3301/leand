@@ -48,7 +48,7 @@ Statuses:
 | `onDidChangeWindowState` | real |
 | `createTextEditorDecorationType` | real (the **underline** is painted; text color/border/ruler are ignored) |
 | `withProgress` | partial (the task runs; there is no visible progress bar) |
-| `createDiagnosticCollection` | partial (they show in Problems; the underline on the canvas is not there yet) |
+| `createDiagnosticCollection` | inert (no diagnostics panel in the shell) |
 | `createOutputChannel` | partial (writes to the host log; there is no Output panel) |
 | `tabGroups` | partial (exposes the active tab) |
 | `createFileSystemWatcher` | inert |
