@@ -1,6 +1,6 @@
 {
   "name": "leand-shell",
-  "version": "0.1.5",
+  "version": "0.0.9",
   "description": "Leand Shell — plataforma de apps basada en extensiones",
   "author": {
     "name": "Leand",
@@ -38,6 +38,7 @@
     "@hugeicons/core-free-icons": "^4.3.5",
     "@hugeicons/react": "^1.1.10",
     "@proicons/react": "^4.13.7",
+    "electron-updater": "^6.8.11",
     "fflate": "^0.8.3",
     "motion": "^13.4.1",
     "prism-react-renderer": "^2.4.1",

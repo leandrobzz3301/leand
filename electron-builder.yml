@@ -16,8 +16,6 @@
 appId: art.leand.shell
 productName: Leand Shell
 copyright: Copyright © Leand
-author: Leand <founder@leand.art>
-homepage: https://leand.art
 
 directories:
   output: release
@@ -112,6 +110,12 @@ linux:
   icon: assets/leand-studio-b.png
   # Asocia las ventanas al .desktop (WM_CLASS) en Linux.
   syncDesktopName: true
+
+
+deb:
+  packageName: leand-shell
+  category: utils
+  priority: optional
   # Dependencias de runtime de Electron en Debian/Ubuntu.
   depends:
     - libnss3
@@ -133,11 +137,6 @@ linux:
     - libxfixes3
     - libxss1
     - libglib2.0-0
-  deb:
-    # Nombre del paquete en dpkg/apt: `apt install leand-shell`.
-    packageName: leand-shell
-    section: utils
-    priority: optional
 
 win:
   target:

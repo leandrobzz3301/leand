@@ -833,7 +833,7 @@
       "approvedAt": "2026-09-25T17:48:47.914Z"
     },
     "main.leand.extension.sef": {
-      "src": "1a3b641ca07aa19b",
+      "src": "11c5fde5ed7092b4",
       "area": "main",
       "machine": true,
       "needsReview": false,
@@ -929,7 +929,7 @@
       "approvedAt": "2026-09-25T17:45:46.198Z"
     },
     "onboarding.bienvenido.a.leand.studio": {
-      "src": "a415e3af52861faa",
+      "src": "5fe0d0d4e773cbae",
       "area": "onboarding",
       "machine": true,
       "needsReview": false,
@@ -945,7 +945,7 @@
       "approvedAt": "2026-09-25T18:24:40.590Z"
     },
     "onboarding.buscar.archivo": {
-      "src": "8c35f960a7fb3be3",
+      "src": "a69278097376c9c8",
       "area": "onboarding",
       "machine": true,
       "needsReview": false,
@@ -953,7 +953,7 @@
       "approvedAt": "2026-09-25T18:24:40.590Z"
     },
     "onboarding.buscar.en.archivo": {
-      "src": "1f5ba1553032329f",
+      "src": "acbc55d5caf739de",
       "area": "onboarding",
       "machine": true,
       "needsReview": false,
@@ -1049,7 +1049,7 @@
       "approvedAt": "2026-09-25T17:32:07.887Z"
     },
     "onboarding.editor.con.innerta": {
-      "src": "70abdd836340ef8f",
+      "src": "37fad004fe18e6f4",
       "area": "onboarding",
       "machine": true,
       "needsReview": false,
@@ -1073,7 +1073,7 @@
       "approvedAt": "2026-09-25T17:32:07.887Z"
     },
     "onboarding.empezar.a.usar.leand": {
-      "src": "9bce31a6965f696a",
+      "src": "8c4a48c1f9fcdbf3",
       "area": "onboarding",
       "machine": true,
       "needsReview": false,
@@ -1137,7 +1137,7 @@
       "approvedAt": "2026-09-25T17:32:07.887Z"
     },
     "onboarding.los.atajos.del.editor.tal": {
-      "src": "5f00d1545f59641c",
+      "src": "17500a740c813579",
       "area": "onboarding",
       "machine": true,
       "needsReview": false,
@@ -1233,7 +1233,7 @@
       "approvedAt": "2026-09-25T17:32:07.887Z"
     },
     "onboarding.permite.que.las.extensiones.detecten": {
-      "src": "28132ad934149d8e",
+      "src": "e56c46a0dd5063dd",
       "area": "onboarding",
       "machine": true,
       "needsReview": false,
@@ -1257,7 +1257,7 @@
       "approvedAt": "2026-09-25T17:45:46.198Z"
     },
     "onboarding.pty.nativo.con.sesiones.persistentes": {
-      "src": "581fbb2608d5490a",
+      "src": "6a2ae25238709cfc",
       "area": "onboarding",
       "machine": true,
       "needsReview": false,
@@ -1265,7 +1265,7 @@
       "approvedAt": "2026-09-25T17:45:46.198Z"
     },
     "onboarding.resaltado.minimapa.y.simbolos.sobre": {
-      "src": "c7fa6a8d7f76e34d",
+      "src": "51c8fbc5acb8c57f",
       "area": "onboarding",
       "machine": true,
       "needsReview": false,
@@ -1273,7 +1273,7 @@
       "approvedAt": "2026-09-25T17:45:46.198Z"
     },
     "onboarding.revisa.lo.elegido.o.empieza": {
-      "src": "a54d783a77f7ffa9",
+      "src": "6d68885ef6eabec3",
       "area": "onboarding",
       "machine": true,
       "needsReview": false,
@@ -1289,7 +1289,7 @@
       "approvedAt": "2026-09-25T18:24:40.590Z"
     },
     "onboarding.leand": {
-      "src": "d7fb235bcef647bf",
+      "src": "194cd86f60b115d1",
       "area": "onboarding",
       "machine": true,
       "needsReview": false,
@@ -1313,7 +1313,7 @@
       "approvedAt": "2026-09-25T17:59:30.392Z"
     },
     "onboarding.si.vienes.de.otro.editor": {
-      "src": "f367bd1e01735ab5",
+      "src": "1935d3eb34e8f999",
       "area": "onboarding",
       "machine": true,
       "needsReview": false,
@@ -1385,7 +1385,7 @@
       "approvedAt": "2026-09-25T17:45:46.198Z"
     },
     "onboarding.terminal.real": {
-      "src": "c4f3228976e188e2",
+      "src": "f8980f8b253d6f4b",
       "area": "onboarding",
       "machine": true,
       "needsReview": false,
@@ -1425,7 +1425,7 @@
       "approvedAt": "2026-09-25T17:45:46.198Z"
     },
     "onboarding.tu.editor.ya.esta.listo": {
-      "src": "1e1d16ec271f1130",
+      "src": "942139cc98278712",
       "area": "onboarding",
       "machine": true,
       "needsReview": false,
@@ -1433,7 +1433,7 @@
       "approvedAt": "2026-09-25T18:04:49.749Z"
     },
     "onboarding.un.editor.con.layout.libre": {
-      "src": "098bdd6df3aaa3bc",
+      "src": "02a2303bb95c1ed5",
       "area": "onboarding",
       "machine": true,
       "needsReview": false,
@@ -1809,7 +1809,7 @@
       "approvedAt": "2026-11-25T19:20:00.000Z"
     },
     "settings.extensiones.del.usuario.instaladas.desde": {
-      "src": "12616e3204c72f4b",
+      "src": "dc08fa6979f32232",
       "area": "settings",
       "machine": true,
       "needsReview": false,
@@ -2279,159 +2279,159 @@
       "needsReview": false,
       "at": "2026-10-20T18:14:46.375Z",
       "approvedAt": "2026-10-20T18:14:46.375Z"
+    },
+    "settings.desactivar": {
+      "src": "7ef1cd2d3486b23d",
+      "area": "settings",
+      "machine": false,
+      "needsReview": false,
+      "at": "2026-11-29T00:34:45.963577Z",
+      "approvedAt": "2026-11-29T00:34:45.963577Z"
+    },
+    "settings.extensiones.buscar": {
+      "src": "dff4bcfa79fe838a",
+      "area": "settings",
+      "machine": false,
+      "needsReview": false,
+      "at": "2026-11-29T00:34:45.963577Z",
+      "approvedAt": "2026-11-29T00:34:45.963577Z"
+    },
+    "settings.extensiones.buscar.aria": {
+      "src": "fadf3f362f5ec15c",
+      "area": "settings",
+      "machine": false,
+      "needsReview": false,
+      "at": "2026-11-29T00:34:45.963577Z",
+      "approvedAt": "2026-11-29T00:34:45.963577Z"
+    },
+    "settings.nav.temas": {
+      "src": "4c55543349b35fe1",
+      "area": "settings",
+      "machine": false,
+      "needsReview": false,
+      "at": "2026-11-29T00:34:45.963577Z",
+      "approvedAt": "2026-11-29T00:34:45.963577Z"
+    },
+    "settings.nav.temasYExtensiones": {
+      "src": "7b90fba7badf23d3",
+      "area": "settings",
+      "machine": false,
+      "needsReview": false,
+      "at": "2026-11-29T00:34:45.963577Z",
+      "approvedAt": "2026-11-29T00:34:45.963577Z"
+    },
+    "settings.recargar.error": {
+      "src": "16f1a5c43de53ea2",
+      "area": "settings",
+      "machine": false,
+      "needsReview": false,
+      "at": "2026-11-29T00:34:45.963577Z",
+      "approvedAt": "2026-11-29T00:34:45.963577Z"
+    },
+    "settings.recargar.ok": {
+      "src": "5bfaba1c42d220dc",
+      "area": "settings",
+      "machine": false,
+      "needsReview": false,
+      "at": "2026-11-29T00:34:45.963577Z",
+      "approvedAt": "2026-11-29T00:34:45.963577Z"
+    },
+    "titlebar.agregar.vault": {
+      "src": "419a5cd397e4e5a5",
+      "area": "titlebar",
+      "machine": false,
+      "needsReview": false,
+      "at": "2026-11-29T00:34:45.963577Z",
+      "approvedAt": "2026-11-29T00:34:45.963577Z"
+    },
+    "titlebar.historial.de.vaults": {
+      "src": "7ca7a9fc6a396c34",
+      "area": "titlebar",
+      "machine": false,
+      "needsReview": false,
+      "at": "2026-11-29T00:34:45.963577Z",
+      "approvedAt": "2026-11-29T00:34:45.963577Z"
+    },
+    "titlebar.sin.vault": {
+      "src": "8aee932069058088",
+      "area": "titlebar",
+      "machine": false,
+      "needsReview": false,
+      "at": "2026-11-29T00:34:45.963577Z",
+      "approvedAt": "2026-11-29T00:34:45.963577Z"
+    },
+    "titlebar.sin.vault.anterior": {
+      "src": "54400f4432b61cc3",
+      "area": "titlebar",
+      "machine": false,
+      "needsReview": false,
+      "at": "2026-11-29T00:34:45.963577Z",
+      "approvedAt": "2026-11-29T00:34:45.963577Z"
+    },
+    "titlebar.sin.vaults.todavia": {
+      "src": "63a39ae2a975b72e",
+      "area": "titlebar",
+      "machine": false,
+      "needsReview": false,
+      "at": "2026-11-29T00:34:45.963577Z",
+      "approvedAt": "2026-11-29T00:34:45.963577Z"
+    },
+    "titlebar.vault.anterior": {
+      "src": "4b06419ae8d3996f",
+      "area": "titlebar",
+      "machine": false,
+      "needsReview": false,
+      "at": "2026-11-29T00:34:45.963577Z",
+      "approvedAt": "2026-11-29T00:34:45.963577Z"
+    },
+    "titlebar.vault.siguiente": {
+      "src": "9871f050258a670e",
+      "area": "titlebar",
+      "machine": false,
+      "needsReview": false,
+      "at": "2026-11-29T00:34:45.963577Z",
+      "approvedAt": "2026-11-29T00:34:45.963577Z"
+    },
+    "titlebar.vaults": {
+      "src": "4ecc60b789df7d14",
+      "area": "titlebar",
+      "machine": false,
+      "needsReview": false,
+      "at": "2026-11-29T00:34:45.963577Z",
+      "approvedAt": "2026-11-29T00:34:45.963577Z"
+    },
+    "vault.elegi.para.ver": {
+      "src": "93e6e2e8dfff7abe",
+      "area": "vault",
+      "machine": false,
+      "needsReview": false,
+      "at": "2026-11-29T00:34:45.963577Z",
+      "approvedAt": "2026-11-29T00:34:45.963577Z"
+    },
+    "vault.elegir": {
+      "src": "438a578931f7ddd2",
+      "area": "vault",
+      "machine": false,
+      "needsReview": false,
+      "at": "2026-11-29T00:34:45.963577Z",
+      "approvedAt": "2026-11-29T00:34:45.963577Z"
+    },
+    "vault.eliminar": {
+      "src": "c9894cf002f90bd0",
+      "area": "vault",
+      "machine": false,
+      "needsReview": false,
+      "at": "2026-11-29T00:34:45.963577Z",
+      "approvedAt": "2026-11-29T00:34:45.963577Z"
+    },
+    "vault.opciones": {
+      "src": "f67f525ebc5b2510",
+      "area": "vault",
+      "machine": false,
+      "needsReview": false,
+      "at": "2026-11-29T00:34:45.963577Z",
+      "approvedAt": "2026-11-29T00:34:45.963577Z"
     }
-  },
-  "settings.desactivar": {
-    "src": "7ef1cd2d3486b23d",
-    "area": "settings",
-    "machine": false,
-    "needsReview": false,
-    "at": "2026-11-26T06:00:00.000Z",
-    "approvedAt": "2026-11-26T06:00:00.000Z"
-  },
-  "settings.extensiones.buscar": {
-    "src": "dff4bcfa79fe838a",
-    "area": "settings",
-    "machine": false,
-    "needsReview": false,
-    "at": "2026-11-26T06:00:00.000Z",
-    "approvedAt": "2026-11-26T06:00:00.000Z"
-  },
-  "settings.extensiones.buscar.aria": {
-    "src": "fadf3f362f5ec15c",
-    "area": "settings",
-    "machine": false,
-    "needsReview": false,
-    "at": "2026-11-26T06:00:00.000Z",
-    "approvedAt": "2026-11-26T06:00:00.000Z"
-  },
-  "settings.nav.temas": {
-    "src": "4c55543349b35fe1",
-    "area": "settings",
-    "machine": false,
-    "needsReview": false,
-    "at": "2026-11-26T06:00:00.000Z",
-    "approvedAt": "2026-11-26T06:00:00.000Z"
-  },
-  "settings.nav.temasYExtensiones": {
-    "src": "7b90fba7badf23d3",
-    "area": "settings",
-    "machine": false,
-    "needsReview": false,
-    "at": "2026-11-26T07:00:00.000Z",
-    "approvedAt": "2026-11-26T07:00:00.000Z"
-  },
-  "settings.recargar.error": {
-    "src": "16f1a5c43de53ea2",
-    "area": "settings",
-    "machine": false,
-    "needsReview": false,
-    "at": "2026-11-26T06:00:00.000Z",
-    "approvedAt": "2026-11-26T06:00:00.000Z"
-  },
-  "settings.recargar.ok": {
-    "src": "5bfaba1c42d220dc",
-    "area": "settings",
-    "machine": false,
-    "needsReview": false,
-    "at": "2026-11-26T06:00:00.000Z",
-    "approvedAt": "2026-11-26T06:00:00.000Z"
-  },
-  "titlebar.agregar.vault": {
-    "src": "419a5cd397e4e5a5",
-    "area": "titlebar",
-    "machine": false,
-    "needsReview": false,
-    "at": "2026-11-27T00:00:00.000Z",
-    "approvedAt": "2026-11-27T00:00:00.000Z"
-  },
-  "titlebar.historial.de.vaults": {
-    "src": "7ca7a9fc6a396c34",
-    "area": "titlebar",
-    "machine": false,
-    "needsReview": false,
-    "at": "2026-11-27T00:00:00.000Z",
-    "approvedAt": "2026-11-27T00:00:00.000Z"
-  },
-  "titlebar.sin.vault": {
-    "src": "8aee932069058088",
-    "area": "titlebar",
-    "machine": false,
-    "needsReview": false,
-    "at": "2026-11-27T00:00:00.000Z",
-    "approvedAt": "2026-11-27T00:00:00.000Z"
-  },
-  "titlebar.sin.vault.anterior": {
-    "src": "54400f4432b61cc3",
-    "area": "titlebar",
-    "machine": false,
-    "needsReview": false,
-    "at": "2026-11-27T00:00:00.000Z",
-    "approvedAt": "2026-11-27T00:00:00.000Z"
-  },
-  "titlebar.sin.vaults.todavia": {
-    "src": "63a39ae2a975b72e",
-    "area": "titlebar",
-    "machine": false,
-    "needsReview": false,
-    "at": "2026-11-27T00:00:00.000Z",
-    "approvedAt": "2026-11-27T00:00:00.000Z"
-  },
-  "titlebar.vault.anterior": {
-    "src": "4b06419ae8d3996f",
-    "area": "titlebar",
-    "machine": false,
-    "needsReview": false,
-    "at": "2026-11-27T00:00:00.000Z",
-    "approvedAt": "2026-11-27T00:00:00.000Z"
-  },
-  "titlebar.vault.siguiente": {
-    "src": "9871f050258a670e",
-    "area": "titlebar",
-    "machine": false,
-    "needsReview": false,
-    "at": "2026-11-27T00:00:00.000Z",
-    "approvedAt": "2026-11-27T00:00:00.000Z"
-  },
-  "titlebar.vaults": {
-    "src": "4ecc60b789df7d14",
-    "area": "titlebar",
-    "machine": false,
-    "needsReview": false,
-    "at": "2026-11-27T00:00:00.000Z",
-    "approvedAt": "2026-11-27T00:00:00.000Z"
-  },
-  "vault.elegi.para.ver": {
-    "src": "93e6e2e8dfff7abe",
-    "area": "vault",
-    "machine": false,
-    "needsReview": false,
-    "at": "2026-11-27T01:00:00.000Z",
-    "approvedAt": "2026-11-27T01:00:00.000Z"
-  },
-  "vault.elegir": {
-    "src": "438a578931f7ddd2",
-    "area": "vault",
-    "machine": false,
-    "needsReview": false,
-    "at": "2026-11-27T01:00:00.000Z",
-    "approvedAt": "2026-11-27T01:00:00.000Z"
-  },
-  "vault.eliminar": {
-    "src": "c9894cf002f90bd0",
-    "area": "vault",
-    "machine": false,
-    "needsReview": false,
-    "at": "2026-11-27T02:00:00.000Z",
-    "approvedAt": "2026-11-27T02:00:00.000Z"
-  },
-  "vault.opciones": {
-    "src": "f67f525ebc5b2510",
-    "area": "vault",
-    "machine": false,
-    "needsReview": false,
-    "at": "2026-11-27T02:00:00.000Z",
-    "approvedAt": "2026-11-27T02:00:00.000Z"
   },
   "version": 1
 }

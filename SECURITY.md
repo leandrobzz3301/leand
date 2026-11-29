@@ -31,7 +31,7 @@ ship a fix before disclosure.
 
 ## Hardened in 0.1.5
 
-See `docs/changelog/changelog-0.1.5.md` → **Security (audit)**. In short:
+See `docs/changelog/changelog-0.0.9.md` → **Security (audit)**. In short:
 secrets are out of the renderer, child processes do not inherit them, the
 filesystem jails resolve symlinks, project LSP configs require consent, git
 refs cannot inject options, `web_fetch` pins DNS and cannot reach
