@@ -13,6 +13,7 @@ import { useEffect, useState, type JSX } from 'react'
 import { notificationRegistry } from '@services/notifications/registry'
 import type { AppNotification, NotificationCorner } from '@services/notifications/types'
 import { ProductIcon } from '@services/productIcons/components'
+import { PillButton } from '@ui'
 import styles from './NotificationHost.module.css'
 
 import { t } from '@core/i18n'
@@ -105,17 +106,15 @@ export function NotificationHost(): JSX.Element {
                   {notification.actions && notification.actions.length > 0 ? (
                     <div className={styles.actions}>
                       {notification.actions.map((action, index) => (
-                        <button
+                        <PillButton
                           key={index}
-                          type="button"
-                          className={styles.actionBtn}
                           onClick={() => {
                             action.run()
                             notificationRegistry.dismiss(notification.id)
                           }}
                         >
                           {action.label}
-                        </button>
+                        </PillButton>
                       ))}
                     </div>
                   ) : null}

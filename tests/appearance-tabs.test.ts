@@ -19,6 +19,7 @@ const BROWSER_DIR = 'src/renderer/src/features/settings/sections/ExtensionBrowse
 const browserSource = (file: string): string => src(`${BROWSER_DIR}/${file}`)
 const CSS = 'src/renderer/src/features/settings/sections/ExtensionsSection/ExtensionsSection.module.css'
 const EXPLORER_CSS = 'src/renderer/src/features/settings/sections/Explorer/Explorer.module.css'
+const PILL_CSS = 'src/renderer/src/components/ui/PillButton/PillButton.module.css'
 
 describe('tabs de Apariencia', () => {
   it('las vistas salen de un registry local, no de literales en el JSX', () => {
@@ -91,10 +92,10 @@ describe('tabs de Apariencia', () => {
   })
 
   it('los estilos de las tarjetas son los mismos que los de temas', () => {
-    const css = src(CSS) + src(EXPLORER_CSS)
+    const css = src(CSS) + src(EXPLORER_CSS) + src(PILL_CSS)
     for (const cls of [
-      'browser', 'browserCompact', 'searchWrap', 'searchInput', 'controlsRow', 'resetBtn',
-      'grid', 'card', 'cardName', 'cardMeta'
+      'browser', 'browserCompact', 'searchWrap', 'searchInput', 'controlsRow',
+      'grid', 'card', 'cardName', 'cardMeta', 'button', 'primary', 'danger'
     ]) {
       expect(css, `.${cls}`).toContain(`.${cls}`)
     }
@@ -102,7 +103,7 @@ describe('tabs de Apariencia', () => {
 
   it('Instalar .sef está en el toolbar como Restaurar tema base, sin .vsix', () => {
     const toolbar = browserSource('ExtensionBrowser.tsx')
-    expect(toolbar).toContain('explorerStyles.resetBtn')
+    expect(toolbar).toContain('PillButton')
     expect(toolbar).toContain("t('settings.instalar.sef')")
     expect(toolbar).toContain('handleInstall')
     expect(toolbar).not.toContain('vsix')

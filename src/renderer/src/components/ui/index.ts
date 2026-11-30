@@ -4,6 +4,7 @@
 
 export { IconButton } from './IconButton/IconButton'
 export { BrandLogo, type BrandLogoProps } from './BrandLogo/BrandLogo'
+export { PillButton, type PillButtonProps } from './PillButton/PillButton'
 export { ToggleSwitch } from './ToggleSwitch/ToggleSwitch'
 export { LoadingBar } from './LoadingBar/LoadingBar'
 export { LoadingBorder } from './LoadingBorder/LoadingBorder'

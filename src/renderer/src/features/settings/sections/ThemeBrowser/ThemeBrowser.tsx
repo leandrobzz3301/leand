@@ -8,7 +8,7 @@
  */
 
 import type { JSX, MouseEvent } from 'react'
-import { ContextMenu, IconButton } from '@ui'
+import { ContextMenu, IconButton, PillButton } from '@ui'
 import { ProductIcon } from '@services/productIcons/components'
 import { DEFAULT_THEME_ID } from '@services/extensions'
 import { ExplorerShell, FilterButton, explorerStyles } from '../Explorer'
@@ -54,13 +54,9 @@ export function ThemeBrowser(): JSX.Element {
                 <ProductIcon id="font" size={14} />
               </IconButton>
               {browser.activeId !== null && browser.activeId !== DEFAULT_THEME_ID ? (
-                <button
-                  type="button"
-                  className={explorerStyles.resetBtn}
-                  onClick={browser.handleReset}
-                >
+                <PillButton onClick={browser.handleReset}>
                   {t('appearance.active.reset')}
-                </button>
+                </PillButton>
               ) : null}
             </>
           }

@@ -9,9 +9,8 @@
  * de acá (no hay literales repetidos en comandos, eventos ni tests), el label
  * sale del catálogo i18n y el modal sólo consume este registry.
  *
- * La tienda de extensiones es un PANEL del layout (ver
- * `features/layout/registry.tsx`), no una sección: acá queda únicamente el
- * gestor local (.sef, activar/desactivar, temas), como siempre.
+ * No hay tienda de extensiones: acá queda únicamente el gestor local
+ * (.sef, activar/desactivar, temas).
  */
 
 import type { ComponentType } from 'react'

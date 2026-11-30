@@ -23,7 +23,7 @@ import { LEAND_WEBSITE } from '@shared/links'
 import { SectionShell } from '../SectionShell'
 import styles from './InfoSection.module.css'
 
-import { BrandLogo } from '@ui'
+import { BrandLogo, PillButton } from '@ui'
 import { t } from '@core/i18n'
 import { api } from '@services/api'
 
@@ -103,51 +103,41 @@ export function InfoSection(): JSX.Element {
 
       <div className={styles.updates}>
         <div className={styles.updateRow}>
-          <button
-            type="button"
-            className={styles.actionBtn}
+          <PillButton
             onClick={() => void handleCheck()}
             disabled={checking || downloading}
           >
             {checking ? t('settings.buscando') : t('settings.buscar.actualizaciones')}
-          </button>
+          </PillButton>
 
-          <button
-            type="button"
-            className={styles.actionBtn}
+          <PillButton
             onClick={() => window.open(LEAND_WEBSITE, '_blank', 'noopener')}
           >
             {t('settings.ver.mas')}
-          </button>
+          </PillButton>
 
           {downloaded && (
-            <button
-              type="button"
-              className={styles.actionBtnPrimary}
+            <PillButton variant="primary"
               onClick={() => void installUpdate()}
             >
               {t('settings.reiniciar.y.actualizar')}
-            </button>
+            </PillButton>
           )}
 
           {!downloaded && updater.status === 'available' && (
-            <button
-              type="button"
-              className={styles.actionBtnPrimary}
+            <PillButton variant="primary"
               onClick={() => void downloadUpdate()}
             >
               {t('settings.descargar.v')}{updater.version}
-            </button>
+            </PillButton>
           )}
 
           {!downloaded && updates.updateAvailable && updater.status === 'unsupported' && (
-            <button
-              type="button"
-              className={styles.actionBtn}
+            <PillButton
               onClick={() => openReleasePage()}
             >
               {t('settings.ver.release.v')}{updates.latest?.version}
-            </button>
+            </PillButton>
           )}
         </div>
 
@@ -181,14 +171,12 @@ export function InfoSection(): JSX.Element {
       {/* Desinstalar: acción destructiva del sistema, fuera del bloque de
           actualizaciones y con confirmación previa. */}
       <div className={styles.danger}>
-        <button
-          type="button"
-          className={styles.dangerBtn}
+        <PillButton variant="danger"
           onClick={() => void handleUninstall()}
           disabled={uninstalling}
         >
           {t('settings.desinstalar')}
-        </button>
+        </PillButton>
         {uninstallError ? <p className={styles.dangerError}>{uninstallError}</p> : null}
       </div>
     </SectionShell>

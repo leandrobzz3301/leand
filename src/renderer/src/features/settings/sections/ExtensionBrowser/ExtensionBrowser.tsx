@@ -7,7 +7,7 @@
  */
 
 import { Fragment, type JSX, type MouseEvent } from 'react'
-import { ContextMenu, IconButton } from '@ui'
+import { ContextMenu, IconButton, PillButton } from '@ui'
 import { ProductIcon } from '@services/productIcons/components'
 import { ExtensionRegistry } from '@services/extensions'
 import { isExtensionEnabled } from '@services/extensions'
@@ -101,14 +101,9 @@ export function ExtensionBrowser({ compact = false }: ExtensionBrowserProps): JS
             >
               <ProductIcon id="file-multiple" size={14} />
             </IconButton>
-            <button
-              type="button"
-              className={explorerStyles.resetBtn}
-              disabled={browser.busy}
-              onClick={() => void browser.handleInstall()}
-            >
+            <PillButton disabled={browser.busy} onClick={() => void browser.handleInstall()}>
               {t('settings.instalar.sef')}
-            </button>
+            </PillButton>
           </>
         }
       >

@@ -65,28 +65,6 @@
   gap: var(--space-2);
 }
 
-.resetBtn {
-  margin-left: auto;
-  padding: 4px 12px;
-  border: none;
-  border-radius: var(--radius-capsule);
-  background: var(--color-hover);
-  color: var(--color-text-secondary);
-  font-family: inherit;
-  font-size: var(--text-xs);
-  cursor: pointer;
-}
-
-.resetBtn:hover:not(:disabled) {
-  background: var(--color-active);
-  color: var(--color-text);
-}
-
-.resetBtn:disabled {
-  opacity: 0.5;
-  cursor: default;
-}
-
 .empty {
   margin: var(--space-4) 0;
   color: var(--color-text-muted);

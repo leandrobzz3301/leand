@@ -74,7 +74,7 @@ describe('sección Sistema de Ajustes', () => {
     const themes = src(
       'src/renderer/src/features/settings/sections/ThemeBrowser/ThemeBrowser.tsx'
     )
-    expect(themes).toContain('explorerStyles.resetBtn')
+    expect(themes).toContain('PillButton')
     expect(themes).toContain("t('appearance.font.none')")
 
     const css = src(
@@ -91,7 +91,8 @@ describe('sección Sistema de Ajustes', () => {
       'src/renderer/src/features/settings/sections/InfoSection/InfoSection.tsx'
     )
     const logo = src('src/renderer/src/components/ui/BrandLogo/BrandLogo.tsx')
-    expect(info).toContain("import { BrandLogo } from '@ui'")
+    expect(info).toContain('BrandLogo')
+    expect(info).toContain("from '@ui'")
     expect(info).toContain('<BrandLogo />')
     expect(info).not.toContain('leand-studio.svg')
     expect(logo).toContain('FileIconImage')
