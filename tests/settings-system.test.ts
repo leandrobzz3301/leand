@@ -71,17 +71,16 @@ describe('sección Sistema de Ajustes', () => {
     const appearance = src('src/renderer/src/features/settings/sections/AppearanceSection.tsx')
     expect(appearance).not.toContain("t('appearance.hint')")
     expect(appearance).not.toContain('appearance.active.prefix')
-    expect(appearance).toContain('styles.resetBtn')
+    expect(appearance).toContain('explorerStyles.resetBtn')
     expect(appearance).toContain("t('appearance.font.none')")
 
     const css = src(
-      'src/renderer/src/features/settings/sections/AppearanceSection.module.css'
+      'src/renderer/src/features/settings/sections/Explorer/Explorer.module.css'
     )
-    // El explorador llena la sección y scrollea por dentro; la fuente queda
-    // fuera de ese scroll, abajo.
-    expect(css).toMatch(/\.browser\s*\{[^}]*flex:\s*0 0 100%/)
-    expect(css).toMatch(/\.browser\s*\{[^}]*overflow-y:\s*auto/)
-    expect(css).not.toContain('max-height: 340px')
+    // El explorador crece con el espacio disponible y scrollea por dentro.
+    expect(css).toMatch(/\.browser\s*\{[^}]*flex:\s*1 1 auto/)
+    expect(css).toMatch(/\.content\s*\{[^}]*overflow-y:\s*auto/)
+    expect(css).not.toMatch(/\.browser\s*\{[^}]*max-height/)
   })
 
   it('los temas incluidos se llaman "Predeterminada" desde el catálogo', () => {

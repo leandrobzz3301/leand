@@ -15,8 +15,10 @@ const src = (rel: string): string =>
   readFileSync(new URL(`../${rel}`, import.meta.url), 'utf8')
 
 const APPEARANCE = 'src/renderer/src/features/settings/sections/AppearanceSection.tsx'
-const BROWSER = 'src/renderer/src/features/settings/sections/ExtensionBrowser.tsx'
+const BROWSER_DIR = 'src/renderer/src/features/settings/sections/ExtensionBrowser'
+const browserSource = (file: string): string => src(`${BROWSER_DIR}/${file}`)
 const CSS = 'src/renderer/src/features/settings/sections/ExtensionsSection/ExtensionsSection.module.css'
+const EXPLORER_CSS = 'src/renderer/src/features/settings/sections/Explorer/Explorer.module.css'
 
 describe('tabs de Apariencia', () => {
   it('las vistas salen de un registry local, no de literales en el JSX', () => {
@@ -28,8 +30,6 @@ describe('tabs de Apariencia', () => {
     expect(ui).toContain('APPEARANCE_VIEWS.map')
     expect(ui).toContain("view === 'extensions'")
     expect(ui).toContain('<ExtensionBrowser />')
-    expect(ui).toContain('view === \'extensions\' ? styles.sectionAuto')
-    expect(ui).toContain('<ExtensionTools />')
     expect(ui).toContain('t(\'settings.nav.temasYExtensiones\')')
     expect(ui).not.toContain('<h3>{t(\'settings.nav.appearance\')}</h3>')
   })
@@ -41,12 +41,18 @@ describe('tabs de Apariencia', () => {
   })
 
   it('el explorador compartido replica búsqueda, filtros y grilla', () => {
-    const browser = src(BROWSER)
+    const browser = [
+      browserSource('ExtensionBrowser.tsx'),
+      src(EXPLORER_CSS),
+      browserSource('ExtensionCard.tsx'),
+      browserSource('helpers.ts'),
+      browserSource('useExtensionBrowser.ts')
+    ].join('\n')
     for (const part of [
-      'styles.searchInput', 'settings.extensiones.buscar',
-      'openListMenu', 'appearance.filter.creator', 'appearance.filter.extension',
+      'searchInput', 'settings.extensiones.buscar',
+      'ExplorerShell', 'FilterButton', 'showBelow', 'appearance.filter.creator',
       'appearance.sort.label', 'styles.grid', '<ExtensionCard',
-      'contributionsText(item.id, enabled)', '<ToggleSwitch',
+      'contributionsText(', '<ToggleSwitch',
       'settings.desactivar', 'registerInstalledExtension(entry)',
       'unregisterInstalledExtension(entry.id)'
     ]) {
@@ -55,22 +61,22 @@ describe('tabs de Apariencia', () => {
   })
 
   it('los estilos de las tarjetas son los mismos que los de temas', () => {
-    const css = src(CSS)
+    const css = src(CSS) + src(EXPLORER_CSS)
     for (const cls of [
-      'browser', 'browserCompact', 'searchWrap', 'searchInput', 'controlsRow', 'controlButton',
-      'grid', 'card', 'cardActive', 'cardName', 'cardSource', 'contributions',
-      'cardMeta', 'badge', 'author', 'resetBtn'
+      'browser', 'browserCompact', 'searchWrap', 'searchInput', 'controlsRow', 'resetBtn',
+      'grid', 'card', 'cardName', 'cardMeta'
     ]) {
       expect(css, `.${cls}`).toContain(`.${cls}`)
     }
   })
 
   it('Instalar .sef está en el toolbar como Restaurar tema base, sin .vsix', () => {
-    const browser = src(BROWSER)
-    expect(browser).toContain('styles.resetBtn')
-    expect(browser).toContain("t('settings.instalar.sef')")
-    expect(browser).toContain('handleInstall')
-    expect(browser).not.toContain('vsix')
+    const toolbar = browserSource('ExtensionBrowser.tsx')
+    expect(toolbar).toContain('explorerStyles.resetBtn')
+    expect(toolbar).toContain("t('settings.instalar.sef')")
+    expect(toolbar).toContain('handleInstall')
+    expect(toolbar).not.toContain('vsix')
+    expect(browserSource('useExtensionBrowser.ts')).toContain('handleInstall')
 
     const preload = src('src/preload/index.ts')
     const shared = src('src/shared/extensions.ts')
@@ -97,3 +103,4 @@ describe('tabs de Apariencia', () => {
     }
   })
 })
+

@@ -40,6 +40,7 @@ declarative: everything the extension contributes is described there and the
 | `description` | string | no | Short description |
 | `engine` | string | no | App version constraint (e.g. `>=0.1.0`) |
 | `permissions` | string[] | no | Declared permissions — **deny-by-default** (see [Permissions](../guides/permissions.md)) |
+| `data` | object | no | `{ "namespace": "my-ext" }` — prefix of the keys this extension writes in the vault. Defaults to `id`; Settings → Extensions uses it to show and delete its data, even after uninstall |
 | `entry` | string | no | Compiled bundle entry. Loader default: `dist/index.js`. The CLI writes `dist/modules.js` |
 | `runtime` | object | no | **Extension with code**: `{ "kind": "node", "entry": "extension.js" }`. Marks that the Extension Host must run the package |
 | `contributes` | object | no | The contributions (see [Contributes](contributes.md)) |

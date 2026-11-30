@@ -40,7 +40,8 @@ export async function registerManifest(
     author: manifest.author,
     description: manifest.description,
     isBuiltin,
-    hidden: manifest.hidden === true
+    hidden: manifest.hidden === true,
+    dataNamespace: manifest.data?.namespace?.trim() || extId
   }
   ExtensionRegistry.registerExtension(meta)
 

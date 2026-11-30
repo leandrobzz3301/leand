@@ -9,7 +9,6 @@
   "layout.no.hay.panel.activo": "No hay panel activo",
   "layout.no.se.pudo.cargar.el": "No se pudo cargar el panel",
   "layout.panel": "Panel",
-  "layout.panel.tabs": "Tabs",
   "layout.redimensionar.panel.derecho": "Redimensionar panel derecho",
   "layout.redimensionar.panel.derecho.e.inferior": "Redimensionar panel derecho e inferior",
   "layout.redimensionar.panel.inferior": "Redimensionar panel inferior",
@@ -24,9 +23,6 @@
   "layout.slot.left": "Izquierdo",
   "layout.slot.right": "Derecho",
   "layout.slot.vacio": "Slot vacío",
-  "layout.tabs.al.panel": "Mostrar las tabs en el panel",
-  "layout.tabs.arriba": "Mostrar las tabs arriba",
-  "layout.tabs.ninguna": "No hay tabs abiertas",
   "layout.uselayout.debe.usarse.dentro.de": "useLayout debe usarse dentro de <LayoutProvider>",
   "layout.usepanelid.debe.usarse.dentro.de": "usePanelId() debe usarse dentro de un panel montado por PanelHost",
   "layout.usepaneltitle.debe.usarse.dentro.de": "usePanelTitle debe usarse dentro de <PanelTitleProvider>"

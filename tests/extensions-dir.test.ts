@@ -8,7 +8,7 @@
  * sólo claves i18n: ningún literal de ruta ni de canal repetido.
  */
 
-import { readFileSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 
 const src = (rel: string): string =>
@@ -51,10 +51,8 @@ describe('raíz de extensiones configurable', () => {
   })
 
   it('la ruta ya no se elige en Ajustes: la fija el vault activo', () => {
-    const tools = src('src/renderer/src/features/settings/sections/ExtensionTools.tsx')
-    expect(tools).not.toContain('styles.dirBox')
-    expect(tools).not.toContain('api.extensions.setDir(')
-    expect(tools).not.toContain('dirBridgeReady')
+    expect(existsSync(new URL('../src/renderer/src/features/settings/sections/ExtensionTools.tsx', import.meta.url))).toBe(false)
+    expect(src('src/renderer/src/features/settings/sections/AppearanceSection.tsx')).not.toContain('ExtensionTools')
 
     const root = src('src/renderer/src/services/vault/root.ts')
     expect(root).toContain('api.extensions.setDir(joinVaultPath(target, VAULT_INSTALLED_DIR))')

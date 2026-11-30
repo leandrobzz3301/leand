@@ -4,20 +4,14 @@
  * Licencia completa en LICENSE (Apache License 2.0).
  */
 
-/* Apariencia — selector de temas SEF (plano, cápsula, sin glow). */
+/* Apariencia — selector de temas SEF. El contenedor y la barra son compartidos
+   con Extensiones (ver `Explorer/`); acá solo viven la grilla y las cards. */
 
 .section {
   display: flex;
   flex-direction: column;
   gap: var(--space-4);
   height: 100%;
-}
-
-/* La vista Extensiones comparte el layout de la sección Extensiones (altura
-   automática). Con height:100% el explorador se come el contenedor y las
-   herramientas de abajo quedan fuera del área visible, aunque estén en el DOM. */
-.sectionAuto {
-  height: auto;
 }
 
 .headerText h3 {
@@ -34,135 +28,18 @@
   line-height: var(--leading-normal);
 }
 
-.hint {
-  margin: 0;
-  font-size: var(--text-xs);
-  color: var(--color-text-muted);
-  line-height: var(--leading-normal);
-}
-
-.empty,
+.hint,
 .baseNote {
   margin: 0;
   font-size: var(--text-xs);
   color: var(--color-text-muted);
 }
 
-/* ── Explorador de temas: llena la sección, scrollea por dentro ────────── */
-
-.browser {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
-  /* Ocupa TODO el alto visual de la sección. Las cards scrollean AQUÍ, así
-     no hace falta recorrerlas hasta el final: la fuente del tema está fuera,
-     abajo, y se alcanza scrolleando el panel (por fuera del contenedor). */
-  flex: 0 0 100%;
-  min-height: 0;
-  overflow-y: auto;
-  padding: var(--space-3);
-  border: none;
-  border-radius: var(--radius-md);
-  background: var(--color-surface-raised);
-}
-
-.themeSearchWrap {
-  position: sticky;
-  top: calc(-1 * var(--space-3));
-  z-index: 1;
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
-  margin: calc(-1 * var(--space-3)) calc(-1 * var(--space-3)) 0;
-  padding: var(--space-3) var(--space-3) var(--space-2);
-  background: var(--color-surface-raised);
-}
-
-.controlsRow {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2);
-}
-
-/* Mismo lenguaje que los selectores de Settings: superficie, borde tenue,
-   chevron a la derecha y hover con borde fuerte. */
-.controlButton {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
-  min-width: 0;
-  height: 32px;
-  padding: 0 var(--space-2) 0 var(--space-3);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
-  background: var(--color-surface);
-  color: var(--color-text-secondary);
-  font-family: inherit;
-  font-size: var(--text-xs);
-  font-weight: 500;
-  text-align: left;
-  cursor: pointer;
-  transition:
-    background-color var(--duration-fast) var(--ease-out),
-    border-color var(--duration-fast) var(--ease-out),
-    color var(--duration-fast) var(--ease-out);
-}
-
-.controlButton:hover {
-  border-color: color-mix(in srgb, var(--color-accent) 38%, var(--color-border));
-  background: var(--color-surface-raised);
-  color: var(--color-text);
-}
-
-.controlLabel {
-  flex-shrink: 0;
-  color: var(--color-text-muted);
-  font-weight: 400;
-  white-space: nowrap;
-}
-
-.controlValue {
-  min-width: 0;
-  max-width: 160px;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  color: var(--color-text);
-}
-
-.controlChevron {
-  flex-shrink: 0;
-  color: var(--color-text-muted);
-}
-
-.themeSearchInput {
-  flex: 0 0 auto;
-  width: 100%;
-  min-width: 0;
-  height: 40px;
-  padding: 0 var(--space-3);
-  border: none;
-  border-radius: var(--radius-md);
-  background: var(--color-bg);
-  color: var(--color-text);
-  font-family: inherit;
-  font-size: var(--text-sm);
-  outline: none;
-}
-
-.themeSearchInput::placeholder {
-  color: var(--color-text-muted);
-}
-
-/* ── Grid único de temas ───────────────────────────────────────────────── */
-
 .grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
   gap: var(--space-2);
 }
-
-/* ── Card de tema ──────────────────────────────────────────────────────── */
 
 .card {
   display: flex;
@@ -211,7 +88,6 @@
   overflow: hidden;
   border-radius: var(--radius-sm);
   border: 1px solid var(--color-border);
-  /* Tres franjas diagonales inline con los colores del tema. */
 }
 
 .cardMeta {
@@ -242,87 +118,4 @@
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-}
-
-/* ── Fuente UI del tema ──────────────────────────────────────────────── */
-
-.fontBox {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
-  padding: var(--space-3);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
-}
-
-.fontHead {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-2);
-}
-
-.fontName {
-  font-size: var(--text-sm);
-  font-weight: 600;
-  color: var(--color-text);
-}
-
-.fontTag {
-  padding: 1px 7px;
-  border-radius: var(--radius-capsule);
-  background: color-mix(in srgb, var(--color-accent) 14%, transparent);
-  color: var(--color-accent);
-  font-size: 10px;
-  font-weight: 600;
-}
-
-.fontTabs {
-  display: flex;
-  gap: 2px;
-}
-
-.fontTab {
-  flex: 1;
-  padding: 5px;
-  border: none;
-  border-radius: var(--radius-sm);
-  background: transparent;
-  color: var(--color-text-muted);
-  font-family: inherit;
-  font-size: var(--text-xs);
-  font-weight: 600;
-  cursor: pointer;
-}
-
-.fontTabActive {
-  background: var(--color-hover);
-  color: var(--color-text);
-}
-
-.resetBtn {
-  /* En la barra de filtros: pegado al borde derecho, como una acción más. */
-  margin-left: auto;
-  padding: 4px 12px;
-  border: none;
-  border-radius: var(--radius-capsule);
-  background: var(--color-hover);
-  color: var(--color-text-secondary);
-  font-size: var(--text-xs);
-  font-weight: 500;
-  font-family: inherit;
-  cursor: pointer;
-  transition:
-    background-color var(--duration-fast) var(--ease-out),
-    color var(--duration-fast) var(--ease-out);
-}
-
-.resetBtn:hover:not(:disabled) {
-  background: var(--color-active);
-  color: var(--color-text);
-}
-
-.resetBtn:disabled {
-  opacity: 0.5;
-  cursor: default;
 }

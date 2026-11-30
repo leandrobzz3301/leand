@@ -25,11 +25,9 @@ import {
 import { sanitizeSvgIcon } from '@services/extensions/svgIcon'
 import {
   getExtensionContextKey,
-  setExtensionContextKey,
   subscribeToExtensionContextKeys
 } from '@services/extensions/hostBridge'
 import { evaluateWhen } from '@services/extensions/when'
-import { bindTabsDockedContext } from '@features/tabs'
 import type { ActivityBarButton, ActivityBarSide } from './types'
 import { getOrderedButtons, subscribeToButtonLayout } from './layout'
 import { consumeDragClick, startButtonDrag } from './buttonDrag'
@@ -67,16 +65,6 @@ export function ActivityBar({ side }: { side: ActivityBarSide }): JSX.Element | 
   // Una barra desactivada no se renderiza: sus botones pasan a la otra.
   const merged = disabledSide !== 'none' && disabledSide !== side
   const otherSide: ActivityBarSide = side === 'left' ? 'right' : 'left'
-
-  // El estado "tabs acopladas" publica su clave de contexto con el hostBridge.
-  // Se conecta ACÁ (la barra ya depende del hostBridge) y no en el store, para
-  // que `@features/tabs` no arrastre servicios: `persistence` lo importa y sería
-  // un ciclo. El botón `tabs` (when: 'tabsDocked') queda visible solo en modo
-  // acoplado. Va en un efecto (no en el módulo) porque el hostBridge puede
-  // estar a mitad de inicializar durante un ciclo de imports.
-  useEffect(() => {
-    bindTabsDockedContext((key, value) => setExtensionContextKey(key, value))
-  }, [])
 
   const buttons = useMemo<ActivityBarButton[]>(() => {
     if (disabledSide === side) return []

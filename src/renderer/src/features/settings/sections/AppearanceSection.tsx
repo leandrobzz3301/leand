@@ -13,9 +13,9 @@
 
 import { useCallback, useEffect, useRef, useState, type JSX, type MouseEvent } from 'react'
 import { ProductIcon } from '@services/productIcons/components'
-import { ContextMenu, SegmentedTabs, type ContextMenuItem } from '@ui'
+import { ContextMenu, IconButton, SegmentedTabs, type ContextMenuItem } from '@ui'
 import { ExtensionBrowser } from './ExtensionBrowser'
-import { ExtensionTools } from './ExtensionTools'
+import { ExplorerShell, FilterButton, explorerStyles, type FilterGroup } from './Explorer'
 import {
   listRegisteredThemes,
   getActiveThemeId,
@@ -169,6 +169,16 @@ export function AppearanceSection(): JSX.Element {
   const activeTheme = themes.find((theme) => theme.id === activeId) ?? null
   const activeFontFamily = activeTheme?.definition.fonts?.ui?.family ?? null
 
+  const openFallbackMenu = (event: MouseEvent<HTMLButtonElement>): void => {
+    const trigger = event.currentTarget
+    const rect = trigger.getBoundingClientRect()
+    showContextMenu(trigger, rect.left, rect.bottom, (['system', 'original'] as const).map((mode) => ({
+      label: mode === 'system' ? t('common.system') : t('common.original'),
+      checked: fallback === mode,
+      onClick: () => pickFallback(mode)
+    })))
+  }
+
   const pickFallback = (mode: FontFallbackMode): void => {
     setFontFallbackMode(mode)
     setFallback(mode)
@@ -259,78 +269,44 @@ export function AppearanceSection(): JSX.Element {
     return byName
   })
 
-  const creatorLabel =
-    creator === 'all'
-      ? t('appearance.filter.all')
-      : (creators.find((entry) => entry.key === creator)?.label ?? creator)
-  const extensionFilterLabel =
-    extensionFilter === 'all'
-      ? t('appearance.filter.all.extensions')
-      : (extensions.find((entry) => entry.key === extensionFilter)?.label ?? extensionFilter)
-  const sortLabel =
-    sort === 'creator'
-      ? t('appearance.sort.creator')
-      : sort === 'version'
-        ? t('appearance.sort.version')
-        : t('appearance.sort.name')
-
-  const openCreatorMenu = (event: MouseEvent<HTMLButtonElement>): void => {
-    const trigger = event.currentTarget
-    const rect = trigger.getBoundingClientRect()
-    showContextMenu(trigger, rect.left, rect.bottom, [
-      {
-        label: t('appearance.filter.all'),
-        checked: creator === 'all',
-        onClick: () => setCreator('all')
-      },
-      ...creators.map((entry) => ({
-        label: entry.label,
-        shortcut: String(entry.count),
-        checked: creator === entry.key,
-        onClick: () => setCreator(entry.key)
-      }))
-    ])
-  }
-
-  const openExtensionMenu = (event: MouseEvent<HTMLButtonElement>): void => {
-    const trigger = event.currentTarget
-    const rect = trigger.getBoundingClientRect()
-    showContextMenu(trigger, rect.left, rect.bottom, [
-      {
-        label: t('appearance.filter.all.extensions'),
-        checked: extensionFilter === 'all',
-        onClick: () => setExtensionFilter('all')
-      },
-      ...extensions.map((entry) => ({
-        label: entry.label,
-        shortcut: String(entry.count),
-        checked: extensionFilter === entry.key,
-        onClick: () => setExtensionFilter(entry.key)
-      }))
-    ])
-  }
-
-  const openSortMenu = (event: MouseEvent<HTMLButtonElement>): void => {
-    const trigger = event.currentTarget
-    const rect = trigger.getBoundingClientRect()
-    showContextMenu(trigger, rect.left, rect.bottom, [
-      {
-        label: t('appearance.sort.creator'),
-        checked: sort === 'creator',
-        onClick: () => setSort('creator')
-      },
-      {
-        label: t('appearance.sort.version'),
-        checked: sort === 'version',
-        onClick: () => setSort('version')
-      },
-      {
-        label: t('appearance.sort.name'),
-        checked: sort === 'name',
-        onClick: () => setSort('name')
-      }
-    ])
-  }
+  const filterGroups: FilterGroup[] = [
+    {
+      label: t('appearance.filter.creator'),
+      options: [
+        { label: t('appearance.filter.all'), checked: creator === 'all', onClick: () => setCreator('all') },
+        ...creators.map((entry) => ({
+          label: entry.label,
+          shortcut: String(entry.count),
+          checked: creator === entry.key,
+          onClick: () => setCreator(entry.key)
+        }))
+      ]
+    },
+    {
+      label: t('appearance.filter.extension'),
+      options: [
+        {
+          label: t('appearance.filter.all.extensions'),
+          checked: extensionFilter === 'all',
+          onClick: () => setExtensionFilter('all')
+        },
+        ...extensions.map((entry) => ({
+          label: entry.label,
+          shortcut: String(entry.count),
+          checked: extensionFilter === entry.key,
+          onClick: () => setExtensionFilter(entry.key)
+        }))
+      ]
+    },
+    {
+      label: t('appearance.sort.label'),
+      options: [
+        { label: t('appearance.sort.creator'), checked: sort === 'creator', onClick: () => setSort('creator') },
+        { label: t('appearance.sort.version'), checked: sort === 'version', onClick: () => setSort('version') },
+        { label: t('appearance.sort.name'), checked: sort === 'name', onClick: () => setSort('name') }
+      ]
+    }
+  ]
 
   // Scroll de la lista: es un scroller PROPIO (`.browser`, 340px). Al entrar a
   // Ajustes el modal hace `scrollTo(0)` sobre SU contenedor, así que la lista
@@ -352,7 +328,7 @@ export function AppearanceSection(): JSX.Element {
   }, [activeId, visibleThemes.length])
 
   return (
-    <div className={[styles.section, view === 'extensions' ? styles.sectionAuto : null].filter(Boolean).join(' ')}>
+    <div className={styles.section}>
       <SegmentedTabs
         items={APPEARANCE_VIEWS.map((entry) => ({ id: entry.id, label: t(entry.labelKey) }))}
         activeId={view}
@@ -361,83 +337,47 @@ export function AppearanceSection(): JSX.Element {
       />
 
       {view === 'extensions' ? (
-        <>
-          <ExtensionBrowser />
-          <ExtensionTools />
-        </>
+        <ExtensionBrowser />
       ) : (
         <>
       {allThemes.length === 0 ? (
         <p className={styles.empty}>{t('appearance.empty')}</p>
       ) : (
-        <div ref={browserRef} className={styles.browser}>
-          <div className={styles.themeSearchWrap}>
-            <input
-              className={styles.themeSearchInput}
-              value={query}
-              onChange={(event) => setQuery(event.target.value)}
-              placeholder={t('appearance.search.placeholder')}
-              aria-label={t('appearance.search.aria')}
-              spellCheck={false}
-            />
-            <div className={styles.controlsRow}>
-              <button
-                type="button"
-                className={styles.controlButton}
+        <ExplorerShell
+          query={query}
+          onQuery={setQuery}
+          placeholder={t('appearance.search.placeholder')}
+          ariaLabel={t('appearance.search.aria')}
+          containerRef={browserRef}
+          actions={
+            <>
+              <FilterButton groups={filterGroups} />
+              <IconButton
+                label={t('appearance.font.fallbackAria')}
+                title={t('appearance.font.actual', {
+                  source: t('appearance.font.source'),
+                  font: activeFontFamily ?? t('appearance.font.none')
+                })}
+                size="sm"
+                shape="rounded"
                 aria-haspopup="menu"
-                onClick={openCreatorMenu}
+                onClick={openFallbackMenu}
               >
-                <span className={styles.controlLabel}>{t('appearance.filter.creator')}</span>
-                <span className={styles.controlValue}>{creatorLabel}</span>
-                <ProductIcon
-                  id="chevron-down"
-                  size={12}
-                  className={styles.controlChevron}
-                  aria-hidden="true"
-                />
-              </button>
+                <ProductIcon id="font" size={14} />
+              </IconButton>
               <button
                 type="button"
-                className={styles.controlButton}
-                aria-haspopup="menu"
-                onClick={openExtensionMenu}
-              >
-                <span className={styles.controlLabel}>{t('appearance.filter.extension')}</span>
-                <span className={styles.controlValue}>{extensionFilterLabel}</span>
-                <ProductIcon
-                  id="chevron-down"
-                  size={12}
-                  className={styles.controlChevron}
-                  aria-hidden="true"
-                />
-              </button>
-              <button
-                type="button"
-                className={styles.controlButton}
-                aria-haspopup="menu"
-                onClick={openSortMenu}
-              >
-                <span className={styles.controlLabel}>{t('appearance.sort.label')}</span>
-                <span className={styles.controlValue}>{sortLabel}</span>
-                <ProductIcon
-                  id="chevron-down"
-                  size={12}
-                  className={styles.controlChevron}
-                  aria-hidden="true"
-                />
-              </button>
-              <button
-                type="button"
-                className={styles.resetBtn}
+                className={explorerStyles.resetBtn}
                 disabled={activeId === null}
                 onClick={handleReset}
               >
                 {t('appearance.active.reset')}
               </button>
-            </div>
-          </div>
+            </>
+          }
+        >
           {visibleThemes.length === 0 ? (
-            <p className={styles.empty}>
+            <p className={explorerStyles.empty}>
               {q
                 ? t('appearance.search.noResults', { query: query.trim() })
                 : t('appearance.filter.empty')}
@@ -454,40 +394,8 @@ export function AppearanceSection(): JSX.Element {
               ))}
             </div>
           )}
-        </div>
+        </ExplorerShell>
       )}
-
-      {/* Fuente del tema SIEMPRE abajo del explorador (aunque el tema activo no
-          declare fuente): el respaldo sigue siendo una preferencia del cascarón. */}
-      <div className={styles.fontBox}>
-        <div className={styles.fontHead}>
-          <span className={styles.fontName}>
-            {activeFontFamily ?? t('appearance.font.none')}
-          </span>
-          <span className={styles.fontTag}>{t('appearance.font.source')}</span>
-        </div>
-        <p className={styles.hint}>{t('appearance.font.fallbackHint')}</p>
-        <div
-          className={styles.fontTabs}
-          role="tablist"
-          aria-label={t('appearance.font.fallbackAria')}
-        >
-          {(['system', 'original'] as const).map((mode) => (
-            <button
-              key={mode}
-              type="button"
-              role="tab"
-              aria-selected={fallback === mode}
-              className={[styles.fontTab, fallback === mode ? styles.fontTabActive : null]
-                .filter(Boolean)
-                .join(' ')}
-              onClick={() => pickFallback(mode)}
-            >
-              {mode === 'system' ? t('common.system') : t('common.original')}
-            </button>
-          ))}
-        </div>
-      </div>
 
       {activeId === null ? <p className={styles.baseNote}>{t('appearance.base.note')}</p> : null}
       {menu ? (

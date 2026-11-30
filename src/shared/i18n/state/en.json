@@ -72,14 +72,6 @@
       "at": "2026-09-25T17:09:27.662Z",
       "approvedAt": "2026-09-25T17:09:51.741Z"
     },
-    "appearance.font.fallbackHint": {
-      "src": "c001bd30477c12de",
-      "area": "appearance",
-      "machine": true,
-      "needsReview": false,
-      "at": "2026-09-25T17:09:27.662Z",
-      "approvedAt": "2026-09-25T17:09:51.741Z"
-    },
     "appearance.font.none": {
       "src": "56ff48a83c71427a",
       "area": "appearance",
@@ -656,14 +648,6 @@
       "at": "2026-09-25T17:59:22.545Z",
       "approvedAt": "2026-09-25T17:59:30.392Z"
     },
-    "layout.panel.tabs": {
-      "src": "8e5ea509893e6dfd",
-      "area": "layout",
-      "machine": false,
-      "needsReview": false,
-      "at": "2026-10-04T00:00:00.000Z",
-      "approvedAt": "2026-10-04T00:00:00.000Z"
-    },
     "layout.redimensionar.panel.derecho": {
       "src": "833dbff5550fd675",
       "area": "layout",
@@ -743,30 +727,6 @@
       "needsReview": false,
       "at": "2026-09-25T17:29:47.828Z",
       "approvedAt": "2026-09-25T17:32:07.887Z"
-    },
-    "layout.tabs.al.panel": {
-      "src": "e8b12c65e63688c3",
-      "area": "layout",
-      "machine": false,
-      "needsReview": false,
-      "at": "2026-10-04T00:00:00.000Z",
-      "approvedAt": "2026-10-04T00:00:00.000Z"
-    },
-    "layout.tabs.arriba": {
-      "src": "3ec50abcd0814f49",
-      "area": "layout",
-      "machine": false,
-      "needsReview": false,
-      "at": "2026-10-04T00:00:00.000Z",
-      "approvedAt": "2026-10-04T00:00:00.000Z"
-    },
-    "layout.tabs.ninguna": {
-      "src": "36d4502c061b7d0c",
-      "area": "layout",
-      "machine": false,
-      "needsReview": false,
-      "at": "2026-10-04T00:00:00.000Z",
-      "approvedAt": "2026-10-04T00:00:00.000Z"
     },
     "layout.uselayout.debe.usarse.dentro.de": {
       "src": "54299709a6ac29e6",
@@ -2951,6 +2911,190 @@
       "needsReview": false,
       "at": "2026-11-29T06:10:04.445322Z",
       "approvedAt": "2026-11-29T06:10:04.445322Z"
+    },
+    "settings.extension.cancelar": {
+      "src": "bb9dbb406dcbd524",
+      "area": "settings",
+      "machine": false,
+      "needsReview": false,
+      "at": "2026-11-30T00:22:12.568881Z",
+      "approvedAt": "2026-11-30T00:22:12.568881Z"
+    },
+    "settings.extension.huerfano": {
+      "src": "2abff1043a328841",
+      "area": "settings",
+      "machine": false,
+      "needsReview": false,
+      "at": "2026-11-30T00:22:12.568881Z",
+      "approvedAt": "2026-11-30T00:22:12.568881Z"
+    },
+    "settings.extension.datos.claves": {
+      "src": "f8f88f33317041c1",
+      "area": "settings",
+      "machine": false,
+      "needsReview": false,
+      "at": "2026-11-30T00:22:12.568881Z",
+      "approvedAt": "2026-11-30T00:22:12.568881Z"
+    },
+    "settings.extension.datos.tamaño": {
+      "src": "5593f0f86c06d821",
+      "area": "settings",
+      "machine": false,
+      "needsReview": false,
+      "at": "2026-11-30T00:22:12.568881Z",
+      "approvedAt": "2026-11-30T00:22:12.568881Z"
+    },
+    "settings.extension.datos.eliminar": {
+      "src": "98df9442f9645132",
+      "area": "settings",
+      "machine": false,
+      "needsReview": false,
+      "at": "2026-11-30T00:22:12.568881Z",
+      "approvedAt": "2026-11-30T00:22:12.568881Z"
+    },
+    "settings.extension.datos.confirmar": {
+      "src": "76df1d99398f3471",
+      "area": "settings",
+      "machine": false,
+      "needsReview": false,
+      "at": "2026-11-30T00:22:12.568881Z",
+      "approvedAt": "2026-11-30T00:22:12.568881Z"
+    },
+    "settings.contribuciones.paneles": {
+      "src": "6a0599853a933dad",
+      "area": "settings",
+      "machine": false,
+      "needsReview": false,
+      "at": "2026-11-30T00:38:08.511212Z",
+      "approvedAt": "2026-11-30T00:38:08.511212Z"
+    },
+    "settings.contribuciones.botones": {
+      "src": "12e7b9e5bd78fd46",
+      "area": "settings",
+      "machine": false,
+      "needsReview": false,
+      "at": "2026-11-30T00:38:08.511212Z",
+      "approvedAt": "2026-11-30T00:38:08.511212Z"
+    },
+    "settings.contribuciones.tabs": {
+      "src": "dc09d2d0b5e5fdb5",
+      "area": "settings",
+      "machine": false,
+      "needsReview": false,
+      "at": "2026-11-30T00:38:08.511212Z",
+      "approvedAt": "2026-11-30T00:38:08.511212Z"
+    },
+    "settings.contribuciones.temas": {
+      "src": "a9c52331c61301c7",
+      "area": "settings",
+      "machine": false,
+      "needsReview": false,
+      "at": "2026-11-30T00:38:08.511212Z",
+      "approvedAt": "2026-11-30T00:38:08.511212Z"
+    },
+    "settings.contribuciones.iconos.archivo": {
+      "src": "931b607787906e30",
+      "area": "settings",
+      "machine": false,
+      "needsReview": false,
+      "at": "2026-11-30T00:38:08.511212Z",
+      "approvedAt": "2026-11-30T00:38:08.511212Z"
+    },
+    "settings.contribuciones.iconos.ui": {
+      "src": "14d770daae208027",
+      "area": "settings",
+      "machine": false,
+      "needsReview": false,
+      "at": "2026-11-30T00:38:08.511212Z",
+      "approvedAt": "2026-11-30T00:38:08.511212Z"
+    },
+    "settings.extension.desplegar": {
+      "src": "415251bf1ebbe930",
+      "area": "settings",
+      "machine": false,
+      "needsReview": false,
+      "at": "2026-11-30T01:41:15.142226Z",
+      "approvedAt": "2026-11-30T01:41:15.142226Z"
+    },
+    "settings.extension.contraer": {
+      "src": "58d753675ee7aaac",
+      "area": "settings",
+      "machine": false,
+      "needsReview": false,
+      "at": "2026-11-30T01:41:15.142226Z",
+      "approvedAt": "2026-11-30T01:41:15.142226Z"
+    },
+    "settings.extension.detalle.autor": {
+      "src": "9a943c10049fcec5",
+      "area": "settings",
+      "machine": false,
+      "needsReview": false,
+      "at": "2026-11-30T01:44:24.046265Z",
+      "approvedAt": "2026-11-30T01:44:24.046265Z"
+    },
+    "settings.extension.detalle.version": {
+      "src": "8b89a6c95defffdc",
+      "area": "settings",
+      "machine": false,
+      "needsReview": false,
+      "at": "2026-11-30T01:44:24.046265Z",
+      "approvedAt": "2026-11-30T01:44:24.046265Z"
+    },
+    "settings.extension.detalle.aportes": {
+      "src": "31e279d59d7ace4a",
+      "area": "settings",
+      "machine": false,
+      "needsReview": false,
+      "at": "2026-11-30T01:44:24.046265Z",
+      "approvedAt": "2026-11-30T01:44:24.046265Z"
+    },
+    "settings.extension.acciones": {
+      "src": "fb89a30ba7f64d18",
+      "area": "settings",
+      "machine": false,
+      "needsReview": false,
+      "at": "2026-11-30T02:22:12.295855Z",
+      "approvedAt": "2026-11-30T02:22:12.295855Z"
+    },
+    "settings.extension.nombre.huerfano": {
+      "src": "275e9ff6e2902c36",
+      "area": "settings",
+      "machine": false,
+      "needsReview": false,
+      "at": "2026-11-30T02:30:49.404314Z",
+      "approvedAt": "2026-11-30T02:30:49.404314Z"
+    },
+    "appearance.filter": {
+      "src": "06b52c36446a620a",
+      "area": "appearance",
+      "machine": false,
+      "needsReview": false,
+      "at": "2026-11-30T02:57:05.976752Z",
+      "approvedAt": "2026-11-30T02:57:05.976752Z"
+    },
+    "appearance.font.actual": {
+      "src": "3e83b7f4b466e953",
+      "area": "appearance",
+      "machine": false,
+      "needsReview": false,
+      "at": "2026-11-30T03:07:42.781084Z",
+      "approvedAt": "2026-11-30T03:07:42.781084Z"
+    },
+    "settings.iconos": {
+      "src": "b968d7a7714d3b78",
+      "area": "settings",
+      "machine": false,
+      "needsReview": false,
+      "at": "2026-11-30T03:20:11.739917Z",
+      "approvedAt": "2026-11-30T03:20:11.739917Z"
+    },
+    "common.filtrar": {
+      "src": "06b52c36446a620a",
+      "area": "common",
+      "machine": false,
+      "needsReview": false,
+      "at": "2026-11-30T03:28:32.779037Z",
+      "approvedAt": "2026-11-30T03:28:32.779037Z"
     }
   },
   "version": 1

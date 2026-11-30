@@ -9,7 +9,6 @@
   "layout.no.hay.panel.activo": "No panel is active",
   "layout.no.se.pudo.cargar.el": "The panel could not be loaded",
   "layout.panel": "Panel",
-  "layout.panel.tabs": "Tabs",
   "layout.redimensionar.panel.derecho": "Resize the right panel",
   "layout.redimensionar.panel.derecho.e.inferior": "Resize the right and bottom panels",
   "layout.redimensionar.panel.inferior": "Resize bottom panel",
@@ -24,9 +23,6 @@
   "layout.slot.left": "Left",
   "layout.slot.right": "Right",
   "layout.slot.vacio": "Empty slot",
-  "layout.tabs.al.panel": "Show tabs in the panel",
-  "layout.tabs.arriba": "Show tabs on top",
-  "layout.tabs.ninguna": "No open tabs",
   "layout.uselayout.debe.usarse.dentro.de": "`useLayout` must be used inside `<layoutprovider>`</layoutprovider>",
   "layout.usepanelid.debe.usarse.dentro.de": "usePanelId() must be used within a panel mounted by PanelHost",
   "layout.usepaneltitle.debe.usarse.dentro.de": "Use `usePanelTitle` inside `<paneltitleprovider>`</paneltitleprovider>"

@@ -4,455 +4,52 @@
  * Licencia completa en LICENSE (Apache License 2.0).
  */
 
-.section {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-4);
-}
-
-.header {
-  display: flex;
-  gap: var(--space-2);
-  color: var(--color-accent);
-}
-
-.headerText {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-
-.headerText h3 {
-  margin: 0;
-  font-size: var(--text-sm);
-  font-weight: 600;
-  color: var(--color-text);
-}
-
-.headerText p {
-  margin: 2px 0 0;
-  font-size: var(--text-xs);
-  color: var(--color-text-secondary);
-  line-height: var(--leading-normal);
-}
-
-/* ── Raíz de extensiones configurable ──────────────────────────────────── */
-
-.dirBox {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
-  padding: var(--space-2);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
-  background: var(--color-surface-raised);
-}
-
-.dirInputWrap {
-  position: relative;
-  display: flex;
-  flex: 1;
-  min-width: 0;
-}
-
-.dirInput {
-  flex: 1;
-  min-width: 0;
-  height: 30px;
-  padding: 0 56px 0 var(--space-2);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-sm);
-  background: var(--color-surface);
-  color: var(--color-text);
-  font-family: inherit;
-  font-size: var(--text-xs);
-}
-
-.dirIcon {
-  position: absolute;
-  top: 3px;
-  right: 4px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 24px;
-  height: 24px;
-  padding: 0;
-  border: none;
-  border-radius: var(--radius-sm);
-  background: transparent;
-  color: var(--color-text-muted);
-  cursor: pointer;
-}
-
-.dirIcon:first-of-type {
-  right: 30px;
-}
-
-.dirIcon:hover:not(:disabled) {
-  background: var(--color-hover);
-  color: var(--color-text);
-}
-
-.dirIcon:disabled {
-  opacity: 0.5;
-  cursor: default;
-}
-
-.dirButton {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-  padding: 5px 10px;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-sm);
-  background: var(--color-surface);
-  color: var(--color-text-secondary);
-  font-family: inherit;
-  font-size: var(--text-xs);
-  white-space: nowrap;
-  cursor: pointer;
-  transition:
-    background-color var(--duration-fast) var(--ease-out),
-    color var(--duration-fast) var(--ease-out);
-}
-
-.dirButton:hover:not(:disabled) {
-  background: var(--color-hover);
-  color: var(--color-text);
-}
-
-.dirButton:disabled {
-  opacity: 0.5;
-  cursor: default;
-}
-
-.list {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
-  margin: 0;
-  padding: var(--space-1);
-  list-style: none;
-  /* Contenedor con scroll interno (igual que Servidores/Temas): una lista
-     larga no estira el panel. */
-  max-height: 340px;
-  overflow-y: auto;
-  overflow-x: hidden;
-  scrollbar-gutter: stable;
-  border-radius: var(--radius-md);
-  background: var(--color-surface-raised);
-}
-
-.row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-3);
-  padding: var(--space-3);
-  border: none;
-  border-radius: var(--radius-md);
-  background: var(--color-surface);
-}
-
-.rowInfo {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  min-width: 0;
-}
-
-.rowName {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
-  font-size: var(--text-sm);
-  font-weight: 500;
-  color: var(--color-text);
-}
-
-.badgeBuiltin,
-.badgeUser {
-  padding: 1px 6px;
-  border-radius: var(--radius-sm);
-  font-size: var(--text-xs);
-  font-weight: 400;
-}
-
-.badgeBuiltin {
-  background: color-mix(in srgb, var(--color-accent) 12%, transparent);
-  color: var(--color-accent);
-}
-
-.badgeUser {
-  background: var(--color-hover);
-  color: var(--color-text-secondary);
-}
-
-.rowMeta {
-  font-size: var(--text-xs);
-  color: var(--color-text-muted);
-}
-
-.rowContributions {
-  font-size: var(--text-xs);
-  color: var(--color-text-secondary);
-}
-
-.rowDisabled {
-  opacity: 0.6;
-}
-
-.rowActions {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
-  flex-shrink: 0;
-}
-
-.badgeDisabled {
-  padding: 1px 6px;
-  border-radius: var(--radius-sm);
-  font-size: var(--text-xs);
-  font-weight: 400;
-  background: var(--color-hover);
-  color: var(--color-text-muted);
-}
-
-.iconButton {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 28px;
-  height: 28px;
-  flex-shrink: 0;
-  border: none;
-  border-radius: var(--radius-sm);
-  background: transparent;
-  color: var(--color-text-secondary);
-  cursor: pointer;
-  transition:
-    background-color var(--duration-fast) var(--ease-out),
-    color var(--duration-fast) var(--ease-out);
-}
-
-.iconButton:hover {
-  background: var(--color-hover);
-  color: var(--color-danger, #e5484d);
-}
-
-.iconButton:disabled {
-  opacity: 0.5;
-  cursor: default;
-}
-
-.empty {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
-  padding: var(--space-3);
-  border: none;
-  border-radius: var(--radius-md);
-  background: var(--color-surface);
-  font-size: var(--text-xs);
-  color: var(--color-text-secondary);
-}
-
-.footer {
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
-}
-
-.primaryButton {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-  padding: 6px 12px;
-  border: none;
-  border-radius: var(--radius-sm);
-  background: var(--color-accent);
-  color: var(--color-on-accent, #fff);
-  font-family: inherit;
-  font-size: var(--text-xs);
-  font-weight: 500;
-  cursor: pointer;
-  transition: filter var(--duration-fast) var(--ease-out);
-}
-
-.primaryButton:hover {
-  filter: brightness(1.1);
-}
-
-.primaryButton:disabled {
-  opacity: 0.6;
-  cursor: default;
-}
-
-.statusOk {
-  font-size: var(--text-xs);
-  color: var(--color-success, #30a46c);
-}
-
-.statusError {
-  font-size: var(--text-xs);
-  color: var(--color-danger, #e5484d);
-}
-
-/* ── Explorador compartido: MISMO lenguaje visual que el de temas ────────── */
-
-.browser {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
-  flex: 0 0 100%;
-  min-height: 0;
-  overflow-y: auto;
-  padding: var(--space-3);
-  border: none;
-  border-radius: var(--radius-md);
-  background: var(--color-surface-raised);
-}
-
-/* Dentro del tab de Apariencia el explorador no debe comerse toda la altura:
-   las herramientas (carpeta, instalación, iconos) van debajo y tienen que ser
-   alcanzables con el scroll del modal. */
-.browserCompact {
-  flex: 0 0 auto;
-  max-height: 340px;
-}
-
-.searchWrap {
-  position: sticky;
-  top: calc(-1 * var(--space-3));
-  z-index: 1;
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
-  margin: calc(-1 * var(--space-3)) calc(-1 * var(--space-3)) 0;
-  padding: var(--space-3) var(--space-3) var(--space-2);
-  background: var(--color-surface-raised);
-}
-
-.searchInput {
-  flex: 0 0 auto;
-  width: 100%;
-  min-width: 0;
-  height: 40px;
-  padding: 0 var(--space-3);
-  border: none;
-  border-radius: var(--radius-md);
-  background: var(--color-bg);
-  color: var(--color-text);
-  font-family: inherit;
-  font-size: var(--text-sm);
-  outline: none;
-}
-
-.searchInput::placeholder { color: var(--color-text-muted); }
-
-.controlsRow { display: flex; flex-wrap: wrap; gap: var(--space-2); }
-
-.controlButton {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
-  min-width: 0;
-  height: 32px;
-  padding: 0 var(--space-2) 0 var(--space-3);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
-  background: var(--color-surface);
-  color: var(--color-text-secondary);
-  font-family: inherit;
-  font-size: var(--text-xs);
-  font-weight: 500;
-  text-align: left;
-  cursor: pointer;
-  transition:
-    background-color var(--duration-fast) var(--ease-out),
-    border-color var(--duration-fast) var(--ease-out),
-    color var(--duration-fast) var(--ease-out);
-}
-
-.controlButton:hover {
-  border-color: color-mix(in srgb, var(--color-accent) 38%, var(--color-border));
-  background: var(--color-surface-raised);
-  color: var(--color-text);
-}
-
-.controlLabel {
-  flex-shrink: 0;
-  color: var(--color-text-muted);
-  font-weight: 400;
-  white-space: nowrap;
-}
-
-.controlValue {
-  min-width: 0;
-  max-width: 160px;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  color: var(--color-text);
-}
-
-.controlChevron { flex-shrink: 0; color: var(--color-text-muted); }
+/* Estilo propio de la lista de extensiones. El contenedor, la barra y el
+   botón Filtrar viven en `Explorer/`, compartidos con Temas. */
 
 .grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-  gap: var(--space-2);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
 }
 
 .card {
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: var(--space-2);
-  padding: var(--space-3);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 32px;
+  padding: 6px 10px;
+  border: none;
+  border-radius: var(--radius-sm);
   background: transparent;
-  color: var(--color-text);
+  color: var(--color-text-secondary);
+  font-size: var(--text-xs);
+  font-weight: normal;
   font-family: inherit;
   text-align: left;
-  cursor: default;
+  cursor: pointer;
   transition:
-    border-color var(--duration-fast) var(--ease-out),
-    background-color var(--duration-fast) var(--ease-out);
+    background-color var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out);
 }
 
-.card:hover { background: var(--color-hover); }
-
-.cardActive {
-  border-color: var(--color-accent);
-  background: color-mix(in srgb, var(--color-accent) 8%, transparent);
+.card:hover {
+  background: var(--color-hover);
+  color: var(--color-text);
 }
 
-.cardName { font-size: var(--text-xs); font-weight: 600; }
+.card:focus-visible {
+  outline: 1px solid var(--color-accent);
+  outline-offset: -1px;
+}
 
-.cardSource {
-  width: 100%;
+.cardName {
+  flex: 0 0 160px;
+  color: var(--color-text);
+  font-size: var(--text-sm);
+  font-weight: normal;
   overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  font-size: 10px;
-  color: var(--color-text-muted);
-}
-
-/* En vez de las franjas de color del tema, la tarjeta muestra los aportes. */
-.contributions {
-  display: flex;
-  align-items: center;
-  width: 100%;
-  height: 22px;
-  padding: 0 var(--space-2);
-  overflow: hidden;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-sm);
-  color: var(--color-text-secondary);
-  font-size: 10px;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -460,48 +57,7 @@
 .cardMeta {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  width: 100%;
+  justify-content: flex-end;
   gap: var(--space-2);
-}
-
-.badgeOff {
-  background: var(--color-hover);
-  color: var(--color-text-secondary);
-}
-
-.author {
-  font-size: 10px;
-  color: var(--color-text-muted);
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-/* Igual que `Restaurar tema base` en Apariencia: última acción del toolbar,
-   pegada al borde derecho. */
-.resetBtn {
   margin-left: auto;
-  padding: 4px 12px;
-  border: none;
-  border-radius: var(--radius-capsule);
-  background: var(--color-hover);
-  color: var(--color-text-secondary);
-  font-size: var(--text-xs);
-  font-weight: 500;
-  font-family: inherit;
-  cursor: pointer;
-  transition:
-    background-color var(--duration-fast) var(--ease-out),
-    color var(--duration-fast) var(--ease-out);
-}
-
-.resetBtn:hover:not(:disabled) {
-  background: var(--color-active);
-  color: var(--color-text);
-}
-
-.resetBtn:disabled {
-  opacity: 0.5;
-  cursor: default;
 }

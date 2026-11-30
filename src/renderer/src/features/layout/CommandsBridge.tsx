@@ -3,14 +3,13 @@
 // Licencia completa en LICENSE (Apache License 2.0).
 
 /**
- * Registra los comandos genéricos de layout: visibilidad de slots y modo de
- * presentación de las tabs. Vive dentro de LayoutProvider.
+ * Registra los comandos genéricos de layout: visibilidad de slots. Vive
+ * dentro de LayoutProvider.
  */
 
 import { useEffect, type JSX } from 'react'
 import { commandRegistry } from '@services/commands'
 import { t, type MessageKey } from '@core/i18n'
-import { isTabsDocked, setTabsDocked } from '@features/tabs'
 import { toggleSlotVisibility } from './actions'
 import type { SlotId } from './types'
 
@@ -32,18 +31,6 @@ export function LayoutCommandsBridge(): JSX.Element | null {
       })
     )
     return () => unsubs.forEach((unsub) => unsub())
-  }, [])
-
-  useEffect(() => {
-    const unsub = commandRegistry.register({
-      id: 'tabs.toggleDocked',
-      get title() {
-        return isTabsDocked() ? t('layout.tabs.arriba') : t('layout.tabs.al.panel')
-      },
-      category: 'Paneles',
-      run: () => setTabsDocked(!isTabsDocked())
-    })
-    return unsub
   }, [])
 
   return null

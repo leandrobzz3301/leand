@@ -21,14 +21,6 @@ export {
   subscribeToTabWidth,
   _resetTabWidthForTests
 } from './tabSize'
-export {
-  isTabsDocked,
-  setTabsDocked,
-  toggleTabsDocked,
-  subscribeToTabsDocked,
-  bindTabsDockedContext,
-  TABS_DOCKED_CONTEXT_KEY
-} from './dock'
 export type { TabKind, TabSpec, StripId, StripState } from './types'
 export {
   tabHeaderKey,

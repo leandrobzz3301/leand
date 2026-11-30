@@ -46,6 +46,11 @@ export interface ExtensionManifest {
   engine?: string
   /** Permisos declarados — deny-by-default (ver shared/permissions). */
   permissions?: string[]
+  /**
+   * Namespace de los datos que la extensión guarda en el vault. El shell no
+   * adivina prefijos: si no se declara, usa el id de la extensión.
+   */
+  data?: { namespace?: string }
   /** Punto de entrada del paquete compilado (.sef). Default: dist/index.js. */
   entry?: string
   /**
@@ -131,6 +136,8 @@ export interface RegisteredExtension {
   isBuiltin: boolean
   /** No se lista en Ajustes → Extensiones (packs de datos internos). */
   hidden?: boolean
+  /** Prefijo que usa esta extensión para sus claves en el vault. */
+  dataNamespace: string
 }
 
 /** Tab del strip central de una extensión. */
