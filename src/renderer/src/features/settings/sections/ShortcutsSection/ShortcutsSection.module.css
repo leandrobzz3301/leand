@@ -1,37 +1,4 @@
-/*
- * Copyright 2026 Scrakk Studio — fork Leand Shell, modificado por Leand
- * SPDX-License-Identifier: Apache-2.0
- * Licencia completa en LICENSE (Apache License 2.0).
- */
 
-/*
- * Atajos — mismo lenguaje que Servidores LSP / Apariencia / Skills:
- * filas planas sobre la superficie (sin cards ni cápsulas), buscador sticky,
- * `SegmentedTabs` para el esquema y `LoadingButton` para las acciones.
- */
-
-.section {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-3);
-  /* Ocupa el alto del panel de Ajustes: la superficie scrollea por dentro. */
-  height: 100%;
-  min-height: 0;
-}
-
-.headerText h3 {
-  margin: 0;
-  font-size: var(--text-sm);
-  font-weight: 600;
-  color: var(--color-text);
-}
-
-.headerText p {
-  margin: 2px 0 0;
-  font-size: var(--text-xs);
-  color: var(--color-text-secondary);
-  line-height: var(--leading-normal);
-}
 
 .summary {
   margin: 0;

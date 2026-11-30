@@ -2,143 +2,147 @@
   "name": "Leand Day",
   "type": "light",
   "colors": {
-    "bg": "#fbf1c7",
-    "surface": "#f2e5bc",
-    "border": "#d5c4a1",
-    "accent": "#d65d0e",
-    "text": "#3c3836",
-    "textSecondary": "#504945",
-    "textMuted": "#7c6f64",
-    "error": "#cc241d",
-    "warning": "#d79921",
-    "success": "#98971a",
-    "info": "#458588",
-    "scrollbarThumb": "#bdae93",
-    "scrollbarThumbHover": "#a89984",
-    "indentGuide": "#e0d5b8",
-    "surfaceRaised": "#f3e7c0",
-    "hover": "#f4e8c4",
-    "active": "#f4eac8",
-    "accentHover": "#da6d26",
-    "accentActive": "#dd7a39",
-    "errorHover": "#d23e38",
-    "onAccent": "#ffffff",
-    "onError": "#ffffff",
-    "borderStrong": "#dacbac",
-    "editorBg": "#f2e5bc",
-    "panelBorder": "#d5c4a1"
+    "bg": "#f5f6f3",
+    "surface": "#ebede8",
+    "surfaceRaised": "#e2e4dd",
+    "border": "#ced3c5",
+    "borderStrong": "#b9c0aa",
+    "accent": "#62822b",
+    "accentHover": "#516d22",
+    "accentActive": "#405719",
+    "onAccent": "#fafbf9",
+    "text": "#262b1d",
+    "textSecondary": "#586048",
+    "textMuted": "#757e63",
+    "error": "#a63830",
+    "errorHover": "#8d2c25",
+    "onError": "#fbf9f8",
+    "warning": "#a37229",
+    "success": "#347951",
+    "info": "#336f99",
+    "hover": "#e2e4dc",
+    "active": "#d6dace",
+    "scrollbarThumb": "#c2c8b6",
+    "scrollbarThumbHover": "#adb59b",
+    "indentGuide": "#ced3c5",
+    "panelBorder": "#ced3c5",
+    "panelBorderOpacity": 35,
+    "editorBg": "#f0f2ee",
+    "titleBarBg": "#f5f6f3",
+    "activityBarBg": "#f5f6f3",
+    "statusBarBg": "#f5f6f3"
   },
   "tokenColors": [
     {
       "scope": "comment",
-      "foreground": "#928374",
+      "foreground": "#757e63",
       "fontStyle": "italic"
     },
     {
       "scope": "string",
-      "foreground": "#98971a"
+      "foreground": "#516d22"
     },
     {
       "scope": "constant.numeric",
-      "foreground": "#8f3f71"
+      "foreground": "#757e63"
     },
     {
       "scope": "constant.language",
-      "foreground": "#8f3f71"
+      "foreground": "#757e63"
     },
     {
       "scope": "keyword",
-      "foreground": "#cc241d"
+      "foreground": "#a63830"
     },
     {
       "scope": "storage.type",
-      "foreground": "#d65d0e"
+      "foreground": "#a37229"
     },
     {
       "scope": "entity.name.function",
-      "foreground": "#98971a"
+      "foreground": "#516d22"
     },
     {
       "scope": "entity.name.class",
-      "foreground": "#d79921"
+      "foreground": "#a37229"
     },
     {
       "scope": "variable",
-      "foreground": "#458588"
+      "foreground": "#757e63"
     },
     {
       "scope": "entity.name.tag",
-      "foreground": "#cc241d"
+      "foreground": "#a63830"
     },
     {
       "scope": "punctuation",
-      "foreground": "#7c6f64"
+      "foreground": "#757e63"
     },
     {
       "scope": "keyword.control",
-      "foreground": "#cc241d"
+      "foreground": "#a63830"
     },
     {
       "scope": "keyword.operator",
-      "foreground": "#d65d0e"
+      "foreground": "#a37229"
     },
     {
       "scope": "storage.modifier",
-      "foreground": "#d65d0e"
+      "foreground": "#a37229"
     },
     {
       "scope": "support.function",
-      "foreground": "#458588"
+      "foreground": "#757e63"
     },
     {
       "scope": "entity.name.type",
-      "foreground": "#d79921"
+      "foreground": "#a37229"
     },
     {
       "scope": "support.class",
-      "foreground": "#d79921"
+      "foreground": "#a37229"
     },
     {
       "scope": "support.type",
-      "foreground": "#d79921"
+      "foreground": "#a37229"
     },
     {
       "scope": "entity.other.attribute-name",
-      "foreground": "#98971a"
+      "foreground": "#516d22"
     },
     {
       "scope": "variable.other",
-      "foreground": "#3c3836"
+      "foreground": "#262b1d"
     },
     {
       "scope": "variable.parameter",
-      "foreground": "#8f3f71"
+      "foreground": "#757e63"
     },
     {
       "scope": "variable.object.property",
-      "foreground": "#3c3836"
+      "foreground": "#262b1d"
     },
     {
       "scope": "meta.object-literal.key",
-      "foreground": "#3c3836"
+      "foreground": "#262b1d"
     },
     {
       "scope": "support.type.property-name",
-      "foreground": "#3c3836"
+      "foreground": "#262b1d"
     },
     {
       "scope": "markup.heading",
-      "foreground": "#cc241d",
+      "foreground": "#a63830",
       "fontStyle": "bold"
     },
     {
       "scope": "markup.bold",
-      "foreground": "#d65d0e",
+      "foreground": "#a37229",
       "fontStyle": "bold"
     },
     {
       "scope": "markup.italic",
-      "foreground": "#458588",
+      "foreground": "#757e63",
       "fontStyle": "italic"
     }
   ]

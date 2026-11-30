@@ -20,8 +20,10 @@ import {
 } from '@services/updates'
 import { pickOption } from '@services/modals'
 import { LEAND_WEBSITE } from '@shared/links'
+import { SectionShell } from '../SectionShell'
 import styles from './InfoSection.module.css'
 
+import { BrandLogo } from '@ui'
 import { t } from '@core/i18n'
 import { api } from '@services/api'
 
@@ -85,12 +87,15 @@ export function InfoSection(): JSX.Element {
   }
 
   return (
-    <div className={styles.info}>
-      <div className={styles.headerText}>
-        <h3>{t('settings.nav.info')}</h3>
-        <p>{t('settings.acerca.descripcion')}</p>
-      </div>
-      <p><strong>{t('settings.leand.shell')}</strong></p>
+    <SectionShell
+      title={t('settings.nav.info')}
+      description={t('settings.acerca.descripcion')}
+      className={styles.info}
+    >
+      <p className={styles.product}>
+        <BrandLogo />
+        <strong>{t('settings.leand.shell')}</strong>
+      </p>
       <p>{t('settings.creado.por.scrakk.team')}</p>
       <p className={styles.version}>
         v{updates.currentVersion} {t('settings.build')} {typeof __BUILD_ID__ === 'string' ? __BUILD_ID__ : 'dev'}
@@ -186,6 +191,6 @@ export function InfoSection(): JSX.Element {
         </button>
         {uninstallError ? <p className={styles.dangerError}>{uninstallError}</p> : null}
       </div>
-    </div>
+    </SectionShell>
   )
 }

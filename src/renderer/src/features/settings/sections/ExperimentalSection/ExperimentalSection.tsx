@@ -43,6 +43,7 @@ import {
   TAB_WIDTH_MAX,
   TAB_WIDTH_MIN
 } from '@features/tabs'
+import { SectionShell } from '../SectionShell'
 import { t } from '@core/i18n'
 import { LayoutMini } from './components/LayoutMini'
 import styles from './ExperimentalSection.module.css'
@@ -139,14 +140,10 @@ export function ExperimentalSection(): JSX.Element {
   }
 
   return (
-    <div className={styles.section}>
-      <div className={styles.header}>
-        <div className={styles.headerText}>
-          <h3>{t('settings.experimental')}</h3>
-          <p>{t('settings.experimental.descripcion')}</p>
-        </div>
-      </div>
-
+    <SectionShell
+      title={t('settings.experimental')}
+      description={t('settings.experimental.descripcion')}
+    >
       <div className={styles.row}>
         <div className={styles.rowText}>
           <span className={styles.rowTitle}>{t('settings.chrome.compacto')}</span>
@@ -265,6 +262,6 @@ export function ExperimentalSection(): JSX.Element {
           onClose={() => setMenu(null)}
         />
       ) : null}
-    </div>
+    </SectionShell>
   )
 }

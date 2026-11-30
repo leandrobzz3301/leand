@@ -70,6 +70,7 @@ export type { ProductIconContribution } from './types/productIcons/schema'
 export type { RegisteredThemeEntry } from './types/themes/logic'
 export type { FontFallbackMode } from './types/themes/logic'
 export {
+  DEFAULT_THEME_ID,
   listThemes as listRegisteredThemes,
   activateTheme,
   deactivateTheme,

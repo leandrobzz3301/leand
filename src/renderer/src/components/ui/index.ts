@@ -3,6 +3,7 @@
 // Licencia completa en LICENSE (Apache License 2.0).
 
 export { IconButton } from './IconButton/IconButton'
+export { BrandLogo, type BrandLogoProps } from './BrandLogo/BrandLogo'
 export { ToggleSwitch } from './ToggleSwitch/ToggleSwitch'
 export { LoadingBar } from './LoadingBar/LoadingBar'
 export { LoadingBorder } from './LoadingBorder/LoadingBorder'

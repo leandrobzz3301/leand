@@ -60,6 +60,24 @@ describe('tabs de Apariencia', () => {
     }
   })
 
+  it('Temas filtra por modo reutilizando las etiquetas claro/oscuro de la card', () => {
+    const ui = src(APPEARANCE)
+    const mode = src('src/renderer/src/features/settings/sections/themeMode.ts')
+    for (const part of [
+      "t('appearance.filter.mode')", 'THEME_MODES.map', 'themeModeLabel(',
+      'theme.type !== mode', 'setMode('
+    ]) {
+      expect(ui, part).toContain(part)
+    }
+    expect(ui).not.toContain("t('appearance.theme.light')")
+    expect(mode).toContain("light: 'appearance.theme.light'")
+    expect(mode).toContain("dark: 'appearance.theme.dark'")
+    for (const catalog of ['es', 'en']) {
+      const raw = src(`src/shared/i18n/catalogs/${catalog}/appearance.json`)
+      expect(raw).toContain('appearance.filter.mode')
+    }
+  })
+
   it('los estilos de las tarjetas son los mismos que los de temas', () => {
     const css = src(CSS) + src(EXPLORER_CSS)
     for (const cls of [

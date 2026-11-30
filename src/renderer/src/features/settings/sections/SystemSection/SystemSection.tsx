@@ -24,6 +24,7 @@ import {
 } from '@core/i18n'
 import { api } from '@services/api'
 import { getPersistedHideOnClose, persistHideOnClose } from '@services/storage'
+import { SectionShell } from '../SectionShell'
 import styles from './SystemSection.module.css'
 
 export function SystemSection(): JSX.Element {
@@ -43,12 +44,10 @@ export function SystemSection(): JSX.Element {
   }
 
   return (
-    <div className={styles.section}>
-      <div className={styles.headerText}>
-        <h3>{t('settings.nav.system')}</h3>
-        <p>{t('settings.system.hint')}</p>
-      </div>
-
+    <SectionShell
+      title={t('settings.nav.system')}
+      description={t('settings.system.hint')}
+    >
       <div className={styles.box}>
         <div className={styles.boxHead}>
           <span className={styles.boxName}>{t('appearance.language.label')}</span>
@@ -77,6 +76,6 @@ export function SystemSection(): JSX.Element {
         </div>
         <p className={styles.hint}>{t('settings.system.tray.hint')}</p>
       </div>
-    </div>
+    </SectionShell>
   )
 }

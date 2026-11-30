@@ -12,6 +12,7 @@
 
 import type { JSX } from 'react'
 import { LEGAL_LINKS, LEGAL_VERSION } from '@shared/legal'
+import { SectionShell } from '../SectionShell'
 import styles from './LegalSection.module.css'
 
 import { t, type MessageKey } from '@core/i18n'
@@ -24,11 +25,11 @@ const LINKS: ReadonlyArray<{ label: MessageKey; href: string }> = [
 
 export function LegalSection(): JSX.Element {
   return (
-    <div className={styles.legal}>
-      <div className={styles.headerText}>
-        <h3>{t('settings.nav.legal')}</h3>
-        <p>{t('settings.legal.descripcion')}</p>
-      </div>
+    <SectionShell
+      title={t('settings.nav.legal')}
+      description={t('settings.legal.descripcion')}
+      className={styles.legal}
+    >
       <p className={styles.version}>{t('settings.legal.version', { version: LEGAL_VERSION })}</p>
       <ul className={styles.links}>
         {LINKS.map((link) => (
@@ -39,6 +40,6 @@ export function LegalSection(): JSX.Element {
           </li>
         ))}
       </ul>
-    </div>
+    </SectionShell>
   )
 }

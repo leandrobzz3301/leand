@@ -1,30 +1,4 @@
-/*
- * Copyright 2026 Scrakk Studio — fork Leand Shell, modificado por Leand
- * SPDX-License-Identifier: Apache-2.0
- * Licencia completa en LICENSE (Apache License 2.0).
- */
 
-/* Sistema — mismo lenguaje visual que las demás secciones de Ajustes. */
-
-.section {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-4);
-}
-
-.headerText h3 {
-  margin: 0;
-  font-size: var(--text-sm);
-  font-weight: 600;
-  color: var(--color-text);
-}
-
-.headerText p {
-  margin: 2px 0 0;
-  font-size: var(--text-xs);
-  color: var(--color-text-secondary);
-  line-height: var(--leading-normal);
-}
 
 .box {
   display: flex;

@@ -17,6 +17,7 @@ import { ContextMenu, IconButton, SegmentedTabs, type ContextMenuItem } from '@u
 import { ExtensionBrowser } from './ExtensionBrowser'
 import { ExplorerShell, FilterButton, explorerStyles, type FilterGroup } from './Explorer'
 import {
+  DEFAULT_THEME_ID,
   listRegisteredThemes,
   getActiveThemeId,
   activateTheme,
@@ -29,6 +30,8 @@ import {
   type FontFallbackMode
 } from '@services/extensions'
 import { useT } from '@core/i18n'
+import { SectionShell } from './SectionShell'
+import { THEME_MODES, themeModeLabel, type ThemeModeFilter } from './themeMode'
 import styles from './AppearanceSection.module.css'
 
 type ThemeSort = 'creator' | 'version' | 'name'
@@ -106,7 +109,7 @@ function ThemeCard({ theme, isActive, onActivate }: ThemeCardProps): JSX.Element
         <span className={[styles.badge, theme.type === 'light' ? styles.badgeLight : null]
           .filter(Boolean)
           .join(' ')}>
-          {theme.type === 'light' ? t('appearance.theme.light') : t('appearance.theme.dark')}
+          {themeModeLabel(theme.type, t)}
         </span>
         {author !== extensionName ? <span className={styles.author}>{author}</span> : null}
       </span>
@@ -187,6 +190,7 @@ export function AppearanceSection(): JSX.Element {
   const [query, setQuery] = useState('')
   const [creator, setCreator] = useState<string>('all')
   const [extensionFilter, setExtensionFilter] = useState<string>('all')
+  const [mode, setMode] = useState<ThemeModeFilter>('all')
   const [sort, setSort] = useState<ThemeSort>('name')
 
   const creatorOf = (theme: RegisteredThemeEntry): { key: string; label: string } => {
@@ -239,10 +243,17 @@ export function AppearanceSection(): JSX.Element {
     }
   }, [extensionFilter, extensions])
 
+  useEffect(() => {
+    if (mode !== 'all' && !allThemes.some((theme) => theme.type === mode)) {
+      setMode('all')
+    }
+  }, [mode, allThemes])
+
   const q = query.trim().toLowerCase()
   const filteredThemes = allThemes.filter((theme) => {
     if (creator !== 'all' && creatorOf(theme).key !== creator) return false
     if (extensionFilter !== 'all' && extensionOf(theme).key !== extensionFilter) return false
+    if (mode !== 'all' && theme.type !== mode) return false
     if (!q) return true
     const creatorLabel = creatorOf(theme).label
     const extensionLabel = extensionOf(theme).label
@@ -299,6 +310,17 @@ export function AppearanceSection(): JSX.Element {
       ]
     },
     {
+      label: t('appearance.filter.mode'),
+      options: [
+        { label: t('appearance.filter.all'), checked: mode === 'all', onClick: () => setMode('all') },
+        ...THEME_MODES.map((value) => ({
+          label: themeModeLabel(value, t),
+          checked: mode === value,
+          onClick: () => setMode(value)
+        }))
+      ]
+    },
+    {
       label: t('appearance.sort.label'),
       options: [
         { label: t('appearance.sort.creator'), checked: sort === 'creator', onClick: () => setSort('creator') },
@@ -328,7 +350,7 @@ export function AppearanceSection(): JSX.Element {
   }, [activeId, visibleThemes.length])
 
   return (
-    <div className={styles.section}>
+    <SectionShell fill>
       <SegmentedTabs
         items={APPEARANCE_VIEWS.map((entry) => ({ id: entry.id, label: t(entry.labelKey) }))}
         activeId={view}
@@ -365,14 +387,15 @@ export function AppearanceSection(): JSX.Element {
               >
                 <ProductIcon id="font" size={14} />
               </IconButton>
-              <button
-                type="button"
-                className={explorerStyles.resetBtn}
-                disabled={activeId === null}
-                onClick={handleReset}
-              >
-                {t('appearance.active.reset')}
-              </button>
+              {activeId !== null && activeId !== DEFAULT_THEME_ID ? (
+                <button
+                  type="button"
+                  className={explorerStyles.resetBtn}
+                  onClick={handleReset}
+                >
+                  {t('appearance.active.reset')}
+                </button>
+              ) : null}
             </>
           }
         >
@@ -409,6 +432,6 @@ export function AppearanceSection(): JSX.Element {
       ) : null}
         </>
       )}
-    </div>
+    </SectionShell>
   )
 }

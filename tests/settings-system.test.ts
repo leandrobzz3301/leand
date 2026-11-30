@@ -83,6 +83,49 @@ describe('sección Sistema de Ajustes', () => {
     expect(css).not.toMatch(/\.browser\s*\{[^}]*max-height/)
   })
 
+  it('Acerca de muestra el logo del producto desde el componente compartido', () => {
+    const info = src(
+      'src/renderer/src/features/settings/sections/InfoSection/InfoSection.tsx'
+    )
+    const logo = src('src/renderer/src/components/ui/BrandLogo/BrandLogo.tsx')
+    expect(info).toContain("import { BrandLogo } from '@ui'")
+    expect(info).toContain('<BrandLogo />')
+    expect(info).not.toContain('leand-studio.svg')
+    expect(logo).toContain('FileIconImage')
+    expect(logo).toContain('logo/leand-studio.svg')
+    expect(src('src/renderer/src/components/ui/index.ts')).toContain('BrandLogo')
+  })
+
+  it('todas las secciones comen del mismo cascarón de Ajustes', () => {
+    const sections = [
+      'AppearanceSection.tsx',
+      'SystemSection/SystemSection.tsx',
+      'ShortcutsSection/ShortcutsSection.tsx',
+      'InfoSection/InfoSection.tsx',
+      'LegalSection/LegalSection.tsx',
+      'ExperimentalSection/ExperimentalSection.tsx'
+    ]
+    const cssFiles = [
+      'AppearanceSection.module.css',
+      'SystemSection/SystemSection.module.css',
+      'ShortcutsSection/ShortcutsSection.module.css',
+      'InfoSection/InfoSection.module.css',
+      'LegalSection/LegalSection.module.css',
+      'ExperimentalSection/ExperimentalSection.module.css'
+    ]
+    const root = 'src/renderer/src/features/settings/sections/'
+    for (const section of sections) {
+      expect(src(root + section), section).toContain('<SectionShell')
+    }
+    const shell = src(root + 'SectionShell/SectionShell.module.css')
+    expect(shell).toMatch(/\.section\s*\{[^}]*padding:\s*var\(--space-4\)/)
+    expect(shell).toMatch(/\.headerText h3\s*\{[^}]*font-size:\s*var\(--text-md\)/)
+    for (const css of cssFiles) {
+      expect(src(root + css), css).not.toContain('.headerText')
+      expect(src(root + css), css).not.toMatch(/^\.section\s*\{/m)
+    }
+  })
+
   it('los temas incluidos se llaman "Predeterminada" desde el catálogo', () => {
     for (const [catalog, expected] of [
       ['es', 'Predeterminada'],

@@ -2,117 +2,121 @@
   "name": "Leand Night",
   "type": "dark",
   "colors": {
-    "bg": "#282828",
-    "surface": "#1d2021",
-    "border": "#3c3836",
-    "accent": "#fe8019",
-    "text": "#ebdbb2",
-    "textSecondary": "#a89984",
-    "textMuted": "#665c54",
-    "error": "#fb4934",
-    "warning": "#fabd2f",
-    "success": "#b8bb26",
-    "info": "#83a598",
-    "scrollbarThumb": "#504945",
-    "scrollbarThumbHover": "#665c54",
-    "indentGuide": "#3c3836",
-    "surfaceRaised": "#2b2d2e",
-    "hover": "#383b3c",
-    "active": "#464849",
-    "accentHover": "#fe8d30",
-    "accentActive": "#fe9742",
-    "errorHover": "#fb5f4c",
-    "onAccent": "#ffffff",
-    "onError": "#ffffff",
-    "borderStrong": "#53504e",
-    "editorBg": "#1d2021",
-    "panelBorder": "#3c3836"
+    "bg": "#121410",
+    "surface": "#1d1f1a",
+    "surfaceRaised": "#272a23",
+    "border": "#383c2f",
+    "borderStrong": "#505643",
+    "accent": "#a1ca58",
+    "accentHover": "#b1d671",
+    "accentActive": "#92c639",
+    "onAccent": "#191e10",
+    "text": "#ecede8",
+    "textSecondary": "#bec0b5",
+    "textMuted": "#929484",
+    "error": "#d16c61",
+    "errorHover": "#de867c",
+    "onError": "#221211",
+    "warning": "#d6ad66",
+    "success": "#61b885",
+    "info": "#6da0c5",
+    "hover": "#2d3027",
+    "active": "#3d4134",
+    "scrollbarThumb": "#505643",
+    "scrollbarThumbHover": "#6a7359",
+    "indentGuide": "#383c2f",
+    "panelBorder": "#383c2f",
+    "panelBorderOpacity": 35,
+    "editorBg": "#181915",
+    "titleBarBg": "#121410",
+    "activityBarBg": "#121410",
+    "statusBarBg": "#121410"
   },
   "tokenColors": [
     {
       "scope": "comment",
-      "foreground": "#928374",
+      "foreground": "#929484",
       "fontStyle": "italic"
     },
     {
       "scope": "string",
-      "foreground": "#b8bb26"
+      "foreground": "#a1ca58"
     },
     {
       "scope": "constant.numeric",
-      "foreground": "#d3869b"
+      "foreground": "#de867c"
     },
     {
       "scope": "constant.language",
-      "foreground": "#d3869b"
+      "foreground": "#de867c"
     },
     {
       "scope": "keyword",
-      "foreground": "#fb4934"
+      "foreground": "#d16c61"
     },
     {
       "scope": "keyword.control",
-      "foreground": "#fb4934"
+      "foreground": "#d16c61"
     },
     {
       "scope": "storage.type",
-      "foreground": "#fe8019"
+      "foreground": "#d6ad66"
     },
     {
       "scope": "entity.name.function",
-      "foreground": "#b8bb26"
+      "foreground": "#a1ca58"
     },
     {
       "scope": "entity.name.class",
-      "foreground": "#fabd2f"
+      "foreground": "#d6ad66"
     },
     {
       "scope": "entity.name.type",
-      "foreground": "#fabd2f"
+      "foreground": "#d6ad66"
     },
     {
       "scope": "variable",
-      "foreground": "#83a598"
+      "foreground": "#929484"
     },
     {
       "scope": "support.function",
-      "foreground": "#8ec07c"
+      "foreground": "#929484"
     },
     {
       "scope": "entity.name.tag",
-      "foreground": "#fb4934"
+      "foreground": "#d16c61"
     },
     {
       "scope": "entity.other.attribute-name",
-      "foreground": "#fabd2f"
+      "foreground": "#d6ad66"
     },
     {
       "scope": "punctuation",
-      "foreground": "#ebdbb2"
+      "foreground": "#bec0b5"
     },
     {
       "scope": "keyword.operator",
-      "foreground": "#fe8019"
+      "foreground": "#d6ad66"
     },
     {
       "scope": "storage.modifier",
-      "foreground": "#fe8019"
+      "foreground": "#d6ad66"
     },
     {
       "scope": "support.class",
-      "foreground": "#fabd2f"
+      "foreground": "#d6ad66"
     },
     {
       "scope": "support.type",
-      "foreground": "#8ec07c"
+      "foreground": "#929484"
     },
     {
       "scope": "variable.other",
-      "foreground": "#83a598"
+      "foreground": "#929484"
     },
     {
       "scope": "variable.parameter",
-      "foreground": "#d3869b"
+      "foreground": "#de867c"
     },
     {
       "scope": [
@@ -120,21 +124,21 @@
         "meta.object-literal.key",
         "support.type.property-name"
       ],
-      "foreground": "#b16286"
+      "foreground": "#929484"
     },
     {
       "scope": "markup.heading",
-      "foreground": "#fe8019",
+      "foreground": "#d6ad66",
       "fontStyle": "bold"
     },
     {
       "scope": "markup.bold",
-      "foreground": "#fb4934",
+      "foreground": "#d16c61",
       "fontStyle": "bold"
     },
     {
       "scope": "markup.italic",
-      "foreground": "#8ec07c",
+      "foreground": "#929484",
       "fontStyle": "italic"
     }
   ]

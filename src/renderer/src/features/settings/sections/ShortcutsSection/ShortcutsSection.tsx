@@ -29,6 +29,7 @@ import {
   type KeybindingRow,
   type KeymapPresetId
 } from '@services/keybindings'
+import { SectionShell } from '../SectionShell'
 import styles from './ShortcutsSection.module.css'
 
 import { t } from '@core/i18n'
@@ -97,12 +98,11 @@ export function ShortcutsSection(): JSX.Element {
   }, [rows, query])
 
   return (
-    <div className={styles.section}>
-      <div className={styles.headerText}>
-        <h3>{t('settings.nav.shortcuts')}</h3>
-        <p>{t('settings.atajos.hint')}</p>
-      </div>
-
+    <SectionShell
+      title={t('settings.nav.shortcuts')}
+      description={t('settings.atajos.hint')}
+      fill
+    >
       <div className={styles.presetRow}>
         <span className={styles.presetLabel}>{t('settings.atajos.preset')}</span>
         <SegmentedTabs
@@ -177,6 +177,6 @@ export function ShortcutsSection(): JSX.Element {
           )}
         </div>
       </div>
-    </div>
+    </SectionShell>
   )
 }

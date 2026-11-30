@@ -9,6 +9,7 @@
   "appearance.filter.creator": "Creator",
   "appearance.filter.empty": "No themes match the filters.",
   "appearance.filter.extension": "Extension",
+  "appearance.filter.mode": "Mode",
   "appearance.font.actual": "{source}: {font}",
   "appearance.font.fallbackAria": "Font fallback",
   "appearance.font.none": "No font declared",
