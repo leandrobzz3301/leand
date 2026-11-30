@@ -16,7 +16,7 @@ adding one entry —the shell does not change.
 | Id | Section | What it controls |
 |---|---|---|
 | `appearance` | Temas y Extensiones | Two views: the theme catalogue (color/light-dark, font fallback, filters) and the extension manager (folder, install `.sef`/`.vsix`, enable/disable, icon themes) |
-| `shortcuts` | Shortcuts | Effective keybindings and keymap presets |
+| `shortcuts` | Shortcuts | Effective keybindings; each command can be rebound or reset to its declared combo |
 | `system` | System | Interface language (moved from Appearance) and hide-to-tray on close |
 
 Toda la gestión de extensiones —instalar `.sef`, activar/desactivar y temas de

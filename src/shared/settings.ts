@@ -5,7 +5,7 @@
 /**
  * Contrato IPC de preferencias del SHELL (sección Sistema de Ajustes).
  *
- * El renderer es dueño del valor persistido (igual que idioma/keymap) y el
+ * El renderer es dueño del valor persistido (igual que idioma) y el
  * main recibe una copia validada: es quien decide, al cerrar la ventana, si
  * la oculta en la bandeja o deja que el cierre continúe.
  */

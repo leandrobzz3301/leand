@@ -10,24 +10,18 @@
  * cambio se aplica con `setCommandKeybinding`.
  *
  * La UI sigue el lenguaje del resto del cascarón: buscador sticky, filas
- * planas sobre la superficie y `SegmentedTabs` para elegir el preset.
+ * planas sobre la superficie. Cada comando declara su atajo de fábrica.
  */
 
 import { useCallback, useEffect, useMemo, useState, type JSX } from 'react'
-import { LoadingButton, SegmentedTabs } from '@ui'
+import { LoadingButton } from '@ui'
 import { commandRegistry } from '@services/commands'
 import { eventToCombo } from '@services/shortcuts'
-import { notify } from '@services/notifications'
 import {
-  KEYMAP_PRESETS,
-  KEYMAP_PRESET_IDS,
-  applyKeymap,
-  getActiveKeymap,
   listKeybindings,
   resetCommandKeybinding,
   setCommandKeybinding,
-  type KeybindingRow,
-  type KeymapPresetId
+  type KeybindingRow
 } from '@services/keybindings'
 import { SectionShell } from '../SectionShell'
 import styles from './ShortcutsSection.module.css'
@@ -36,16 +30,14 @@ import { t } from '@core/i18n'
 
 export function ShortcutsSection(): JSX.Element {
   const [rows, setRows] = useState<KeybindingRow[]>(() => listKeybindings())
-  const [preset, setPreset] = useState<KeymapPresetId>(() => getActiveKeymap())
   const [query, setQuery] = useState('')
   const [capturing, setCapturing] = useState<string | null>(null)
 
   const refresh = useCallback((): void => {
     setRows(listKeybindings())
-    setPreset(getActiveKeymap())
   }, [])
 
-  // El registry emite al re-registrar cualquier comando (preset, rebind, reset).
+  // El registry emite al re-registrar cualquier comando (rebind o reset).
   useEffect(() => commandRegistry.subscribe(refresh), [refresh])
 
   // Captura: fase CAPTURE + stopPropagation para que el atajo global no se
@@ -75,17 +67,6 @@ export function ShortcutsSection(): JSX.Element {
     return () => window.removeEventListener('keydown', onKey, true)
   }, [capturing, refresh])
 
-  const choosePreset = (id: KeymapPresetId): void => {
-    const result = applyKeymap(id)
-    refresh()
-    const applied = result.applied
-    notify({
-      title: t('settings.atajos.preset'),
-      message: `${KEYMAP_PRESETS[id].label} · ${applied}`,
-      severity: 'info'
-    })
-  }
-
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase()
     if (!q) return rows
@@ -103,16 +84,6 @@ export function ShortcutsSection(): JSX.Element {
       description={t('settings.atajos.hint')}
       fill
     >
-      <div className={styles.presetRow}>
-        <span className={styles.presetLabel}>{t('settings.atajos.preset')}</span>
-        <SegmentedTabs
-          ariaLabel={t('settings.atajos.preset')}
-          activeId={preset}
-          items={KEYMAP_PRESET_IDS.map((id) => ({ id, label: KEYMAP_PRESETS[id].label }))}
-          onChange={(id) => choosePreset(id as KeymapPresetId)}
-        />
-      </div>
-
       <div className={styles.listWrap}>
         <div className={styles.list}>
           <div className={styles.searchWrap}>

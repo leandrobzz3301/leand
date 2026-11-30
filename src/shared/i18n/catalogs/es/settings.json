@@ -13,7 +13,6 @@
   "settings.atajos.cambiar": "Cambiar",
   "settings.atajos.capturando": "Apretá la combinación (Esc cancela, Supr borra)",
   "settings.atajos.hint": "Cada comando declara su atajo y acá podés cambiarlo. Reiniciar lo devuelve al de fábrica.",
-  "settings.atajos.preset": "Esquema",
   "settings.atajos.reiniciar": "Reiniciar",
   "settings.atajos.sin.atajo": "Sin atajo",
   "settings.build": "· build",

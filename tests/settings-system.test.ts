@@ -71,8 +71,11 @@ describe('sección Sistema de Ajustes', () => {
     const appearance = src('src/renderer/src/features/settings/sections/AppearanceSection.tsx')
     expect(appearance).not.toContain("t('appearance.hint')")
     expect(appearance).not.toContain('appearance.active.prefix')
-    expect(appearance).toContain('explorerStyles.resetBtn')
-    expect(appearance).toContain("t('appearance.font.none')")
+    const themes = src(
+      'src/renderer/src/features/settings/sections/ThemeBrowser/ThemeBrowser.tsx'
+    )
+    expect(themes).toContain('explorerStyles.resetBtn')
+    expect(themes).toContain("t('appearance.font.none')")
 
     const css = src(
       'src/renderer/src/features/settings/sections/Explorer/Explorer.module.css'
@@ -106,7 +109,7 @@ describe('sección Sistema de Ajustes', () => {
       'ExperimentalSection/ExperimentalSection.tsx'
     ]
     const cssFiles = [
-      'AppearanceSection.module.css',
+      'ThemeBrowser/ThemeBrowser.module.css',
       'SystemSection/SystemSection.module.css',
       'ShortcutsSection/ShortcutsSection.module.css',
       'InfoSection/InfoSection.module.css',

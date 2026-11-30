@@ -5,7 +5,8 @@
 /**
  * StorageService — API de alto nivel para el estado persistente del cascarón.
  *
- * Solo layout, onboarding, idioma y keymap. El estado de cada extensión se
+ * Solo layout, onboarding, idioma, atajos y preferencias. El estado de cada
+ * extensión se
  * guarda en el storage que el Extension Host le asigna, nunca aquí.
  */
 
@@ -45,20 +46,7 @@ export function persistLocalePreference(preference: LocalePreference): void {
   lsSet(STORAGE_KEYS.I18N_LOCALE, JSON.stringify(preference))
 }
 
-// ── Keymap ──────────────────────────────────────────────────────────────────
-
-export function getPersistedKeymapPreset(): string {
-  try {
-    const raw = lsGet(STORAGE_KEYS.KEYMAP_PRESET)
-    return typeof raw === 'string' && raw.length > 0 ? raw : 'leand'
-  } catch {
-    return 'leand'
-  }
-}
-
-export function persistKeymapPreset(preset: string): void {
-  lsSet(STORAGE_KEYS.KEYMAP_PRESET, preset)
-}
+// ── Rebinds ──────────────────────────────────────────────────────────────────
 
 export type KeymapOverrides = Record<string, string | null>
 

@@ -5,7 +5,7 @@
 /**
  * Preferencias del shell en el proceso main.
  *
- * El renderer persiste el valor (igual que idioma/keymap) y acá recibe una
+ * El renderer persiste el valor (igual que idioma) y acá recibe una
  * copia validada por IPC. Este módulo decide dos cosas:
  *  - si el cierre de la ventana se transforma en `hide()` (bandeja), y
  *  - si la app está saliendo de verdad, para no frenar `app.quit()`.

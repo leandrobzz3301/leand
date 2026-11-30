@@ -46,8 +46,7 @@ declared, and every one reports its kind in the header badge.
 | 1 | `welcome` | Welcome | `fake` | Preview | Highlights panels / extensions / vault / layout (demo data) |
 | 2 | `theme` | Appearance | `real` | Apply now | Lists real themes and calls `activateTheme(id)` |
 | 3 | `privacy` | Privacy | `real` | Apply now | Persists the usage-data preference |
-| 4 | `keymap` | Shortcuts | `fake` | Preview | Shows Leand / VS Code / JetBrains / Vim profiles |
-| 5 | `ready` | Done | `fake` | Preview | Summary of the choices, with a **Change** button per row |
+| 4 | `ready` | Done | `fake` | Preview | Summary of the choices, with a **Change** button per row |
 
 ### Real steps apply immediately
 
@@ -63,9 +62,8 @@ declared, and every one reports its kind in the header badge.
 
 ### Preview steps say so
 
-`WelcomeStep`, `KeymapStep` and `ReadyStep` are mock-ups: they import no service (a test reads
-the imports of `steps/fake/**` and fails if one slips in). `KeymapStep` explicitly states the
-profiles are "a preview: they are not yet applied or saved", and `ReadyStep` separates what was
+`WelcomeStep` and `ReadyStep` are mock-ups: they import no service (a test reads
+the imports of `steps/fake/**` and fails if one slips in). `ReadyStep` separates what was
 already applied (theme, privacy) from what is only a preview.
 
 ## Writing a step
@@ -102,7 +100,6 @@ come from `progressOf()` (`current` / `visited` / `pending`), and the counter re
 
 ## Limits
 
-- `keymap` profiles are demo-only: choosing one changes nothing.
 - Telemetry is global; the per-extension exception is not implemented yet.
 - `ONBOARDING_RESET_EVENT` (`onboarding:reset`) is exported but has no listener wired.
 - `skippable: false` is reserved for security/licence steps; no built-in uses it and the skip

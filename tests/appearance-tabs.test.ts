@@ -34,6 +34,18 @@ describe('tabs de Apariencia', () => {
     expect(ui).not.toContain('<h3>{t(\'settings.nav.appearance\')}</h3>')
   })
 
+  it('Apariencia solo elige entre los dos exploradores modulares', () => {
+    const ui = src(APPEARANCE)
+    expect(ui).toContain("import { ThemeBrowser } from './ThemeBrowser'")
+    expect(ui).toContain('<ThemeBrowser />')
+    expect(ui).toContain('<ExtensionBrowser />')
+    expect(ui).not.toContain('ExplorerShell')
+    expect(ui).not.toContain('defaultTheme')
+    const module = src('src/renderer/src/features/settings/sections/ThemeBrowser/index.ts')
+    expect(module).toContain('useThemeBrowser')
+    expect(module).toContain('ThemeCard')
+  })
+
   it('usa el explorador compartido en vez de meter la sección completa', () => {
     const ui = src(APPEARANCE)
     expect(ui).toContain("import { ExtensionBrowser } from './ExtensionBrowser'")
@@ -61,8 +73,8 @@ describe('tabs de Apariencia', () => {
   })
 
   it('Temas filtra por modo reutilizando las etiquetas claro/oscuro de la card', () => {
-    const ui = src(APPEARANCE)
-    const mode = src('src/renderer/src/features/settings/sections/themeMode.ts')
+    const ui = src('src/renderer/src/features/settings/sections/ThemeBrowser/useThemeBrowser.ts')
+    const mode = src('src/renderer/src/features/settings/sections/ThemeBrowser/themeMode.ts')
     for (const part of [
       "t('appearance.filter.mode')", 'THEME_MODES.map', 'themeModeLabel(',
       'theme.type !== mode', 'setMode('

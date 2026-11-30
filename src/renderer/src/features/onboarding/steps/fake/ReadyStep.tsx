@@ -3,7 +3,7 @@
 // Licencia completa en LICENSE (Apache License 2.0).
 
 /**
- * Paso 6 — Listo. FAKE: solo UI (lee las elecciones del wizard; no toca
+ * Paso final — Listo. FAKE: solo UI (lee las elecciones del wizard; no toca
  * servicios).
  *
  * Reúne lo elegido y deja volver a cualquier paso con "Cambiar" (usa
@@ -20,7 +20,6 @@ import { t } from '@core/i18n'
 const REVIEW: { stepId: string; label: string; fallback: string }[] = [
   { stepId: 'theme', get label() { return t('onboarding.apariencia') }, get fallback() { return t('onboarding.sin.cambios') } },
   { stepId: 'privacy', get label() { return t('onboarding.privacidad') }, get fallback() { return t('onboarding.sin.responder') } },
-  { stepId: 'keymap', get label() { return t('onboarding.atajos') }, get fallback() { return t('onboarding.sin.elegir') } }
 ]
 
 /** Ids de los pasos que aplican de verdad (el resto es vista previa). */

@@ -17,7 +17,6 @@
 
 import { registerOnboardingStep } from '../registry'
 import type { OnboardingStep } from '../types'
-import { KeymapStep } from './fake/KeymapStep'
 import { ReadyStep } from './fake/ReadyStep'
 import { WelcomeStep } from './fake/WelcomeStep'
 import { PrivacyStep } from './real/PrivacyStep'
@@ -55,16 +54,6 @@ export const BUILTIN_ONBOARDING_STEPS: OnboardingStep[] = [
     kind: 'real',
     order: 30,
     component: PrivacyStep
-  },
-  {
-    id: 'keymap',
-    get label() { return t('onboarding.atajos') },
-    get title() { return t('onboarding.atajos.a.tu.manera') },
-    get subtitle() { return t('onboarding.si.vienes.de.otro.editor') },
-    icon: 'keyboard',
-    kind: 'fake',
-    order: 40,
-    component: KeymapStep
   },
   {
     id: 'ready',

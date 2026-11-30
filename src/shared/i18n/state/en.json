@@ -824,14 +824,6 @@
       "at": "2026-09-25T17:59:24.362Z",
       "approvedAt": "2026-09-25T17:59:30.392Z"
     },
-    "onboarding.alt": {
-      "src": "c91da2e0203bbe90",
-      "area": "onboarding",
-      "machine": true,
-      "needsReview": false,
-      "at": "2026-09-25T17:59:24.362Z",
-      "approvedAt": "2026-09-25T17:59:30.392Z"
-    },
     "onboarding.apariencia": {
       "src": "e3e9cbaccaec3d2a",
       "area": "onboarding",
@@ -847,30 +839,6 @@
       "needsReview": false,
       "at": "2026-09-25T18:04:46.835Z",
       "approvedAt": "2026-09-25T18:04:49.749Z"
-    },
-    "onboarding.asi.quedaria": {
-      "src": "09b4b932153d2aed",
-      "area": "onboarding",
-      "machine": true,
-      "needsReview": false,
-      "at": "2026-09-25T17:29:49.594Z",
-      "approvedAt": "2026-09-25T17:32:07.887Z"
-    },
-    "onboarding.atajos": {
-      "src": "ca3cecf1334a1af8",
-      "area": "onboarding",
-      "machine": true,
-      "needsReview": false,
-      "at": "2026-09-25T17:45:34.104Z",
-      "approvedAt": "2026-09-25T17:45:46.198Z"
-    },
-    "onboarding.atajos.a.tu.manera": {
-      "src": "86c5153b81b3934d",
-      "area": "onboarding",
-      "machine": true,
-      "needsReview": false,
-      "at": "2026-09-25T17:45:34.104Z",
-      "approvedAt": "2026-09-25T17:45:46.198Z"
     },
     "onboarding.atras": {
       "src": "f9618693ab0e05f9",
@@ -895,30 +863,6 @@
       "needsReview": false,
       "at": "2026-09-25T17:45:34.104Z",
       "approvedAt": "2026-09-25T17:45:46.198Z"
-    },
-    "onboarding.buscar.accion": {
-      "src": "c5e54db2ad4cf0d9",
-      "area": "onboarding",
-      "machine": true,
-      "needsReview": false,
-      "at": "2026-09-25T18:24:36.990Z",
-      "approvedAt": "2026-09-25T18:24:40.590Z"
-    },
-    "onboarding.buscar.archivo": {
-      "src": "a69278097376c9c8",
-      "area": "onboarding",
-      "machine": true,
-      "needsReview": false,
-      "at": "2026-09-25T18:24:36.990Z",
-      "approvedAt": "2026-09-25T18:24:40.590Z"
-    },
-    "onboarding.buscar.en.archivo": {
-      "src": "acbc55d5caf739de",
-      "area": "onboarding",
-      "machine": true,
-      "needsReview": false,
-      "at": "2026-09-25T18:24:36.990Z",
-      "approvedAt": "2026-09-25T18:24:40.590Z"
     },
     "onboarding.buscar.tema": {
       "src": "2b7aaecc8597529d",
@@ -992,14 +936,6 @@
       "at": "2026-09-25T17:29:49.595Z",
       "approvedAt": "2026-09-25T17:32:07.887Z"
     },
-    "onboarding.ctrl": {
-      "src": "e2ee2909fe279f5c",
-      "area": "onboarding",
-      "machine": true,
-      "needsReview": false,
-      "at": "2026-09-25T17:59:24.362Z",
-      "approvedAt": "2026-09-25T17:59:30.392Z"
-    },
     "onboarding.datos.de.uso": {
       "src": "9b7085f3476908f7",
       "area": "onboarding",
@@ -1048,14 +984,6 @@
       "at": "2026-09-25T17:59:24.363Z",
       "approvedAt": "2026-09-25T17:59:30.392Z"
     },
-    "onboarding.esquema.de.intellij.webstorm": {
-      "src": "21264ba1d008b164",
-      "area": "onboarding",
-      "machine": true,
-      "needsReview": false,
-      "at": "2026-09-25T17:45:34.104Z",
-      "approvedAt": "2026-09-25T17:45:46.198Z"
-    },
     "onboarding.extensiones": {
       "src": "f8980f8b253d6f4b",
       "area": "onboarding",
@@ -1090,30 +1018,6 @@
     },
     "onboarding.lo.que.elegiste": {
       "src": "8a35b55e49a0b460",
-      "area": "onboarding",
-      "machine": true,
-      "needsReview": false,
-      "at": "2026-09-25T17:29:49.595Z",
-      "approvedAt": "2026-09-25T17:32:07.887Z"
-    },
-    "onboarding.los.atajos.del.editor.tal": {
-      "src": "17500a740c813579",
-      "area": "onboarding",
-      "machine": true,
-      "needsReview": false,
-      "at": "2026-09-25T17:45:34.104Z",
-      "approvedAt": "2026-09-25T17:45:46.198Z"
-    },
-    "onboarding.los.mismos.atajos.que.ya": {
-      "src": "f593130026937f22",
-      "area": "onboarding",
-      "machine": true,
-      "needsReview": false,
-      "at": "2026-09-25T17:45:34.104Z",
-      "approvedAt": "2026-09-25T17:45:46.198Z"
-    },
-    "onboarding.los.perfiles.de.atajos.son": {
-      "src": "087bedf8f03f068a",
       "area": "onboarding",
       "machine": true,
       "needsReview": false,
@@ -1168,24 +1072,8 @@
       "at": "2026-09-25T17:45:34.104Z",
       "approvedAt": "2026-09-25T17:45:46.198Z"
     },
-    "onboarding.paleta.de.comandos": {
-      "src": "5b63975b7d828550",
-      "area": "onboarding",
-      "machine": true,
-      "needsReview": false,
-      "at": "2026-09-25T18:24:36.990Z",
-      "approvedAt": "2026-09-25T18:24:40.590Z"
-    },
     "onboarding.pasos.de.la.configuracion.inicial": {
       "src": "826d8e57aecb9ea7",
-      "area": "onboarding",
-      "machine": true,
-      "needsReview": false,
-      "at": "2026-09-25T17:29:49.595Z",
-      "approvedAt": "2026-09-25T17:32:07.887Z"
-    },
-    "onboarding.perfil.de.atajos": {
-      "src": "e0ff82d6330492ca",
       "area": "onboarding",
       "machine": true,
       "needsReview": false,
@@ -1248,14 +1136,6 @@
       "at": "2026-09-25T18:24:36.990Z",
       "approvedAt": "2026-09-25T18:24:40.590Z"
     },
-    "onboarding.leand": {
-      "src": "194cd86f60b115d1",
-      "area": "onboarding",
-      "machine": true,
-      "needsReview": false,
-      "at": "2026-09-25T17:45:34.104Z",
-      "approvedAt": "2026-09-25T17:45:46.198Z"
-    },
     "onboarding.se.aplica.ahora": {
       "src": "3579fcebeacfb937",
       "area": "onboarding",
@@ -1263,22 +1143,6 @@
       "needsReview": false,
       "at": "2026-09-25T17:59:24.363Z",
       "approvedAt": "2026-09-25T17:59:30.392Z"
-    },
-    "onboarding.shift": {
-      "src": "2e544a292f6979ed",
-      "area": "onboarding",
-      "machine": true,
-      "needsReview": false,
-      "at": "2026-09-25T17:59:24.363Z",
-      "approvedAt": "2026-09-25T17:59:30.392Z"
-    },
-    "onboarding.si.vienes.de.otro.editor": {
-      "src": "1935d3eb34e8f999",
-      "area": "onboarding",
-      "machine": true,
-      "needsReview": false,
-      "at": "2026-09-25T17:45:34.104Z",
-      "approvedAt": "2026-09-25T17:45:46.198Z"
     },
     "onboarding.siguiente": {
       "src": "49683b71c6acf522",
@@ -1290,14 +1154,6 @@
     },
     "onboarding.sin.cambios": {
       "src": "9e82d5e86d7c3583",
-      "area": "onboarding",
-      "machine": true,
-      "needsReview": false,
-      "at": "2026-09-25T18:24:36.990Z",
-      "approvedAt": "2026-09-25T18:24:40.590Z"
-    },
-    "onboarding.sin.elegir": {
-      "src": "36f8615ff57b80fc",
       "area": "onboarding",
       "machine": true,
       "needsReview": false,
@@ -1439,14 +1295,6 @@
       "needsReview": false,
       "at": "2026-09-25T17:59:24.363Z",
       "approvedAt": "2026-09-25T17:59:30.392Z"
-    },
-    "onboarding.vs.code": {
-      "src": "af437cf8caed3e51",
-      "area": "onboarding",
-      "machine": true,
-      "needsReview": false,
-      "at": "2026-09-25T17:45:34.108Z",
-      "approvedAt": "2026-09-25T17:45:46.198Z"
     },
     "palette.buscar.comando": {
       "src": "daea419f673935cc",
@@ -2066,14 +1914,6 @@
     },
     "settings.atajos.hint": {
       "src": "be5a147252e35a11",
-      "area": "settings",
-      "machine": false,
-      "needsReview": false,
-      "at": "2026-10-20T00:43:43.390871Z",
-      "approvedAt": "2026-10-20T00:43:43.390871Z"
-    },
-    "settings.atajos.preset": {
-      "src": "cd99483a6458457d",
       "area": "settings",
       "machine": false,
       "needsReview": false,

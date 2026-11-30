@@ -5,7 +5,7 @@
 /**
  * Preferencias que dependen del vault.
  *
- * Tema, iconos, idioma, keymap y layout están guardados en
+ * Tema, iconos, idioma, atajos y layout están guardados en
  * `<vault>/.leand/state.json`, así que al cambiar de vault hay que volver a
  * aplicarlos. Este módulo es el único lugar donde se hace: mantiene el boot y
  * el cambio de vault indistinguibles para el resto de la app.

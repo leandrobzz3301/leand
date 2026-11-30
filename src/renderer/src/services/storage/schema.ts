@@ -21,8 +21,6 @@ export const STORAGE_KEYS = {
   ONBOARDING_STEP: 'onboarding.step',
   /** Idioma de la interfaz ('system' sigue al SO). Default: system. */
   I18N_LOCALE: 'i18n.locale',
-  /** Keymap elegido: re-mapea los comandos. */
-  KEYMAP_PRESET: 'keymap.preset',
   /** Rebind por comando (`{ command.id: 'ctrl+s' | null }`). */
   KEYMAP_OVERRIDES: 'keymap.overrides',
   /** Telemetría del cascarón (global). Default: apagada. */

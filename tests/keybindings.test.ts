@@ -3,14 +3,23 @@
 // Licencia completa en LICENSE (Apache License 2.0).
 
 /**
- * Keymaps del cascarón: solo comandos del shell (paleta, ajustes, tema,
- * toggles de layout). Lo que no existe se reporta, nunca se inventa.
+ * Atajos del cascarón: cada comando declara su combo de fábrica y el usuario
+ * puede rebindearlo. No hay esquemas ni perfiles: se comprueba que no quede
+ * rastro de ellos en la UI, el servicio ni el wizard.
  */
 
+import { existsSync, readFileSync } from 'node:fs'
 import { beforeEach, describe, expect, it } from 'vitest'
 import { commandRegistry } from '../src/renderer/src/services/commands/registry'
 import { shortcuts } from '../src/renderer/src/services/shortcuts'
-import { KEYMAP_PRESETS, applyKeymap, resetKeymap, listKeybindings } from '../src/renderer/src/services/keybindings'
+import {
+  listKeybindings,
+  resetCommandKeybinding,
+  restoreKeybindingOverrides,
+  setCommandKeybinding
+} from '../src/renderer/src/services/keybindings'
+
+const src = (rel: string): string => readFileSync(new URL(`../${rel}`, import.meta.url), 'utf8')
 
 const COMMANDS = [
   { id: 'palette.open', title: 'Paleta', category: 'Shell', keybinding: 'mod+shift+p' },
@@ -37,66 +46,86 @@ function engineCombosFor(id: string): string[] {
     .map((entry) => entry.combo)
 }
 
-describe('keymaps — presets del shell', () => {
+describe('atajos del shell', () => {
   beforeEach(() => {
     for (const command of commandRegistry.list()) commandRegistry.unregister(command.id)
     registerSamples()
   })
 
-  it('aplicar VS Code / JetBrains cambia el combo del comando', () => {
-    applyKeymap('vscode', { persist: false })
-    expect(comboOf('layout.toggleLeft')).toBe('mod+b')
-
-    applyKeymap('jetbrains', { persist: false })
+  it('un rebind re-registra el comando y no deja el atajo viejo vivo', () => {
+    expect(setCommandKeybinding('layout.toggleLeft', 'alt+1')).toBe(true)
     expect(comboOf('layout.toggleLeft')).toBe('alt+1')
-    expect(comboOf('layout.toggleBottom')).toBe('alt+6')
-  })
-
-  it('el atajo VIEJO no queda vivo al re-mapear', () => {
-    applyKeymap('jetbrains', { persist: false })
     expect(engineCombosFor('layout.toggleLeft')).toEqual(['alt+1'])
     expect(engineCombosFor('layout.toggleLeft')).not.toContain('mod+b')
   })
 
-  it('reporta los comandos que todavía no existen, sin inventarlos', () => {
-    const result = applyKeymap('vscode', { persist: false })
-    const existing = KEYMAP_PRESETS.vscode.bindings.filter((binding) =>
-      commandRegistry.get(binding.command)
-    ).length
-    expect(result.applied).toBe(existing)
-    // `app.openSettings` no está registrado en este test: se reporta, no se crea.
-    expect(result.missing).toContain('app.openSettings')
-    expect(commandRegistry.get('app.openSettings')).toBeNull()
-  })
-
-  it('reset vuelve al keymap de Leand', () => {
-    applyKeymap('jetbrains', { persist: false })
-    expect(comboOf('layout.toggleLeft')).toBe('alt+1')
-    resetKeymap()
+  it('reiniciar devuelve el comando a su combo de fábrica', () => {
+    setCommandKeybinding('layout.toggleLeft', 'alt+1')
+    resetCommandKeybinding('layout.toggleLeft')
     expect(comboOf('layout.toggleLeft')).toBe('mod+b')
     expect(comboOf('theme.cycle')).toBe('mod+alt+t')
   })
 
-  it('los presets no usan macOS', () => {
-    for (const preset of Object.values(KEYMAP_PRESETS)) {
-      for (const binding of preset.bindings) {
-        if (!binding.key) continue
-        expect(binding.key).not.toMatch(/\b(meta|cmd|command)\b/)
-      }
-    }
+  it('restaurar reaplica los rebinds guardados sobre los combos declarados', () => {
+    setCommandKeybinding('layout.toggleBottom', 'alt+6')
+    commandRegistry.register(
+      { ...COMMANDS[3], keybinding: 'mod+j', run: () => undefined },
+      { allowOverwrite: true }
+    )
+    restoreKeybindingOverrides()
+    expect(comboOf('layout.toggleBottom')).toBe('alt+6')
   })
 
-  it('el preset de VS Code usa su chord real', () => {
-    applyKeymap('vscode', { persist: false })
-    expect(comboOf('layout.toggleRight')).toBe('ctrl+k b')
-    const rows = listKeybindings()
-    expect(rows.find((row) => row.command === 'layout.toggleRight')?.display).toBe('Ctrl+K B')
-  })
-
-  it('listKeybindings refleja el estado efectivo (con display)', () => {
+  it('listKeybindings refleja el estado efectivo con display y origen', () => {
     const rows = listKeybindings()
     const save = rows.find((row) => row.command === 'theme.cycle')
     expect(save?.combo).toBe('mod+alt+t')
     expect(save?.display).toContain('T')
+    expect(save?.original).toBe('mod+alt+t')
+  })
+})
+
+describe('los esquemas de atajos fueron extirpados', () => {
+  it('no queda el módulo de presets ni sus exportaciones', () => {
+    expect(
+      existsSync(new URL('../src/renderer/src/services/keybindings/presets.ts', import.meta.url))
+    ).toBe(false)
+    const service = src('src/renderer/src/services/keybindings/index.ts')
+    for (const gone of ['applyKeymap', 'KEYMAP_PRESETS', 'getActiveKeymap', 'resetKeymap']) {
+      expect(service, gone).not.toContain(gone)
+    }
+  })
+
+  it('Atajos no muestra selector de esquemas', () => {
+    const ui = src('src/renderer/src/features/settings/sections/ShortcutsSection/ShortcutsSection.tsx')
+    const css = src('src/renderer/src/features/settings/sections/ShortcutsSection/ShortcutsSection.module.css')
+    for (const gone of ['SegmentedTabs', 'preset', 'KEYMAP']) {
+      expect(ui, gone).not.toContain(gone)
+    }
+    expect(css).not.toContain('preset')
+  })
+
+  it('el wizard ya no tiene paso de esquemas', () => {
+    const steps = src('src/renderer/src/features/onboarding/steps/index.ts')
+    const ready = src('src/renderer/src/features/onboarding/steps/fake/ReadyStep.tsx')
+    expect(steps).not.toContain('KeymapStep')
+    expect(steps).not.toContain("id: 'keymap'")
+    expect(ready).not.toContain("stepId: 'keymap'")
+    expect(
+      existsSync(
+        new URL('../src/renderer/src/features/onboarding/steps/fake/KeymapStep.tsx', import.meta.url)
+      )
+    ).toBe(false)
+  })
+
+  it('las claves i18n de esquemas no están en ningún catálogo', () => {
+    for (const area of ['settings', 'onboarding']) {
+      for (const lang of ['es', 'en']) {
+        const raw = src(`src/shared/i18n/catalogs/${lang}/${area}.json`)
+        expect(raw).not.toContain('preset')
+        expect(raw).not.toContain('esquema')
+        expect(raw).not.toContain('perfil.de.atajos')
+      }
+    }
   })
 })

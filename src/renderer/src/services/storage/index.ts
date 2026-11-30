@@ -5,7 +5,7 @@
 /**
  * API pública del almacenamiento persistente del cascarón.
  *
- * Solo estado del shell: layout, onboarding, idioma, keymap y telemetría.
+ * Solo estado del shell: layout, onboarding, idioma, atajos y telemetría.
  */
 
 export { lsGet, lsSet, lsRemove, lsClear } from './localStorage'
@@ -41,7 +41,6 @@ export {
 } from './storageService'
 export { getPersistedLocalePreference, persistLocalePreference } from './storageService'
 export { getPersistedHideOnClose, persistHideOnClose } from './storageService'
-export { getPersistedKeymapPreset, persistKeymapPreset } from './storageService'
 export {
   getPersistedKeymapOverrides,
   persistKeymapOverrides,

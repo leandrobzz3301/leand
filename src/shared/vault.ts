@@ -6,7 +6,7 @@
  * Contrato IPC del almacenamiento del vault.
  *
  * El vault es la ÚNICA fuente de verdad del estado de la app: todo lo que
- * antes vivía en localStorage (tema, iconos, layout, idioma, keymap, eventos,
+ * antes vivía en localStorage (tema, iconos, layout, idioma, atajos, eventos,
  * timeline, preferencias) se guarda en `<vault>/.leand/state.json`. El main
  * resuelve la ruta desde las roots publicadas por `shell:set-roots`, así que
  * el renderer nunca decide dónde se escribe ni puede escaparse del vault.

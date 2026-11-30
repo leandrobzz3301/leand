@@ -26,7 +26,7 @@ import { CommandPalette } from '@features/palette/CommandPalette'
 import { UpdatesBridge } from '@features/updates'
 import { OnboardingProvider, OnboardingWizard } from '@features/onboarding'
 import { commandRegistry, type Command } from '@services/commands'
-import { restorePersistedKeymap } from '@services/keybindings'
+import { restoreKeybindingOverrides } from '@services/keybindings'
 
 /** Comandos globales del cascarón: no dependen de contextos React internos. */
 const APP_COMMANDS: Command[] = [
@@ -72,9 +72,8 @@ export function App() {
     const unsubs = APP_COMMANDS.map((command) =>
       commandRegistry.register(command, { allowOverwrite: true })
     )
-    // Keymap elegido (Leand / VS Code / JetBrains). Va DESPUÉS del registro:
-    // re-registra los comandos con el combo del preset persistido.
-    restorePersistedKeymap()
+    // Rebinds del usuario. Van DESPUÉS del registro para no perderlos.
+    restoreKeybindingOverrides()
 
     const handler = (event: Event): void => {
       const section = (event as CustomEvent<{ section?: unknown }>).detail?.section

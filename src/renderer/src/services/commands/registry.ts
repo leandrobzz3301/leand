@@ -51,7 +51,7 @@ class CommandRegistryClass {
       return () => undefined
     }
     // Re-registro: primero se da de baja el atajo VIEJO. Sin esto, cambiar el
-    // `keybinding` en runtime (keymaps/rebind) dejaba el combo anterior
+    // `keybinding` en runtime (rebind) dejaba el combo anterior
     // registrado y disparando para siempre (atajo huérfano).
     if (this.commands.has(command.id)) {
       shortcuts.unregister(`command:${command.id}`)

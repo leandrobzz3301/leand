@@ -1,6 +1,11 @@
+/*
+ * Copyright 2026 Scrakk Studio — fork Leand Shell, modificado por Leand
+ * SPDX-License-Identifier: Apache-2.0
+ * Licencia completa en LICENSE (Apache License 2.0).
+ */
 
-
-.hint,
+/* Estilo propio de la grilla de temas. El contenedor, la barra y el botón
+   Filtrar viven en `Explorer/`, compartidos con Extensiones. */
 .baseNote {
   margin: 0;
   font-size: var(--text-xs);

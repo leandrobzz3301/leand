@@ -142,40 +142,6 @@ export function SwitchRow({
   )
 }
 
-/** Tecla individual (Ctrl, K…). */
-export function KeyCap({ children }: { children: ReactNode }): JSX.Element {
-  return <kbd className={styles.key}>{children}</kbd>
-}
-
-/** Combinación de teclas: <KeyCombo keys={['Ctrl', 'K']} /> */
-export function KeyCombo({ keys }: { keys: string[] }): JSX.Element {
-  return (
-    <span className={styles.combo}>
-      {keys.map((key, index) => (
-        <span key={`${key}-${index}`} className={styles.comboPart}>
-          {index > 0 ? <span className={styles.comboPlus}>+</span> : null}
-          <KeyCap>{key}</KeyCap>
-        </span>
-      ))}
-    </span>
-  )
-}
-
-/** Lista de atajos (acción a la izquierda, teclas a la derecha). */
-export function ShortcutList({ children }: { children: ReactNode }): JSX.Element {
-  return <div className={styles.shortcutList}>{children}</div>
-}
-
-/** Una fila de atajo. */
-export function ShortcutRow({ action, keys }: { action: string; keys: string[] }): JSX.Element {
-  return (
-    <div className={styles.shortcutRow}>
-      <span className={styles.shortcutAction}>{action}</span>
-      <KeyCombo keys={keys} />
-    </div>
-  )
-}
-
 /**
  * Muestras de color de un tema (acento / editor / fondo). Puramente
  * decorativo: el paso de tema las usa como vista previa de la paleta.

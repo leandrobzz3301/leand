@@ -13,7 +13,6 @@
   "settings.atajos.cambiar": "Change",
   "settings.atajos.capturando": "Press the combination (Esc cancels, Del clears)",
   "settings.atajos.hint": "Each command declares its shortcut and you can change it here. Reset returns it to the factory one.",
-  "settings.atajos.preset": "Keymap",
   "settings.atajos.reiniciar": "Reset",
   "settings.atajos.sin.atajo": "No shortcut",
   "settings.build": "· build",
