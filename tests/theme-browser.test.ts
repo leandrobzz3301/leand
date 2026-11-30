@@ -81,19 +81,21 @@ describe('render de las piezas', () => {
     expect(html).toContain(t('appearance.theme.dark'))
   })
 
-  it('el shell compartido pone el contenido debajo del buscador fijo', () => {
+  it('el shell compartido mete las acciones dentro del buscador, sobre el contenido', () => {
     const html = renderToStaticMarkup(
       createElement(ExplorerShell, {
         query: 'abc',
         onQuery: () => {},
         placeholder: 'Buscar temas…',
         ariaLabel: 'Buscar temas',
+        actions: 'acciones',
         children: 'contenido'
       })
     )
     expect(html).toContain('<input')
     expect(html).toContain('Buscar temas…')
-    expect(html.indexOf('Buscar temas…')).toBeLessThan(html.indexOf('contenido'))
+    expect(html.indexOf('Buscar temas…')).toBeLessThan(html.indexOf('acciones'))
+    expect(html.indexOf('acciones')).toBeLessThan(html.indexOf('contenido'))
   })
 
   it('la cápsula respeta la variante y el estado disabled', () => {

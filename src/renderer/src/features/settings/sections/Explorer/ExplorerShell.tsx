@@ -43,7 +43,7 @@ export function ExplorerShell({
           aria-label={ariaLabel}
           spellCheck={false}
         />
-        <div className={styles.controlsRow}>{actions}</div>
+        {actions ? <div className={styles.controlsRow}>{actions}</div> : null}
       </div>
       <div className={styles.content}>{children}</div>
     </div>

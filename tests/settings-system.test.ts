@@ -84,6 +84,11 @@ describe('sección Sistema de Ajustes', () => {
     expect(css).toMatch(/\.browser\s*\{[^}]*flex:\s*1 1 auto/)
     expect(css).toMatch(/\.content\s*\{[^}]*overflow-y:\s*auto/)
     expect(css).not.toMatch(/\.browser\s*\{[^}]*max-height/)
+    // El buscador es el campo: acciones dentro, a la derecha, y sin borde.
+    expect(css).toMatch(/\.searchWrap\s*\{[^}]*align-items:\s*center/)
+    expect(css).toMatch(/\.controlsRow\s*\{[^}]*flex-shrink:\s*0/)
+    expect(css).toMatch(/\.searchInput\s*\{[^}]*border:\s*none/)
+    expect(css).not.toMatch(/\.searchInput\s*\{[^}]*border:\s*1px/)
   })
 
   it('Acerca de muestra el logo del producto desde el componente compartido', () => {

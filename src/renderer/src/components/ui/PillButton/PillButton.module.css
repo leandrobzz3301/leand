@@ -8,6 +8,9 @@
    y estados; solo cambia el color según la variante. */
 
 .button {
+  /* Una cápsula se dimensiona a su contenido: nunca se estira para llenar
+     un contenedor en columna (p. ej. el bloque Desinstalar de Acerca de). */
+  align-self: flex-start;
   padding: 4px 12px;
   border: none;
   border-radius: var(--radius-capsule);
